@@ -1,0 +1,8 @@
+{
+  "name": "Cafe de Bella",
+  "description": "Where Coffee Meets Connection. An interactive digital cafe experience to explore artisanal coffee and food, discover ingredients, compare offerings, place orders, reserve tables, and connect with Cafe de Bella.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

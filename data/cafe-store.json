@@ -1,0 +1,10 @@
+{
+  "nextOrderSeq": 1042,
+  "nextReservationSeq": 308,
+  "nextMessageSeq": 512,
+  "nextFeedbackSeq": 701,
+  "orders": [],
+  "reservations": [],
+  "messages": [],
+  "feedbacks": []
+}

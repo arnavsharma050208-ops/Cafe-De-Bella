@@ -1,0 +1,30 @@
+[
+  {
+    "id": "Study & Focus",
+    "title": "Study & Focus",
+    "subtitle": "Quiet booths, fast fiber Wi-Fi, clean-caffeine pour overs",
+    "recommendedCategory": "Signature Coffee",
+    "recommendedZoneId": "study-booth"
+  },
+  {
+    "id": "Date Nook",
+    "title": "Date Nook",
+    "subtitle": "Sunlit window two-tops, shared tartlets & velvety cortados",
+    "recommendedCategory": "Artisan Pastries",
+    "recommendedZoneId": "window-date-nook"
+  },
+  {
+    "id": "Friend Gatherings",
+    "title": "Friend Gatherings",
+    "subtitle": "Spacious oak tables for iced matcha flights & warm plates",
+    "recommendedCategory": "Savory Plates",
+    "recommendedZoneId": "social-lounge"
+  },
+  {
+    "id": "Morning Ritual",
+    "title": "Morning Ritual",
+    "subtitle": "Single-origin espresso & warm laminated pastry from 7:30 AM",
+    "recommendedCategory": "Matcha & Tea",
+    "recommendedZoneId": "courtyard-patio"
+  }
+]

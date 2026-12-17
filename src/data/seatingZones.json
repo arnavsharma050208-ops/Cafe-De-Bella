@@ -1,0 +1,62 @@
+[
+  {
+    "id": "study-booth",
+    "name": "Quiet Study Booth",
+    "capacityLabel": "1–2 Guests",
+    "minGuests": 1,
+    "maxGuests": 2,
+    "vibe": "Deep Focus & Solo Work",
+    "description": "Upholstered linen booths with acoustic paneling, recessed USB-C & AC outlets, and glare-free reading lamps.",
+    "amenities": [
+      "Power at every seat",
+      "Acoustic linen divider",
+      "Fiber Wi-Fi 6"
+    ],
+    "bestFor": "Study & Focus"
+  },
+  {
+    "id": "window-date-nook",
+    "name": "Arched Window Date Nook",
+    "capacityLabel": "2 Guests",
+    "minGuests": 2,
+    "maxGuests": 2,
+    "vibe": "Intimate & Sunlit",
+    "description": "Tucked beside our tall steel-framed windows with warm afternoon light, travertine coasters, and olive-tree views.",
+    "amenities": [
+      "Two-top oak table",
+      "Soft window light",
+      "Table-side pour service"
+    ],
+    "bestFor": "Date Nook"
+  },
+  {
+    "id": "social-lounge",
+    "name": "Social Lounge Table",
+    "capacityLabel": "3–6 Guests",
+    "minGuests": 3,
+    "maxGuests": 6,
+    "vibe": "Warm Conversation & Group Catch-ups",
+    "description": "Hand-planed white oak communal table designed for shared pastry boards, coffee tastings, and unhurried conversation.",
+    "amenities": [
+      "Shared flight trays",
+      "Comfortable armchair seating",
+      "Group-friendly acoustics"
+    ],
+    "bestFor": "Friend Gatherings"
+  },
+  {
+    "id": "courtyard-patio",
+    "name": "Sunlit Courtyard Patio",
+    "capacityLabel": "2–4 Guests",
+    "minGuests": 1,
+    "maxGuests": 4,
+    "vibe": "Fresh Air & Morning Light",
+    "description": "Sheltered stone courtyard framed by potted olive trees and fresh rosemary planters, heated softly on cool mornings.",
+    "amenities": [
+      "Shaded umbrella tables",
+      "Dog-friendly patio",
+      "Radiant morning warmth"
+    ],
+    "bestFor": "Morning Ritual"
+  }
+]

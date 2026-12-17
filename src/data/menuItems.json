@@ -1,0 +1,2427 @@
+[
+  {
+    "id": "velvet-cortado",
+    "name": "Velvet Honey Cortado",
+    "category": "Signature Coffee",
+    "price": 130,
+    "tagline": "Double ristretto folded with textured milk and wildflower honey.",
+    "description": "Equal parts syrupy Colombian double ristretto and micro-steamed milk kissed with raw wildflower honey and a pinch of flaky sea salt.",
+    "imageUrl": "/src/assets/images/coffee_velvet_cortado_1795844674146.jpg",
+    "caffeineMg": 145,
+    "calories": 135,
+    "nutrition": {
+      "carbsG": 14,
+      "proteinG": 5,
+      "fatG": 6,
+      "fiberG": 0,
+      "sugarG": 12
+    },
+    "sweetnessLevel": 2,
+    "intensityLevel": 4,
+    "prepMinutes": 4,
+    "origin": "Huila, Colombia · Washed Caturra",
+    "tastingNotes": [
+      "Toasted Hazelnut",
+      "Wildflower Honey",
+      "Dark Cacao"
+    ],
+    "bestMoment": "Date Nook",
+    "dietaryTags": [
+      "Gluten-Free",
+      "Dairy-Free Option"
+    ],
+    "ingredients": [
+      {
+        "name": "Double Ristretto Espresso",
+        "source": "Huila High-Altitude Co-op",
+        "note": "Pulled at 93°C for dense crema and stone-fruit sweetness"
+      },
+      {
+        "name": "Micro-Steamed Jersey Milk",
+        "source": "Meadowbrook Local Creamery",
+        "note": "Steamed to 60°C for a glossy, velvety texture"
+      },
+      {
+        "name": "Raw Blossom Honey",
+        "source": "Sonoma Apiary",
+        "note": "Unfiltered floral sweetness stirred directly beneath the crema"
+      }
+    ],
+    "allergens": [
+      "Dairy (swappable to Oat)"
+    ],
+    "pairingId": "sicilian-pistachio-croissant",
+    "baristaTip": {
+      "headline": "Swirl Once Before Sipping",
+      "advice": "Raw wildflower honey rests lightly beneath the espresso crema. Give the cup one gentle clockwise swirl so the floral sweetness coats every sip.",
+      "ritualNote": "Best enjoyed at 60°C within 4 minutes",
+      "baristaName": "Mateo, Head Barista"
+    },
+    "sizeOptions": [
+      {
+        "id": "4oz",
+        "label": "4.5 oz Traditional",
+        "priceDelta": 0
+      },
+      {
+        "id": "6oz",
+        "label": "6 oz Double Cortado",
+        "priceDelta": 30
+      }
+    ],
+    "milkOptions": [
+      {
+        "id": "whole",
+        "label": "Whole Jersey Milk",
+        "priceDelta": 0
+      },
+      {
+        "id": "oat",
+        "label": "Barista Oat Milk",
+        "priceDelta": 20
+      },
+      {
+        "id": "almond",
+        "label": "Organic Almond Milk",
+        "priceDelta": 20
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "extra-shot",
+        "label": "Extra Espresso Shot",
+        "priceDelta": 40
+      },
+      {
+        "id": "cinnamon-dust",
+        "label": "Ceylon Cinnamon Dust",
+        "priceDelta": 10
+      }
+    ]
+  },
+  {
+    "id": "rosemary-espresso-tonic",
+    "name": "Rosemary Blood Orange Espresso Tonic",
+    "category": "Signature Coffee",
+    "price": 180,
+    "tagline": "Bright single-origin espresso layered over botanical quinine tonic.",
+    "description": "Crisp, effervescent afternoon focus drink combining bright Ethiopian espresso, botanical tonic water, blood orange zest, and bruised garden rosemary.",
+    "imageUrl": "/src/assets/images/coffee_espresso_tonic_1795844675793.jpg",
+    "caffeineMg": 155,
+    "calories": 75,
+    "nutrition": {
+      "carbsG": 18,
+      "proteinG": 0.5,
+      "fatG": 0,
+      "fiberG": 0.5,
+      "sugarG": 15
+    },
+    "sweetnessLevel": 2,
+    "intensityLevel": 4,
+    "prepMinutes": 3,
+    "origin": "Yirgacheffe, Ethiopia · Natural Process",
+    "tastingNotes": [
+      "Blood Orange",
+      "Garden Rosemary",
+      "Crisp Bergamot"
+    ],
+    "bestMoment": "Study & Focus",
+    "dietaryTags": [
+      "Dairy-Free",
+      "Vegan",
+      "Gluten-Free",
+      "Low Calorie"
+    ],
+    "ingredients": [
+      {
+        "name": "Double Espresso Yirgacheffe",
+        "source": "Gedeb Washing Station",
+        "note": "Light-medium roast with vibrant citrus and floral clarity"
+      },
+      {
+        "name": "Botanical Quinine Tonic",
+        "source": "Small-Batch Mediterranean Botanicals",
+        "note": "Low-sugar tonic infused with gentian root and lemon peel"
+      },
+      {
+        "name": "Fresh Rosemary & Dehydrated Orange",
+        "source": "Cafe de Bella Courtyard Planters",
+        "note": "Aromatic herbal finish over hand-carved clear ice"
+      }
+    ],
+    "allergens": [
+      "None"
+    ],
+    "pairingId": "wild-mushroom-brioche",
+    "baristaTip": {
+      "headline": "Best Enjoyed Stirred, Not Shaken",
+      "advice": "Use the rosemary sprig to gently fold the espresso crema downward into the chilled quinine tonic—preserving crisp carbonation while releasing herbal aromatics.",
+      "ritualNote": "Press rosemary lightly along the glass rim",
+      "baristaName": "Mateo, Head Barista"
+    },
+    "sizeOptions": [
+      {
+        "id": "12oz",
+        "label": "12 oz Tall Crystal",
+        "priceDelta": 0
+      },
+      {
+        "id": "16oz",
+        "label": "16 oz Study Carafe",
+        "priceDelta": 45
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "extra-shot",
+        "label": "Extra Espresso Shot",
+        "priceDelta": 40
+      },
+      {
+        "id": "honey-syrup",
+        "label": "Light Blossom Syrup",
+        "priceDelta": 20
+      }
+    ]
+  },
+  {
+    "id": "yuzu-ceremonial-matcha",
+    "name": "Iced Yuzu Ceremonial Matcha",
+    "category": "Matcha & Tea",
+    "price": 200,
+    "tagline": "First-harvest Uji matcha topped with bright yuzu citrus cloud foam.",
+    "description": "Stone-milled shade-grown Uji ceremonial matcha whisked to order with bamboo chasen, layered over chilled oat milk and silky Japanese yuzu cream.",
+    "imageUrl": "/src/assets/images/coffee_iced_matcha_yuzu_1795844674603.jpg",
+    "caffeineMg": 72,
+    "calories": 140,
+    "nutrition": {
+      "carbsG": 19,
+      "proteinG": 4,
+      "fatG": 5,
+      "fiberG": 2.5,
+      "sugarG": 11
+    },
+    "sweetnessLevel": 3,
+    "intensityLevel": 3,
+    "prepMinutes": 4,
+    "origin": "Uji, Kyoto · First-Harvest Tencha",
+    "tastingNotes": [
+      "Umami Green Tea",
+      "Sparkling Yuzu",
+      "Sweet Cream"
+    ],
+    "bestMoment": "Friend Gatherings",
+    "dietaryTags": [
+      "Gluten-Free",
+      "Dairy-Free Option",
+      "Calm Caffeine"
+    ],
+    "ingredients": [
+      {
+        "name": "Ceremonial Grade Uji Matcha",
+        "source": "Kyoto Single-Estate Tea Farm",
+        "note": "Rich L-theanine content for steady, jitter-free concentration"
+      },
+      {
+        "name": "Kochi Yuzu Citrus Puree",
+        "source": "Kochi Prefecture Groves",
+        "note": "Cold-pressed aromatic citrus folded into light cold foam"
+      },
+      {
+        "name": "Silky Barista Oat Base",
+        "source": "Nordic Organic Oats",
+        "note": "Naturally creamy backdrop that balances bright citrus acidity"
+      }
+    ],
+    "allergens": [
+      "Dairy (in cold foam; vegan foam available)"
+    ],
+    "pairingId": "brown-butter-almond-financier",
+    "baristaTip": {
+      "headline": "Sip Through the Citrus Foam First",
+      "advice": "Take your first sip directly from the fluted rim without a straw to catch the chilled Kochi yuzu cloud before folding it into the ceremonial matcha below.",
+      "ritualNote": "Whisked to order · No straw needed",
+      "baristaName": "Sora, Tea Specialist"
+    },
+    "sizeOptions": [
+      {
+        "id": "12oz",
+        "label": "12 oz Fluted Glass",
+        "priceDelta": 0
+      },
+      {
+        "id": "16oz",
+        "label": "16 oz Large Glass",
+        "priceDelta": 40
+      }
+    ],
+    "milkOptions": [
+      {
+        "id": "oat",
+        "label": "Barista Oat Milk",
+        "priceDelta": 0
+      },
+      {
+        "id": "whole",
+        "label": "Whole Jersey Milk",
+        "priceDelta": 0
+      },
+      {
+        "id": "almond",
+        "label": "Organic Almond Milk",
+        "priceDelta": 15
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "vegan-foam",
+        "label": "Plant-Based Yuzu Foam",
+        "priceDelta": 20
+      },
+      {
+        "id": "extra-matcha",
+        "label": "Double Matcha Whisk",
+        "priceDelta": 50
+      }
+    ]
+  },
+  {
+    "id": "sicilian-pistachio-croissant",
+    "name": "Sicilian Pistachio Cream Croissant",
+    "category": "Artisan Pastries",
+    "price": 180,
+    "tagline": "27-layer cultured butter pastry filled with roasted Bronte pistachio.",
+    "description": "Laminated over 72 hours with European cultured butter, baked until shatteringly crisp, and generously piped with velvety roasted Sicilian pistachio diplomat cream.",
+    "imageUrl": "/src/assets/images/pastry_pistachio_croissant_1795844674766.jpg",
+    "caffeineMg": 0,
+    "calories": 410,
+    "nutrition": {
+      "carbsG": 44,
+      "proteinG": 9,
+      "fatG": 22,
+      "fiberG": 3.5,
+      "sugarG": 16
+    },
+    "sweetnessLevel": 4,
+    "intensityLevel": 3,
+    "prepMinutes": 2,
+    "origin": "In-House Bakery · Bronte, Sicily Pistachios",
+    "tastingNotes": [
+      "Cultured Butter",
+      "Roasted Pistachio",
+      "Madagascar Vanilla"
+    ],
+    "bestMoment": "Date Nook",
+    "dietaryTags": [
+      "Vegetarian",
+      "Baked Fresh Daily"
+    ],
+    "ingredients": [
+      {
+        "name": "French T55 Flour & Cultured Butter",
+        "source": "Central Valley Heritage Mill",
+        "note": "72-hour cold fermentation creates airy honeycomb layers"
+      },
+      {
+        "name": "Roasted Bronte Pistachio Praline",
+        "source": "Mount Etna Volcanic Orchards",
+        "note": "Stone-ground in small batches without artificial coloring"
+      },
+      {
+        "name": "Vanilla Bean Diplomat Cream",
+        "source": "Pasture-Raised Local Eggs",
+        "note": "Lightly sweetened custard folded with whipped cream"
+      }
+    ],
+    "allergens": [
+      "Wheat",
+      "Dairy",
+      "Eggs",
+      "Tree Nuts (Pistachio)"
+    ],
+    "pairingId": "velvet-cortado",
+    "baristaTip": {
+      "headline": "Ask for It Gently Warmed",
+      "advice": "Two minutes in our deck oven re-crisps the 27 cultured butter layers while keeping the Sicilian pistachio diplomat cream cool and silky inside.",
+      "ritualNote": "Tear from the center crest outward",
+      "baristaName": "Claire, Head Baker"
+    },
+    "sizeOptions": [
+      {
+        "id": "standard",
+        "label": "Whole Bakery Pastry",
+        "priceDelta": 0
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "warmed",
+        "label": "Gently Warmed to Order",
+        "priceDelta": 0
+      },
+      {
+        "id": "espresso-glaze",
+        "label": "Side of Pistachio Cream",
+        "priceDelta": 40
+      }
+    ]
+  },
+  {
+    "id": "wild-mushroom-brioche",
+    "name": "Wild Mushroom & Lemon Ricotta Brioche",
+    "category": "Savory Plates",
+    "price": 420,
+    "tagline": "Seared chanterelles and whipped lemon ricotta on toasted brioche.",
+    "description": "Thick-cut house brioche toasted in olive oil, layered with airy lemon-zest ricotta, thyme-seared wild chanterelle and oyster mushrooms, and cracked Tellicherry pepper.",
+    "imageUrl": "/src/assets/images/savory_truffle_brioche_1795844674628.jpg",
+    "caffeineMg": 0,
+    "calories": 465,
+    "nutrition": {
+      "carbsG": 38,
+      "proteinG": 19,
+      "fatG": 26,
+      "fiberG": 4.5,
+      "sugarG": 5
+    },
+    "sweetnessLevel": 1,
+    "intensityLevel": 4,
+    "prepMinutes": 9,
+    "origin": "House Kitchen · Foraged Pacific Mushrooms",
+    "tastingNotes": [
+      "Earthy Chanterelle",
+      "Bright Lemon Zest",
+      "Savory Thyme"
+    ],
+    "bestMoment": "Friend Gatherings",
+    "dietaryTags": [
+      "Vegetarian",
+      "High Protein"
+    ],
+    "ingredients": [
+      {
+        "name": "House Brioche Loaf",
+        "source": "Cafe de Bella Bakehouse",
+        "note": "Griddled in cold-pressed olive oil for crisp edges and tender crumb"
+      },
+      {
+        "name": "Whipped Lemon Ricotta",
+        "source": "Artisanal Whole-Milk Curd",
+        "note": "Whipped with Meyer lemon zest and flaky sea salt"
+      },
+      {
+        "name": "Chanterelle & Oyster Mushrooms",
+        "source": "Local Forest Foragers",
+        "note": "Pan-roasted over high heat with fresh garden thyme"
+      }
+    ],
+    "allergens": [
+      "Wheat",
+      "Dairy",
+      "Eggs"
+    ],
+    "pairingId": "rosemary-espresso-tonic",
+    "sizeOptions": [
+      {
+        "id": "single",
+        "label": "Single Open Tartine",
+        "priceDelta": 0
+      },
+      {
+        "id": "double",
+        "label": "Two-Slice Share Plate",
+        "priceDelta": 260
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "poached-egg",
+        "label": "Soft-Poached Pasture Egg",
+        "priceDelta": 70
+      },
+      {
+        "id": "truffle-oil",
+        "label": "Black Truffle Drizzle",
+        "priceDelta": 60
+      }
+    ]
+  },
+  {
+    "id": "single-origin-pour-over",
+    "name": "Ethiopian Heirloom V60 Pour Over",
+    "category": "Signature Coffee",
+    "price": 160,
+    "tagline": "Hand-poured jasmine and white peach filter coffee brewed tableside.",
+    "description": "Precision hand-poured V60 filter brew highlighting delicate stone fruit, jasmine blossom, and silky tea-like clarity—ideal for unhurried study or quiet mornings.",
+    "imageUrl": "/src/assets/images/coffee_pour_over_1796273421860.jpg",
+    "illustrationType": "pour-over",
+    "caffeineMg": 165,
+    "calories": 5,
+    "nutrition": {
+      "carbsG": 1,
+      "proteinG": 0.3,
+      "fatG": 0,
+      "fiberG": 0,
+      "sugarG": 0
+    },
+    "sweetnessLevel": 2,
+    "intensityLevel": 2,
+    "prepMinutes": 5,
+    "origin": "Guji Zone, Ethiopia · Washed Heirloom",
+    "tastingNotes": [
+      "Jasmine Blossom",
+      "White Peach",
+      "Darjeeling Finish"
+    ],
+    "bestMoment": "Study & Focus",
+    "dietaryTags": [
+      "Dairy-Free",
+      "Vegan",
+      "Gluten-Free",
+      "Zero Sugar"
+    ],
+    "ingredients": [
+      {
+        "name": "Guji Highland Heirloom Beans",
+        "source": "2,100m Smallholder Farms",
+        "note": "Light Nordic roast curve preserving aromatic florals"
+      },
+      {
+        "name": "Remineralized Soft Brewing Water",
+        "source": "Custom Bar Filtration",
+        "note": "Balanced magnesium and bicarbonate profile at 94°C"
+      }
+    ],
+    "allergens": [
+      "None"
+    ],
+    "pairingId": "brown-butter-almond-financier",
+    "baristaTip": {
+      "headline": "Wait Two Minutes After the Pour",
+      "advice": "Allowing the Guji heirloom filter brew to cool slightly toward 62°C unlocks delicate jasmine blossom and white peach notes hidden when piping hot.",
+      "ritualNote": "Best enjoyed black · No cream needed",
+      "baristaName": "Mateo, Head Barista"
+    },
+    "sizeOptions": [
+      {
+        "id": "10oz",
+        "label": "10 oz Ceramic Carafe",
+        "priceDelta": 0
+      },
+      {
+        "id": "16oz",
+        "label": "16 oz Sharing Server",
+        "priceDelta": 70
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "iced-flash",
+        "label": "Japanese Flash-Chilled Over Ice",
+        "priceDelta": 20
+      }
+    ]
+  },
+  {
+    "id": "cardamom-oat-flat-white",
+    "name": "Spiced Cardamom Oat Flat White",
+    "category": "Signature Coffee",
+    "price": 140,
+    "tagline": "Velvety espresso infused with freshly cracked green cardamom.",
+    "description": "Warming espresso and creamy barista oat milk gently steeped with freshly ground green cardamom pods and raw Madagascar vanilla sugar.",
+    "imageUrl": "/src/assets/images/cardamom_flat_white_1796273423311.jpg",
+    "illustrationType": "flat-white",
+    "caffeineMg": 145,
+    "calories": 145,
+    "nutrition": {
+      "carbsG": 18,
+      "proteinG": 3.5,
+      "fatG": 6,
+      "fiberG": 1.8,
+      "sugarG": 9
+    },
+    "sweetnessLevel": 3,
+    "intensityLevel": 3,
+    "prepMinutes": 4,
+    "origin": "Antigua, Guatemala · Bourbon Varietal",
+    "tastingNotes": [
+      "Green Cardamom",
+      "Milk Chocolate",
+      "Toasted Oat"
+    ],
+    "bestMoment": "Morning Ritual",
+    "dietaryTags": [
+      "Dairy-Free",
+      "Vegan",
+      "Gluten-Free"
+    ],
+    "ingredients": [
+      {
+        "name": "Antigua Double Espresso",
+        "source": "Volcanic Loam Estate",
+        "note": "Balanced cocoa body with mellow caramel finish"
+      },
+      {
+        "name": "Freshly Ground Green Cardamom",
+        "source": "Single-Harvest Spice Merchant",
+        "note": "Cracked daily and steeped into warm espresso"
+      },
+      {
+        "name": "Steamed Barista Oat Milk",
+        "source": "Nordic Organic Oats",
+        "note": "Textured to fine microfoam without added gums"
+      }
+    ],
+    "allergens": [
+      "None (Naturally Dairy-Free)"
+    ],
+    "pairingId": "sicilian-pistachio-croissant",
+    "baristaTip": {
+      "headline": "Skip Extra Sweetener on First Taste",
+      "advice": "Steamed Nordic oat milk naturally caramelizes at 60°C, letting freshly cracked green cardamom linger cleanly without masking the Antigua cocoa finish.",
+      "ritualNote": "Inhale the warm cardamom aroma first",
+      "baristaName": "Mateo, Head Barista"
+    },
+    "sizeOptions": [
+      {
+        "id": "6oz",
+        "label": "6 oz Classic Flat White",
+        "priceDelta": 0
+      },
+      {
+        "id": "10oz",
+        "label": "10 oz Generous Mug",
+        "priceDelta": 30
+      }
+    ],
+    "milkOptions": [
+      {
+        "id": "oat",
+        "label": "Barista Oat Milk",
+        "priceDelta": 0
+      },
+      {
+        "id": "whole",
+        "label": "Whole Jersey Milk",
+        "priceDelta": 0
+      },
+      {
+        "id": "almond",
+        "label": "Organic Almond Milk",
+        "priceDelta": 15
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "extra-shot",
+        "label": "Extra Espresso Shot",
+        "priceDelta": 40
+      },
+      {
+        "id": "iced",
+        "label": "Serve Over Ice",
+        "priceDelta": 0
+      }
+    ]
+  },
+  {
+    "id": "hojicha-maple-fog",
+    "name": "Roasted Hojicha & Maple Tea Fog",
+    "category": "Matcha & Tea",
+    "price": 170,
+    "tagline": "Low-caffeine roasted Kyoto green tea with amber maple foam.",
+    "description": "Slow-roasted bancha green tea leaves stone-milled into toasted chestnut powder, whisked with steamed milk and Vermont Grade-A dark maple.",
+    "imageUrl": "/src/assets/images/hojicha_maple_fog_1796273423008.jpg",
+    "illustrationType": "hojicha",
+    "caffeineMg": 24,
+    "calories": 155,
+    "nutrition": {
+      "carbsG": 20,
+      "proteinG": 5.5,
+      "fatG": 5.5,
+      "fiberG": 1.2,
+      "sugarG": 14
+    },
+    "sweetnessLevel": 3,
+    "intensityLevel": 2,
+    "prepMinutes": 4,
+    "origin": "Wazuka, Kyoto · Charcoal-Roasted Bancha",
+    "tastingNotes": [
+      "Toasted Chestnut",
+      "Caramelized Maple",
+      "Warm Cocoa"
+    ],
+    "bestMoment": "Date Nook",
+    "dietaryTags": [
+      "Low Caffeine",
+      "Gluten-Free",
+      "Dairy-Free Option"
+    ],
+    "ingredients": [
+      {
+        "name": "Charcoal-Roasted Hojicha Powder",
+        "source": "Wazuka Artisan Tea Roaster",
+        "note": "Roasting reduces caffeine by 80% while unlocking nutty caramel notes"
+      },
+      {
+        "name": "Dark Amber Maple Syrup",
+        "source": "Vermont Maple Collective",
+        "note": "Pure tree-tapped sweetness with subtle wood-smoke warmth"
+      }
+    ],
+    "allergens": [
+      "Dairy (swappable to Oat)"
+    ],
+    "pairingId": "brown-butter-almond-financier",
+    "baristaTip": {
+      "headline": "Stir Upward From the Base",
+      "advice": "Grade-A dark amber maple settles gently below the roasted Kyoto bancha foam—one slow stir from the bottom balances wood-smoke warmth with nutty tea.",
+      "ritualNote": "Ideal low-caffeine evening ritual",
+      "baristaName": "Sora, Tea Specialist"
+    },
+    "sizeOptions": [
+      {
+        "id": "10oz",
+        "label": "10 oz Ceramic Cup",
+        "priceDelta": 0
+      },
+      {
+        "id": "14oz",
+        "label": "14 oz Evening Mug",
+        "priceDelta": 35
+      }
+    ],
+    "milkOptions": [
+      {
+        "id": "whole",
+        "label": "Whole Jersey Milk",
+        "priceDelta": 0
+      },
+      {
+        "id": "oat",
+        "label": "Barista Oat Milk",
+        "priceDelta": 20
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "iced",
+        "label": "Serve Over Ice",
+        "priceDelta": 0
+      },
+      {
+        "id": "extra-maple",
+        "label": "Extra Maple Drizzle",
+        "priceDelta": 15
+      }
+    ]
+  },
+  {
+    "id": "brown-butter-almond-financier",
+    "name": "Brown Butter & Roasted Fig Tartlet",
+    "category": "Artisan Pastries",
+    "price": 120,
+    "tagline": "Nutty almond-flour tartlet baked with honeyed Black Mission figs.",
+    "description": "Golden brown-butter almond frangipane baked inside a crisp pate sucree shell and topped with caramelized Black Mission figs and lemon thyme.",
+    "imageUrl": "/src/assets/images/fig_almond_tartlet_1796273422592.jpg",
+    "illustrationType": "tartlet",
+    "caffeineMg": 0,
+    "calories": 320,
+    "nutrition": {
+      "carbsG": 34,
+      "proteinG": 7,
+      "fatG": 18,
+      "fiberG": 4,
+      "sugarG": 15
+    },
+    "sweetnessLevel": 3,
+    "intensityLevel": 3,
+    "prepMinutes": 2,
+    "origin": "In-House Bakery · California Black Mission Figs",
+    "tastingNotes": [
+      "Browned Butter",
+      "Caramelized Fig",
+      "Toasted Almond"
+    ],
+    "bestMoment": "Morning Ritual",
+    "dietaryTags": [
+      "Vegetarian",
+      "Low Refined Sugar"
+    ],
+    "ingredients": [
+      {
+        "name": "Toasted Almond Frangipane",
+        "source": "Stone-Milled California Almonds",
+        "note": "Baked with browned grass-fed butter for deep hazelnut aroma"
+      },
+      {
+        "name": "Black Mission Figs",
+        "source": "Orchard Harvest",
+        "note": "Slow-roasted with orange blossom honey"
+      }
+    ],
+    "allergens": [
+      "Wheat",
+      "Dairy",
+      "Eggs",
+      "Tree Nuts (Almond)"
+    ],
+    "pairingId": "single-origin-pour-over",
+    "sizeOptions": [
+      {
+        "id": "single",
+        "label": "Individual Tartlet",
+        "priceDelta": 0
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "mascarpone",
+        "label": "Dollop of Whipped Mascarpone",
+        "priceDelta": 30
+      }
+    ]
+  },
+  {
+    "id": "burrata-heirloom-focaccia",
+    "name": "Herbed Focaccia with Whipped Burrata",
+    "category": "Savory Plates",
+    "price": 480,
+    "tagline": "Rosemary sourdough focaccia with creamy burrata and roasted tomatoes.",
+    "description": "48-hour fermented rosemary sea-salt focaccia pressed crisp and filled with creamy pugliese burrata, slow-roasted cherry tomatoes, basil oil, and aged balsamic.",
+    "imageUrl": "/src/assets/images/burrata_rosemary_focaccia_1796273423728.jpg",
+    "illustrationType": "focaccia",
+    "caffeineMg": 0,
+    "calories": 520,
+    "nutrition": {
+      "carbsG": 46,
+      "proteinG": 21,
+      "fatG": 28,
+      "fiberG": 4,
+      "sugarG": 6
+    },
+    "sweetnessLevel": 1,
+    "intensityLevel": 3,
+    "prepMinutes": 8,
+    "origin": "House Kitchen · Local Creamery Burrata",
+    "tastingNotes": [
+      "Creamy Burrata",
+      "Confit Tomato",
+      "Garden Rosemary"
+    ],
+    "bestMoment": "Friend Gatherings",
+    "dietaryTags": [
+      "Vegetarian",
+      "Sourdough Fermented"
+    ],
+    "ingredients": [
+      {
+        "name": "48-Hour Sourdough Focaccia",
+        "source": "Cafe de Bella Bakehouse",
+        "note": "Naturally leavened with extra-virgin olive oil and rosemary"
+      },
+      {
+        "name": "Fresh Stracciatella Burrata",
+        "source": "Artisanal Cheese Maker",
+        "note": "Hand-pulled cream center seasoned with flaky sea salt"
+      },
+      {
+        "name": "Slow-Roasted Cherry Tomatoes",
+        "source": "Greenhouse Vine Harvest",
+        "note": "Confit for 3 hours with garlic cloves and basil oil"
+      }
+    ],
+    "allergens": [
+      "Wheat",
+      "Dairy"
+    ],
+    "pairingId": "yuzu-ceremonial-matcha",
+    "sizeOptions": [
+      {
+        "id": "half",
+        "label": "Cafe Lunch Sandwich",
+        "priceDelta": 0
+      },
+      {
+        "id": "share",
+        "label": "Full Focaccia Share Board",
+        "priceDelta": 300
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "avocado",
+        "label": "Sliced Hass Avocado",
+        "priceDelta": 70
+      },
+      {
+        "id": "chili-crisp",
+        "label": "Calabrian Chili Honey",
+        "priceDelta": 30
+      }
+    ]
+  },
+  {
+    "id": "salted-jaggery-cold-brew",
+    "name": "Salted Palm Jaggery Cold Brew",
+    "category": "Signature Coffee",
+    "price": 150,
+    "tagline": "18-hour Chikmagalur cold brew topped with salted jaggery cream foam.",
+    "description": "Slow-steeped Indian single-estate Arabica cold brew layered over hand-cut crystal ice and crowned with velvety sea-salted palm jaggery sweet cream.",
+    "imageUrl": "/src/assets/images/jaggery_cold_brew_1796273588689.jpg",
+    "illustrationType": "pour-over",
+    "caffeineMg": 185,
+    "calories": 115,
+    "nutrition": {
+      "carbsG": 14,
+      "proteinG": 1.5,
+      "fatG": 5,
+      "fiberG": 0,
+      "sugarG": 11
+    },
+    "sweetnessLevel": 3,
+    "intensityLevel": 4,
+    "prepMinutes": 3,
+    "origin": "Chikmagalur, Karnataka · Shade-Grown Selection 9",
+    "tastingNotes": [
+      "Palm Jaggery",
+      "Roasted Cacao",
+      "Flaky Sea Salt"
+    ],
+    "bestMoment": "Study & Focus",
+    "dietaryTags": [
+      "Gluten-Free",
+      "Dairy-Free Option",
+      "Unrefined Sweetener"
+    ],
+    "ingredients": [
+      {
+        "name": "18-Hour Chikmagalur Cold Brew",
+        "source": "Bababudangiri High-Elevation Estate",
+        "note": "Coarse-ground and cold-filtered for silky chocolate sweetness without bitterness"
+      },
+      {
+        "name": "Salted Palm Jaggery Cream",
+        "source": "Tamil Nadu Toddy Palm Artisans",
+        "note": "Mineral-rich jaggery reduction whipped with cold cream and sea salt"
+      }
+    ],
+    "allergens": [
+      "Dairy (in cream cap; oat cream available)"
+    ],
+    "pairingId": "dark-chocolate-kouign-amann",
+    "baristaTip": {
+      "headline": "Tilt Gently Instead of Stirring",
+      "advice": "Sip straight from the glass rim so cool, mineral-rich salted jaggery foam cascades naturally into the dark Chikmagalur cold brew.",
+      "ritualNote": "Serve over clear block ice",
+      "baristaName": "Mateo, Head Barista"
+    },
+    "sizeOptions": [
+      {
+        "id": "12oz",
+        "label": "12 oz Tall Crystal",
+        "priceDelta": 0
+      },
+      {
+        "id": "16oz",
+        "label": "16 oz Focus Carafe",
+        "priceDelta": 40
+      }
+    ],
+    "milkOptions": [
+      {
+        "id": "whole",
+        "label": "Salted Dairy Cream Cap",
+        "priceDelta": 0
+      },
+      {
+        "id": "oat",
+        "label": "Salted Oat Sweet Foam",
+        "priceDelta": 20
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "extra-shot",
+        "label": "Double Espresso Floater",
+        "priceDelta": 40
+      },
+      {
+        "id": "orange-peel",
+        "label": "Candied Nagpur Orange Twist",
+        "priceDelta": 15
+      }
+    ]
+  },
+  {
+    "id": "saffron-pistachio-latte",
+    "name": "Kashmiri Saffron & Pistachio Latte",
+    "category": "Signature Coffee",
+    "price": 210,
+    "tagline": "Velvety double espresso steeped with Pampore saffron and crushed pistachios.",
+    "description": "Aromatic double espresso folded into saffron-infused steamed milk, lightly sweetened with cardamom blossom honey and finished with roasted emerald pistachio crumble.",
+    "imageUrl": "/src/assets/images/saffron_pistachio_latte_1796273589728.jpg",
+    "illustrationType": "flat-white",
+    "caffeineMg": 145,
+    "calories": 180,
+    "nutrition": {
+      "carbsG": 19,
+      "proteinG": 7,
+      "fatG": 8,
+      "fiberG": 1,
+      "sugarG": 13
+    },
+    "sweetnessLevel": 3,
+    "intensityLevel": 3,
+    "prepMinutes": 4,
+    "origin": "Huila & Pampore · Single-Origin Reserve",
+    "tastingNotes": [
+      "Kashmiri Saffron",
+      "Roasted Pistachio",
+      "Warm Brioche"
+    ],
+    "bestMoment": "Date Nook",
+    "dietaryTags": [
+      "Gluten-Free",
+      "Dairy-Free Option"
+    ],
+    "ingredients": [
+      {
+        "name": "Double Ristretto Espresso",
+        "source": "Huila High-Altitude Co-op",
+        "note": "Pulled short for creamy sweetness that complements floral spices"
+      },
+      {
+        "name": "Grade-A Mongra Saffron Threads",
+        "source": "Pampore Valley Harvest",
+        "note": "Warm-steeped in milk for golden color and honeyed aroma"
+      },
+      {
+        "name": "Crushed Roasted Pistachios",
+        "source": "Bronte & Iranian Nut Roastery",
+        "note": "Toasted lightly to bring out nutty warmth"
+      }
+    ],
+    "allergens": [
+      "Dairy (swappable to Oat)",
+      "Tree Nuts (Pistachio)"
+    ],
+    "pairingId": "brown-butter-almond-financier",
+    "baristaTip": {
+      "headline": "Use the Demitasse Spoon at the Finish",
+      "advice": "Crushed roasted pistachios soften in the golden saffron microfoam as you drink—scoop the last spoonful for a fragrant nutty finish.",
+      "ritualNote": "Steeped fresh for 90 seconds",
+      "baristaName": "Mateo, Head Barista"
+    },
+    "sizeOptions": [
+      {
+        "id": "8oz",
+        "label": "8 oz Ceramic Cup",
+        "priceDelta": 0
+      },
+      {
+        "id": "12oz",
+        "label": "12 oz Generous Mug",
+        "priceDelta": 40
+      }
+    ],
+    "milkOptions": [
+      {
+        "id": "whole",
+        "label": "Whole Jersey Milk",
+        "priceDelta": 0
+      },
+      {
+        "id": "oat",
+        "label": "Barista Oat Milk",
+        "priceDelta": 20
+      },
+      {
+        "id": "almond",
+        "label": "Organic Almond Milk",
+        "priceDelta": 20
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "extra-shot",
+        "label": "Extra Espresso Shot",
+        "priceDelta": 40
+      },
+      {
+        "id": "iced",
+        "label": "Serve Over Ice",
+        "priceDelta": 0
+      }
+    ]
+  },
+  {
+    "id": "hibiscus-oolong-spritz",
+    "name": "Sparkling Hibiscus & Roasted Oolong",
+    "category": "Matcha & Tea",
+    "price": 130,
+    "tagline": "Chilled Dong Ding oolong infused with crimson hibiscus and lime twist.",
+    "description": "High-mountain roasted oolong cold-brewed overnight with sun-dried hibiscus calyces, brightened with fresh lime zest and sparkling botanical mineral water.",
+    "imageUrl": "/src/assets/images/hibiscus_oolong_spritz_1796273589349.jpg",
+    "illustrationType": "hojicha",
+    "caffeineMg": 45,
+    "calories": 45,
+    "nutrition": {
+      "carbsG": 11,
+      "proteinG": 0.2,
+      "fatG": 0,
+      "fiberG": 0,
+      "sugarG": 9
+    },
+    "sweetnessLevel": 2,
+    "intensityLevel": 3,
+    "prepMinutes": 3,
+    "origin": "Nantou, Taiwan · Charcoal-Baked Oolong",
+    "tastingNotes": [
+      "Tart Hibiscus",
+      "Toasted Orchid",
+      "Crisp Lime"
+    ],
+    "bestMoment": "Friend Gatherings",
+    "dietaryTags": [
+      "Vegan",
+      "Dairy-Free",
+      "Gluten-Free",
+      "Low Calorie"
+    ],
+    "ingredients": [
+      {
+        "name": "Dong Ding Roasted Oolong",
+        "source": "Lugu Township Tea Gardens",
+        "note": "Medium charcoal roast lending honeyed stone-fruit depth"
+      },
+      {
+        "name": "Sun-Dried Crimson Hibiscus",
+        "source": "Nilgiri Botanical Collective",
+        "note": "Cold-steeped for vibrant ruby acidity without astringency"
+      },
+      {
+        "name": "Fresh Lime & Mint Sprig",
+        "source": "Cafe de Bella Courtyard Planters",
+        "note": "Expressed aromatic oils over sparkling mineral water"
+      }
+    ],
+    "allergens": [
+      "None"
+    ],
+    "pairingId": "avocado-dukkah-tartine",
+    "sizeOptions": [
+      {
+        "id": "12oz",
+        "label": "12 oz Fluted Highball",
+        "priceDelta": 0
+      },
+      {
+        "id": "16oz",
+        "label": "16 oz Pitcher Glass",
+        "priceDelta": 35
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "ginger-syrup",
+        "label": "Pressed Ginger Honey",
+        "priceDelta": 15
+      },
+      {
+        "id": "chia-basil",
+        "label": "Sweet Sabja Basil Seeds",
+        "priceDelta": 15
+      }
+    ]
+  },
+  {
+    "id": "kashmiri-saffron-chai",
+    "name": "Spiced Kashmiri Saffron & Almond Chai",
+    "category": "Matcha & Tea",
+    "price": 100,
+    "tagline": "Single-estate Assam simmered with cardamom, cinnamon, and slivered almonds.",
+    "description": "Slow-simmered Assam second-flush black tea steeped with freshly crushed green cardamom, Ceylon cinnamon bark, ginger root, Kashmiri saffron, and toasted almond slivers.",
+    "imageUrl": "/src/assets/images/saffron_masala_chai_1796273590891.jpg",
+    "illustrationType": "hojicha",
+    "caffeineMg": 65,
+    "calories": 150,
+    "nutrition": {
+      "carbsG": 18,
+      "proteinG": 5,
+      "fatG": 6,
+      "fiberG": 1,
+      "sugarG": 12
+    },
+    "sweetnessLevel": 3,
+    "intensityLevel": 4,
+    "prepMinutes": 5,
+    "origin": "Upper Assam & Wayanad Spices",
+    "tastingNotes": [
+      "Green Cardamom",
+      "Assam Malt",
+      "Toasted Almond"
+    ],
+    "bestMoment": "Morning Ritual",
+    "dietaryTags": [
+      "Gluten-Free",
+      "Dairy-Free Option"
+    ],
+    "ingredients": [
+      {
+        "name": "Assam Second-Flush CTC & Orthodox",
+        "source": "Jorhat Single-Garden Harvest",
+        "note": "Rich malty backbone that stands up to whole crushed spices"
+      },
+      {
+        "name": "Whole Spice Masala Infusion",
+        "source": "Wayanad Spice Co-op",
+        "note": "Freshly mortared cardamom, cinnamon, clove, and heirloom ginger"
+      },
+      {
+        "name": "Slivered Mamra Almonds & Saffron",
+        "source": "Kashmir Valley Growers",
+        "note": "Garnished warm over velvety textured milk"
+      }
+    ],
+    "allergens": [
+      "Dairy (swappable to Oat)",
+      "Tree Nuts (Almond)"
+    ],
+    "pairingId": "sicilian-pistachio-croissant",
+    "baristaTip": {
+      "headline": "Breathe In the Freshly Mortared Spice",
+      "advice": "We crush whole green cardamom and cinnamon bark just before simmering—pause for one warm aromatic breath before taking your first sip.",
+      "ritualNote": "Simmered fresh in small brass pots",
+      "baristaName": "Sora, Tea Specialist"
+    },
+    "sizeOptions": [
+      {
+        "id": "8oz",
+        "label": "8 oz Stoneware Cup",
+        "priceDelta": 0
+      },
+      {
+        "id": "12oz",
+        "label": "12 oz Comfort Mug",
+        "priceDelta": 30
+      }
+    ],
+    "milkOptions": [
+      {
+        "id": "whole",
+        "label": "Whole Jersey Milk",
+        "priceDelta": 0
+      },
+      {
+        "id": "oat",
+        "label": "Barista Oat Milk",
+        "priceDelta": 15
+      },
+      {
+        "id": "almond",
+        "label": "Organic Almond Milk",
+        "priceDelta": 15
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "extra-ginger",
+        "label": "Extra Crushed Ginger Kick",
+        "priceDelta": 10
+      },
+      {
+        "id": "dirty-shot",
+        "label": "Make It Dirty (Single Espresso)",
+        "priceDelta": 40
+      }
+    ]
+  },
+  {
+    "id": "dark-chocolate-kouign-amann",
+    "name": "Valrhona Dark Chocolate Kouign-Amann",
+    "category": "Artisan Pastries",
+    "price": 150,
+    "tagline": "Caramelized Breton pastry layered with 70% Guanaja chocolate ganache.",
+    "description": "Flaky salted cultured-butter Breton dough folded with raw cane sugar until shatteringly caramelized outside, hiding a molten center of 70% Valrhona dark chocolate.",
+    "imageUrl": "/src/assets/images/chocolate_kouign_amann_1796273590212.jpg",
+    "illustrationType": "tartlet",
+    "caffeineMg": 18,
+    "calories": 435,
+    "nutrition": {
+      "carbsG": 46,
+      "proteinG": 7,
+      "fatG": 24,
+      "fiberG": 4,
+      "sugarG": 21
+    },
+    "sweetnessLevel": 4,
+    "intensityLevel": 4,
+    "prepMinutes": 2,
+    "origin": "In-House Bakery · Valrhona 70% Guanaja",
+    "tastingNotes": [
+      "Caramelized Crust",
+      "70% Dark Chocolate",
+      "Salted Butter"
+    ],
+    "bestMoment": "Morning Ritual",
+    "dietaryTags": [
+      "Vegetarian",
+      "Baked Fresh Daily"
+    ],
+    "ingredients": [
+      {
+        "name": "Cultured Brittany-Style Butter Dough",
+        "source": "Cafe de Bella Bakehouse",
+        "note": "Folded with turbinado sugar and flaky salt for a glass-crisp base"
+      },
+      {
+        "name": "Valrhona Guanaja 70% Ganache",
+        "source": "Tain-l'Hermitage Chocolate",
+        "note": "Bitter-sweet roasted cacao core balanced by salted caramel"
+      }
+    ],
+    "allergens": [
+      "Wheat",
+      "Dairy",
+      "Soy (trace in chocolate)"
+    ],
+    "pairingId": "salted-jaggery-cold-brew",
+    "baristaTip": {
+      "headline": "Enjoy Warm While the Sugar Shell Snaps",
+      "advice": "Ask our pastry counter for a 90-second hearth warm-up so the Guanaja dark chocolate heart softens beneath the crisp caramelized crust.",
+      "ritualNote": "Pairs effortlessly with cold brew or pour-over",
+      "baristaName": "Claire, Head Baker"
+    },
+    "sizeOptions": [
+      {
+        "id": "standard",
+        "label": "Whole Caramelized Pastry",
+        "priceDelta": 0
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "warmed",
+        "label": "Hearth-Warmed to Order",
+        "priceDelta": 0
+      },
+      {
+        "id": "creme-fraiche",
+        "label": "Side of Vanilla Crème Fraîche",
+        "priceDelta": 30
+      }
+    ]
+  },
+  {
+    "id": "avocado-dukkah-tartine",
+    "name": "Smashed Avocado & Dukkah Sourdough",
+    "category": "Savory Plates",
+    "price": 360,
+    "tagline": "Whipped lemon labneh, crushed avocado, toasted nut dukkah, and pomegranate.",
+    "description": "Thick-sliced country sourdough griddled golden, layered with tangy whipped herb labneh, smashed ripe avocado, crunchy pistachio-sesame dukkah, and ruby pomegranate jewels.",
+    "imageUrl": "/src/assets/images/avocado_dukkah_tartine_1796273591029.jpg",
+    "illustrationType": "focaccia",
+    "caffeineMg": 0,
+    "calories": 440,
+    "nutrition": {
+      "carbsG": 39,
+      "proteinG": 14,
+      "fatG": 25,
+      "fiberG": 8.5,
+      "sugarG": 5
+    },
+    "sweetnessLevel": 1,
+    "intensityLevel": 3,
+    "prepMinutes": 7,
+    "origin": "House Kitchen · 36-Hour Levain Sourdough",
+    "tastingNotes": [
+      "Creamy Avocado",
+      "Toasted Dukkah",
+      "Bright Pomegranate"
+    ],
+    "bestMoment": "Study & Focus",
+    "dietaryTags": [
+      "Vegetarian",
+      "High Fiber",
+      "Sourdough Fermented"
+    ],
+    "ingredients": [
+      {
+        "name": "Country Levain Sourdough",
+        "source": "Cafe de Bella Bakehouse",
+        "note": "36-hour cold proof with stone-ground heritage wheat"
+      },
+      {
+        "name": "Whipped Herb Labneh & Avocado",
+        "source": "Local Creamery & Orchard Harvest",
+        "note": "Brightened with preserved lemon zest and cold-pressed olive oil"
+      },
+      {
+        "name": "Toasted Pistachio-Coriander Dukkah",
+        "source": "House Spice Blend",
+        "note": "Coarsely crushed hazelnuts, sesame, cumin, and toasted coriander"
+      }
+    ],
+    "allergens": [
+      "Wheat",
+      "Dairy",
+      "Sesame",
+      "Tree Nuts (Pistachio, Hazelnut)"
+    ],
+    "pairingId": "hibiscus-oolong-spritz",
+    "sizeOptions": [
+      {
+        "id": "single",
+        "label": "Single Open Tartine",
+        "priceDelta": 0
+      },
+      {
+        "id": "double",
+        "label": "Two-Slice Brunch Plate",
+        "priceDelta": 220
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "poached-egg",
+        "label": "Soft-Poached Pasture Egg",
+        "priceDelta": 70
+      },
+      {
+        "id": "feta-crumble",
+        "label": "Aged Sheep's Milk Feta",
+        "priceDelta": 50
+      }
+    ]
+  },
+  {
+    "id": "old-delhi-cold-coffee",
+    "name": "Old Delhi Whipped Cold Coffee",
+    "category": "Signature Coffee",
+    "price": 160,
+    "tagline": "Thick hand-whipped Chikmagalur espresso froth with dark cocoa and jaggery dust.",
+    "description": "Inspired by iconic Delhi neighborhood cafe cold coffee—slow-roasted Indian Arabica double espresso whipped with chilled milk, toasted hazelnut cream, and dark cacao shavings.",
+    "imageUrl": "/src/assets/images/delhi_cold_coffee_1796391150975.jpg",
+    "illustrationType": "pour-over",
+    "caffeineMg": 150,
+    "calories": 195,
+    "nutrition": {
+      "carbsG": 24,
+      "proteinG": 6,
+      "fatG": 8,
+      "fiberG": 0.8,
+      "sugarG": 18
+    },
+    "sweetnessLevel": 4,
+    "intensityLevel": 3,
+    "prepMinutes": 4,
+    "origin": "Chikmagalur, Karnataka · Dark Velvet Roast",
+    "tastingNotes": [
+      "Whipped Espresso Crema",
+      "Dark Cocoa",
+      "Toasted Hazelnut"
+    ],
+    "bestMoment": "Friend Gatherings",
+    "dietaryTags": [
+      "Gluten-Free",
+      "Dairy-Free Option"
+    ],
+    "ingredients": [
+      {
+        "name": "Chikmagalur Double Espresso",
+        "source": "Bababudangiri Single-Estate",
+        "note": "Whipped vigorously with ice for thick cafe-style foam"
+      },
+      {
+        "name": "Chilled Whole Milk & Palm Jaggery",
+        "source": "Haryana Cooperative Dairy",
+        "note": "Lightly sweetened with mineral-rich jaggery instead of refined syrup"
+      },
+      {
+        "name": "Dark Cacao Shavings",
+        "source": "Idukki Single-Origin Cacao",
+        "note": "Dusted fresh across the thick coffee cap"
+      }
+    ],
+    "allergens": [
+      "Dairy (swappable to Oat)"
+    ],
+    "pairingId": "delhi-chili-cheese-toast",
+    "baristaTip": {
+      "headline": "Fold the Cocoa Froth Downward",
+      "advice": "Use the brass spoon to swirl the dense cocoa-dusted foam halfway into the chilled espresso before taking your first sip.",
+      "ritualNote": "Whisked cold to order for maximum froth",
+      "baristaName": "Hitesh Kumar, Head Baker and Roaster"
+    },
+    "sizeOptions": [
+      {
+        "id": "12oz",
+        "label": "12 oz Classic Glass",
+        "priceDelta": 0
+      },
+      {
+        "id": "16oz",
+        "label": "16 oz Rajouri Tall Glass",
+        "priceDelta": 40
+      }
+    ],
+    "milkOptions": [
+      {
+        "id": "whole",
+        "label": "Chilled Whole Milk",
+        "priceDelta": 0
+      },
+      {
+        "id": "oat",
+        "label": "Barista Oat Milk",
+        "priceDelta": 20
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "extra-shot",
+        "label": "Extra Strong Espresso Shot",
+        "priceDelta": 35
+      },
+      {
+        "id": "hazelnut",
+        "label": "Roasted Hazelnut Praline Swirl",
+        "priceDelta": 20
+      }
+    ]
+  },
+  {
+    "id": "rose-gulkand-latte",
+    "name": "Pushkar Rose Gulkand Cold Latte",
+    "category": "Signature Coffee",
+    "price": 170,
+    "tagline": "Iced double espresso poured over sun-cured Pushkar rose gulkand and cardamom milk.",
+    "description": "Aromatic double espresso layered over chilled milk infused with slow-cooked Pushkar damask rose petal gulkand, freshly cracked green cardamom, and crushed pistachio.",
+    "imageUrl": "/src/assets/images/rose_gulkand_latte_1796391152558.jpg",
+    "illustrationType": "flat-white",
+    "caffeineMg": 140,
+    "calories": 185,
+    "nutrition": {
+      "carbsG": 23,
+      "proteinG": 6,
+      "fatG": 7,
+      "fiberG": 1,
+      "sugarG": 17
+    },
+    "sweetnessLevel": 3,
+    "intensityLevel": 3,
+    "prepMinutes": 4,
+    "origin": "Coorg Espresso & Pushkar Damask Rose",
+    "tastingNotes": [
+      "Damask Rose",
+      "Green Cardamom",
+      "Velvet Espresso"
+    ],
+    "bestMoment": "Date Nook",
+    "dietaryTags": [
+      "Gluten-Free",
+      "Dairy-Free Option"
+    ],
+    "ingredients": [
+      {
+        "name": "Sun-Cooked Pushkar Gulkand",
+        "source": "Rajasthan Rose Growers",
+        "note": "Damask petals cured with rock sugar for cooling floral depth"
+      },
+      {
+        "name": "Coorg Double Espresso",
+        "source": "Shade-Grown Kodagu Farms",
+        "note": "Smooth roasted nut profile that balances rose aromatics"
+      },
+      {
+        "name": "Green Cardamom & Pistachio Dust",
+        "source": "Idukki & Bronte Roastery",
+        "note": "Freshly mortared over chilled crystal ice"
+      }
+    ],
+    "allergens": [
+      "Dairy (swappable to Almond/Oat)",
+      "Tree Nuts (Pistachio)"
+    ],
+    "pairingId": "shahi-saffron-brioche",
+    "baristaTip": {
+      "headline": "Stir From the Fluted Base",
+      "advice": "Sun-cured rose gulkand rests at the bottom of the crystal glass—stir gently upward so cardamom and espresso blend evenly.",
+      "ritualNote": "Refreshing cooling finish for Delhi afternoons",
+      "baristaName": "Bela Sharma, Tea and Botanical Specialist"
+    },
+    "sizeOptions": [
+      {
+        "id": "10oz",
+        "label": "10 oz Fluted Crystal",
+        "priceDelta": 0
+      },
+      {
+        "id": "14oz",
+        "label": "14 oz Tall Glass",
+        "priceDelta": 40
+      }
+    ],
+    "milkOptions": [
+      {
+        "id": "whole",
+        "label": "Chilled Whole Milk",
+        "priceDelta": 0
+      },
+      {
+        "id": "almond",
+        "label": "Organic Almond Milk",
+        "priceDelta": 20
+      },
+      {
+        "id": "oat",
+        "label": "Barista Oat Milk",
+        "priceDelta": 20
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "extra-shot",
+        "label": "Extra Espresso Shot",
+        "priceDelta": 35
+      },
+      {
+        "id": "pistachio-dust",
+        "label": "Extra Crushed Pistachio",
+        "priceDelta": 20
+      }
+    ]
+  },
+  {
+    "id": "jamun-mint-fizz",
+    "name": "Delhi Jamun & Mint Botanical Fizz",
+    "category": "Matcha & Tea",
+    "price": 140,
+    "tagline": "Chilled Darjeeling iced tea shaken with black jamun plum, garden mint, and kala namak.",
+    "description": "Inspired by classic Delhi summers—wild Indian black jamun pulp cold-steeped with Darjeeling first-flush tea, bruised garden mint, roasted cumin, and sparkling tonic.",
+    "imageUrl": "/src/assets/images/jamun_mint_fizz_1796391151762.jpg",
+    "illustrationType": "hojicha",
+    "caffeineMg": 35,
+    "calories": 65,
+    "nutrition": {
+      "carbsG": 16,
+      "proteinG": 0.4,
+      "fatG": 0,
+      "fiberG": 1.2,
+      "sugarG": 13
+    },
+    "sweetnessLevel": 2,
+    "intensityLevel": 3,
+    "prepMinutes": 3,
+    "origin": "Darjeeling First-Flush & North Indian Jamun",
+    "tastingNotes": [
+      "Tart Black Jamun",
+      "Garden Mint",
+      "Kala Namak Sparkle"
+    ],
+    "bestMoment": "Friend Gatherings",
+    "dietaryTags": [
+      "Vegan",
+      "Dairy-Free",
+      "Gluten-Free",
+      "Low Calorie"
+    ],
+    "ingredients": [
+      {
+        "name": "Wild Jamun Fruit Reduction",
+        "source": "Haryana Orchard Harvest",
+        "note": "Cold-pressed purple plum pulp rich in natural antioxidants"
+      },
+      {
+        "name": "Darjeeling First-Flush Cold Steep",
+        "source": "Kurseong Tea Estate",
+        "note": "Delicate muscatel leaf brewed overnight at 4°C"
+      },
+      {
+        "name": "Mint, Lime & Himalayan Kala Namak",
+        "source": "Rajouri Garden Herb Planters",
+        "note": "Crisp tangy street-style mineral finish"
+      }
+    ],
+    "allergens": [
+      "None"
+    ],
+    "pairingId": "paneer-tikka-melt",
+    "baristaTip": {
+      "headline": "Sip Cold With the Mint Aroma",
+      "advice": "Gently press the fresh mint sprig against the ice before sipping to awaken the tart jamun and kala namak spice notes.",
+      "ritualNote": "Zero dairy · Built for warm Delhi afternoons",
+      "baristaName": "Bela Sharma, Tea and Botanical Specialist"
+    },
+    "sizeOptions": [
+      {
+        "id": "12oz",
+        "label": "12 oz Tall Crystal",
+        "priceDelta": 0
+      },
+      {
+        "id": "16oz",
+        "label": "16 oz Cooler Carafe",
+        "priceDelta": 35
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "kala-namak-lime",
+        "label": "Extra Kala Namak & Lime Rim",
+        "priceDelta": 15
+      },
+      {
+        "id": "sabja",
+        "label": "Soaked Sabja Basil Seeds",
+        "priceDelta": 15
+      }
+    ]
+  },
+  {
+    "id": "shahi-saffron-brioche",
+    "name": "Shahi Saffron & Rabri Brioche Toast",
+    "category": "Artisan Pastries",
+    "price": 190,
+    "tagline": "Caramelized Old Delhi shahi-tukda style brioche crowned with cardamom rabri and pistachios.",
+    "description": "Thick-cut house brioche crisped in cultured ghee and soaked in Pampore saffron-cardamom syrup, finished with slow-reduced rabri cream and roasted emerald pistachios.",
+    "imageUrl": "/src/assets/images/shahi_saffron_brioche_1796391152237.jpg",
+    "illustrationType": "tartlet",
+    "caffeineMg": 0,
+    "calories": 385,
+    "nutrition": {
+      "carbsG": 42,
+      "proteinG": 9,
+      "fatG": 19,
+      "fiberG": 2,
+      "sugarG": 22
+    },
+    "sweetnessLevel": 4,
+    "intensityLevel": 3,
+    "prepMinutes": 5,
+    "origin": "In-House Bakehouse · Pampore Saffron",
+    "tastingNotes": [
+      "Caramelized Ghee Crust",
+      "Cardamom Rabri",
+      "Kashmiri Saffron"
+    ],
+    "bestMoment": "Date Nook",
+    "dietaryTags": [
+      "Vegetarian",
+      "Baked Fresh Daily"
+    ],
+    "ingredients": [
+      {
+        "name": "Cultured Butter & Ghee Brioche",
+        "source": "Cafe de Bella Bakehouse",
+        "note": "Griddled golden for a crisp caramelized edge and custard center"
+      },
+      {
+        "name": "Slow-Reduced Cardamom Rabri",
+        "source": "Daily Kettle Reduction",
+        "note": "Simmered whole milk thickened naturally with crushed green cardamom"
+      },
+      {
+        "name": "Mongra Saffron & Pistachios",
+        "source": "Pampore Valley & Roasted Nut Co-op",
+        "note": "Steeped warm for vibrant golden aroma"
+      }
+    ],
+    "allergens": [
+      "Wheat",
+      "Dairy",
+      "Eggs",
+      "Tree Nuts (Pistachio)"
+    ],
+    "pairingId": "kashmiri-saffron-chai",
+    "baristaTip": {
+      "headline": "Enjoy Warm From the Hearth",
+      "advice": "Served warm so the saffron-soaked brioche edge stays crisp beneath the cool, silky cardamom rabri cream.",
+      "ritualNote": "Inspired by Chandni Chowk shahi tukda",
+      "baristaName": "Aarnav Sharma, Head Viennoiserie Baker"
+    },
+    "sizeOptions": [
+      {
+        "id": "single",
+        "label": "Single Brioche Slice",
+        "priceDelta": 0
+      },
+      {
+        "id": "share",
+        "label": "Two-Slice Sharing Plate",
+        "priceDelta": 120
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "extra-rabri",
+        "label": "Extra Pitcher of Saffron Rabri",
+        "priceDelta": 40
+      }
+    ]
+  },
+  {
+    "id": "paneer-tikka-melt",
+    "name": "Smoked Paneer Tikka Sourdough Melt",
+    "category": "Savory Plates",
+    "price": 340,
+    "tagline": "Char-grilled malai paneer tikka, mint-coriander chutney, and pickled onions on rosemary sourdough.",
+    "description": "Naturally fermented rosemary sourdough toasted crisp with tandoor-spiced smoky paneer tikka cubes, bright Delhi-style green mint chutney, melted aged cheddar, and pickled pink onions.",
+    "imageUrl": "/src/assets/images/paneer_tikka_focaccia_1796391152032.jpg",
+    "illustrationType": "focaccia",
+    "caffeineMg": 0,
+    "calories": 510,
+    "nutrition": {
+      "carbsG": 44,
+      "proteinG": 24,
+      "fatG": 25,
+      "fiberG": 4.5,
+      "sugarG": 5
+    },
+    "sweetnessLevel": 1,
+    "intensityLevel": 4,
+    "prepMinutes": 8,
+    "origin": "House Kitchen · Fresh Malai Paneer",
+    "tastingNotes": [
+      "Smoky Tandoor Spice",
+      "Fresh Mint Chutney",
+      "Crisp Sourdough"
+    ],
+    "bestMoment": "Friend Gatherings",
+    "dietaryTags": [
+      "Vegetarian",
+      "High Protein",
+      "Sourdough Fermented"
+    ],
+    "ingredients": [
+      {
+        "name": "Tandoor-Roasted Malai Paneer",
+        "source": "Fresh Daily Dairy Curd",
+        "note": "Marinated in hung curd, Kashmiri chili, kasuri methi, and roasted cumin"
+      },
+      {
+        "name": "Stone-Ground Mint & Coriander Chutney",
+        "source": "Kitchen Herb Mortar",
+        "note": "Brightened with raw mango amchur and green chili"
+      },
+      {
+        "name": "36-Hour Rosemary Sourdough",
+        "source": "Cafe de Bella Bakehouse",
+        "note": "Pressed golden in cultured butter for clean crunch"
+      }
+    ],
+    "allergens": [
+      "Wheat",
+      "Dairy"
+    ],
+    "pairingId": "jamun-mint-fizz",
+    "baristaTip": {
+      "headline": "Dip Every Bite in Extra Mint Chutney",
+      "advice": "Served with a side bowl of freshly ground Delhi coriander-mint chutney to balance the smoky malai paneer and melted cheese.",
+      "ritualNote": "Prepared fresh on order · High-protein favorite",
+      "baristaName": "Hitesh Kumar, Head Baker and Roaster"
+    },
+    "sizeOptions": [
+      {
+        "id": "single",
+        "label": "Single Pressed Sandwich",
+        "priceDelta": 0
+      },
+      {
+        "id": "double",
+        "label": "Two-Half Platter",
+        "priceDelta": 180
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "extra-paneer",
+        "label": "Double Paneer Tikka Filling",
+        "priceDelta": 40
+      },
+      {
+        "id": "mint-chutney",
+        "label": "Extra Side of Mint Chutney",
+        "priceDelta": 20
+      }
+    ]
+  },
+  {
+    "id": "delhi-chili-cheese-toast",
+    "name": "Rajouri Chili-Cheese & Herb Toastie",
+    "category": "Savory Plates",
+    "price": 260,
+    "tagline": "Golden butter-toasted sourdough loaded with melted herb cheddar, green chilies, and tamarind relish.",
+    "description": "A Delhi cafe staple elevated on our 36-hour levain sourdough—toasted crisp with cultured butter, bubbling sharp cheddar, fresh green chilies, coriander, and sweet-tangy tamarind-date chutney.",
+    "imageUrl": "/src/assets/images/delhi_chili_cheese_toast_1796391152553.jpg",
+    "illustrationType": "focaccia",
+    "caffeineMg": 0,
+    "calories": 430,
+    "nutrition": {
+      "carbsG": 38,
+      "proteinG": 17,
+      "fatG": 23,
+      "fiberG": 3.5,
+      "sugarG": 6
+    },
+    "sweetnessLevel": 1,
+    "intensityLevel": 4,
+    "prepMinutes": 6,
+    "origin": "House Kitchen · Levain Sourdough",
+    "tastingNotes": [
+      "Sharp Cheddar Melt",
+      "Fresh Green Chili",
+      "Tangy Tamarind"
+    ],
+    "bestMoment": "Study & Focus",
+    "dietaryTags": [
+      "Vegetarian",
+      "Sourdough Fermented"
+    ],
+    "ingredients": [
+      {
+        "name": "Country Levain Sourdough",
+        "source": "Cafe de Bella Bakehouse",
+        "note": "Toasted with cultured salted butter for crunch without sogginess"
+      },
+      {
+        "name": "Sharp Cheddar & Green Chili Blend",
+        "source": "Artisan Creamery & Local Greens",
+        "note": "Folded with fresh coriander, garlic, and toasted cumin"
+      },
+      {
+        "name": "House Tamarind-Date Relish",
+        "source": "In-House Kitchen Reduction",
+        "note": "Sweet and tangy dipping chutney inspired by Delhi street favorites"
+      }
+    ],
+    "allergens": [
+      "Wheat",
+      "Dairy"
+    ],
+    "pairingId": "old-delhi-cold-coffee",
+    "baristaTip": {
+      "headline": "Pair With Old Delhi Cold Coffee",
+      "advice": "The crisp green-chili cheese heat and sweet tamarind relish balance creamy whipped cold coffee—an unmistakable Delhi evening classic.",
+      "ritualNote": "Served piping hot from the deck oven",
+      "baristaName": "Aarnav Sharma, Head Viennoiserie Baker"
+    },
+    "sizeOptions": [
+      {
+        "id": "single",
+        "label": "Single Open Toastie",
+        "priceDelta": 0
+      },
+      {
+        "id": "share",
+        "label": "Two-Piece Share Plate",
+        "priceDelta": 140
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "tandoori-paneer-bits",
+        "label": "Add Roasted Masala Paneer",
+        "priceDelta": 40
+      },
+      {
+        "id": "tamarind-relish",
+        "label": "Extra Tamarind-Date Relish",
+        "priceDelta": 20
+      }
+    ]
+  },
+  {
+    "id": "butter-chicken-sourdough-melt",
+    "name": "Old Delhi Butter Chicken Sourdough Melt",
+    "category": "Savory Plates",
+    "price": 390,
+    "tagline": "Smoky tandoori chicken simmered in Kashmiri tomato makhani glaze on crisp rosemary sourdough.",
+    "description": "Boneless charred chicken tikka folded into velvety fenugreek-scented makhani sauce, layered with aged cheddar, pickled pink shallots, and fresh cilantro on 36-hour sourdough.",
+    "imageUrl": "/src/assets/images/butter_chicken_melt_1796392284564.jpg",
+    "illustrationType": "focaccia",
+    "caffeineMg": 0,
+    "calories": 565,
+    "nutrition": {
+      "carbsG": 42,
+      "proteinG": 34,
+      "fatG": 28,
+      "fiberG": 3.5,
+      "sugarG": 6
+    },
+    "sweetnessLevel": 2,
+    "intensityLevel": 4,
+    "prepMinutes": 9,
+    "origin": "House Kitchen · Chicken Only · Delhi Makhani",
+    "tastingNotes": [
+      "Smoky Tandoori Chicken",
+      "Velvet Tomato Makhani",
+      "Kasuri Methi"
+    ],
+    "bestMoment": "Friend Gatherings",
+    "dietaryTags": [
+      "Non-Veg (Chicken)",
+      "High Protein",
+      "Sourdough Fermented"
+    ],
+    "ingredients": [
+      {
+        "name": "Char-Grilled Tandoori Chicken Breast",
+        "source": "Farm-Assured Poultry",
+        "note": "Marinated in hung curd, Kashmiri red chili, ginger, and roasted cumin"
+      },
+      {
+        "name": "Slow-Simmered Makhani Reduction",
+        "source": "In-House Kitchen",
+        "note": "Vine tomatoes, toasted cashew cream, cultured butter, and dried fenugreek"
+      },
+      {
+        "name": "36-Hour Rosemary Sourdough",
+        "source": "Cafe de Bella Bakehouse",
+        "note": "Pressed golden for crisp edges that hold rich sauce cleanly"
+      }
+    ],
+    "allergens": [
+      "Wheat",
+      "Dairy",
+      "Tree Nuts (Cashew in glaze)"
+    ],
+    "pairingId": "old-delhi-cold-coffee",
+    "baristaTip": {
+      "headline": "Pair With Crisp Mint Lime Dip",
+      "advice": "Served with spiced makhani-lime dip and pickled shallots to cut through the rich butter-tomato glaze.",
+      "ritualNote": "Prepared fresh with 100% boneless chicken",
+      "baristaName": "Hitesh Kumar, Head Baker and Roaster"
+    },
+    "sizeOptions": [
+      {
+        "id": "single",
+        "label": "Single Pressed Sandwich",
+        "priceDelta": 0
+      },
+      {
+        "id": "double",
+        "label": "Two-Half Platter",
+        "priceDelta": 190
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "extra-chicken",
+        "label": "Double Tandoori Chicken Portion",
+        "priceDelta": 60
+      },
+      {
+        "id": "mint-chutney",
+        "label": "Side of Mint-Coriander Chutney",
+        "priceDelta": 20
+      }
+    ]
+  },
+  {
+    "id": "chicken-tikka-croissant",
+    "name": "Charred Chicken Tikka & Herb Aioli Croissant",
+    "category": "Savory Plates",
+    "price": 350,
+    "tagline": "27-layer cultured butter croissant stuffed with smoky chicken tikka, arugula, and herb aioli.",
+    "description": "Flaky morning-baked croissant filled warm with spice-rubbed roasted chicken tikka strips, crisp wild arugula, shaved red onion, and cooling coriander-garlic aioli.",
+    "imageUrl": "/src/assets/images/chicken_tikka_croissant_1796392284969.jpg",
+    "illustrationType": "tartlet",
+    "caffeineMg": 0,
+    "calories": 520,
+    "nutrition": {
+      "carbsG": 39,
+      "proteinG": 29,
+      "fatG": 27,
+      "fiberG": 2.5,
+      "sugarG": 5
+    },
+    "sweetnessLevel": 1,
+    "intensityLevel": 3,
+    "prepMinutes": 6,
+    "origin": "In-House Bakery · Chicken Only",
+    "tastingNotes": [
+      "Cultured Butter Flake",
+      "Charred Chicken Tikka",
+      "Herb Garlic Aioli"
+    ],
+    "bestMoment": "Morning Ritual",
+    "dietaryTags": [
+      "Non-Veg (Chicken)",
+      "High Protein"
+    ],
+    "ingredients": [
+      {
+        "name": "Smoky Roasted Chicken Tikka",
+        "source": "Farm-Assured Poultry",
+        "note": "Tender boneless chicken roasted with black pepper, ajwain, and lime"
+      },
+      {
+        "name": "72-Hour Laminated Butter Croissant",
+        "source": "Cafe de Bella Bakehouse",
+        "note": "Airy honeycomb crumb that stays shatteringly crisp"
+      },
+      {
+        "name": "Coriander-Garlic Herb Aioli",
+        "source": "In-House Kitchen",
+        "note": "Whipped fresh with lemon juice and toasted black pepper"
+      }
+    ],
+    "allergens": [
+      "Wheat",
+      "Dairy",
+      "Eggs"
+    ],
+    "pairingId": "velvet-cortado",
+    "baristaTip": {
+      "headline": "Enjoy Fresh While the Pastry Crackles",
+      "advice": "Served warm right after filling so the wild arugula stays bright against the smoky chicken and flaky pastry layers.",
+      "ritualNote": "Chicken-only savory pastry favorite",
+      "baristaName": "Aarnav Sharma, Head Viennoiserie Baker"
+    },
+    "sizeOptions": [
+      {
+        "id": "single",
+        "label": "Whole Stuffed Croissant",
+        "priceDelta": 0
+      },
+      {
+        "id": "platter",
+        "label": "Two-Croissant Brunch Duo",
+        "priceDelta": 160
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "extra-chicken",
+        "label": "Extra Chicken Tikka Filling",
+        "priceDelta": 50
+      },
+      {
+        "id": "aged-cheddar",
+        "label": "Melted Aged Cheddar Slice",
+        "priceDelta": 30
+      }
+    ]
+  },
+  {
+    "id": "spiced-chickpea-vegan-tartine",
+    "name": "Spiced Chickpea & Roasted Pepper Vegan Tartine",
+    "category": "Savory Plates",
+    "price": 290,
+    "tagline": "Country levain sourdough topped with whipped garlic hummus, crispy spiced chickpeas, and pomegranate.",
+    "description": "Olive-oil griddled country sourdough piled high with velvety tahini-garlic hummus, tandoor-spiced roasted chickpeas, sweet charred red bell peppers, fresh mint, and ruby pomegranate.",
+    "imageUrl": "/src/assets/images/vegan_chickpea_tartine_1796392284725.jpg",
+    "illustrationType": "focaccia",
+    "caffeineMg": 0,
+    "calories": 410,
+    "nutrition": {
+      "carbsG": 48,
+      "proteinG": 15,
+      "fatG": 17,
+      "fiberG": 10.5,
+      "sugarG": 6
+    },
+    "sweetnessLevel": 1,
+    "intensityLevel": 3,
+    "prepMinutes": 7,
+    "origin": "House Kitchen · 100% Plant-Based",
+    "tastingNotes": [
+      "Roasted Cumin Chickpea",
+      "Silky Tahini Hummus",
+      "Sweet Charred Pepper"
+    ],
+    "bestMoment": "Study & Focus",
+    "dietaryTags": [
+      "Vegan",
+      "Dairy-Free",
+      "High Fiber"
+    ],
+    "ingredients": [
+      {
+        "name": "36-Hour Levain Sourdough",
+        "source": "Cafe de Bella Bakehouse",
+        "note": "Toasted with cold-pressed extra-virgin olive oil (100% dairy-free)"
+      },
+      {
+        "name": "Whipped Lemon-Tahini Hummus",
+        "source": "Stone-Ground Kabuli Chana",
+        "note": "Blended with roasted garlic, lemon juice, and sesame tahini"
+      },
+      {
+        "name": "Crisp Tandoor Chickpeas & Pomegranate",
+        "source": "In-House Kitchen",
+        "note": "Roasted with smoked paprika, amchur, and fresh garden mint"
+      }
+    ],
+    "allergens": [
+      "Wheat",
+      "Sesame"
+    ],
+    "pairingId": "jamun-mint-fizz",
+    "baristaTip": {
+      "headline": "A Crisp Squeeze of Lemon Before Eating",
+      "advice": "Cold-pressed olive oil and ruby pomegranate jewels brighten the warm cumin-spiced chickpeas across every bite.",
+      "ritualNote": "100% Vegan · High plant-based fiber & protein",
+      "baristaName": "Hitesh Kumar, Head Baker and Roaster"
+    },
+    "sizeOptions": [
+      {
+        "id": "single",
+        "label": "Single Open Tartine",
+        "priceDelta": 0
+      },
+      {
+        "id": "double",
+        "label": "Two-Slice Vegan Brunch Plate",
+        "priceDelta": 160
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "avocado",
+        "label": "Sliced Hass Avocado",
+        "priceDelta": 50
+      },
+      {
+        "id": "pomegranate-mint",
+        "label": "Extra Pomegranate & Mint",
+        "priceDelta": 20
+      }
+    ]
+  },
+  {
+    "id": "vegan-cacao-hazelnut-tart",
+    "name": "Vegan Dark Cacao & Roasted Hazelnut Tart",
+    "category": "Artisan Pastries",
+    "price": 180,
+    "tagline": "Dairy-free 70% dark chocolate ganache tart in a toasted almond-cocoa crust with sea salt.",
+    "description": "Rich plant-based patisserie crafted from 70% Idukki dark chocolate and organic coconut cream set inside a crisp roasted almond-oat cocoa shell, topped with crunchy Piedmont hazelnuts.",
+    "imageUrl": "/src/assets/images/vegan_cacao_tart_1796392285881.jpg",
+    "illustrationType": "tartlet",
+    "caffeineMg": 16,
+    "calories": 340,
+    "nutrition": {
+      "carbsG": 31,
+      "proteinG": 6,
+      "fatG": 21,
+      "fiberG": 5,
+      "sugarG": 14
+    },
+    "sweetnessLevel": 3,
+    "intensityLevel": 4,
+    "prepMinutes": 2,
+    "origin": "In-House Bakery · Idukki 70% Cacao",
+    "tastingNotes": [
+      "70% Dark Chocolate",
+      "Toasted Hazelnut",
+      "Flaky Sea Salt"
+    ],
+    "bestMoment": "Date Nook",
+    "dietaryTags": [
+      "Vegan",
+      "Dairy-Free",
+      "Baked Fresh Daily"
+    ],
+    "ingredients": [
+      {
+        "name": "Idukki 70% Single-Origin Dark Cacao",
+        "source": "Kerala Cacao Growers",
+        "note": "Emulsified with silky coconut cream for a glossy dairy-free ganache"
+      },
+      {
+        "name": "Toasted Almond & Cocoa Shell",
+        "source": "Cafe de Bella Bakehouse",
+        "note": "Pressed crisp with cold-pressed coconut oil and oat flour"
+      },
+      {
+        "name": "Roasted Hazelnuts & Sea Salt",
+        "source": "Small-Batch Nut Roastery",
+        "note": "Finished with crisp mineral sea salt flakes"
+      }
+    ],
+    "allergens": [
+      "Tree Nuts (Almond, Hazelnut)"
+    ],
+    "pairingId": "cardamom-oat-flat-white",
+    "baristaTip": {
+      "headline": "Pair With Oat Flat White or Pour Over",
+      "advice": "Let the ganache sit for two minutes at room temperature so the dark chocolate center turns extra velvety alongside espresso.",
+      "ritualNote": "100% Vegan & Dairy-Free Pastry",
+      "baristaName": "Aarnav Sharma, Head Viennoiserie Baker"
+    },
+    "sizeOptions": [
+      {
+        "id": "slice",
+        "label": "Individual Tart Slice",
+        "priceDelta": 0
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "coconut-cream",
+        "label": "Side of Whipped Vanilla Coconut Cream",
+        "priceDelta": 35
+      }
+    ]
+  },
+  {
+    "id": "cardamom-rose-pain-suisse",
+    "name": "Cardamom Rose & Pistachio Pain Suisse",
+    "category": "Artisan Pastries",
+    "price": 170,
+    "tagline": "Crisp laminated pastry ribboned with Pushkar rose-cardamom custard and emerald pistachios.",
+    "description": "Delicate European-laminated viennoiserie piped with aromatic Kashmiri green-cardamom and damask rose pastry cream, glazed lightly and crowned with crushed roasted pistachios.",
+    "imageUrl": "/src/assets/images/cardamom_pistachio_danish_1796392286941.jpg",
+    "illustrationType": "tartlet",
+    "caffeineMg": 0,
+    "calories": 370,
+    "nutrition": {
+      "carbsG": 41,
+      "proteinG": 8,
+      "fatG": 19,
+      "fiberG": 2.5,
+      "sugarG": 17
+    },
+    "sweetnessLevel": 3,
+    "intensityLevel": 3,
+    "prepMinutes": 2,
+    "origin": "In-House Bakery · Idukki Cardamom & Pushkar Rose",
+    "tastingNotes": [
+      "Rosewater Custard",
+      "Green Cardamom",
+      "Roasted Pistachio"
+    ],
+    "bestMoment": "Morning Ritual",
+    "dietaryTags": [
+      "Vegetarian",
+      "Baked Fresh Daily"
+    ],
+    "ingredients": [
+      {
+        "name": "72-Hour Cultured Butter Dough",
+        "source": "Cafe de Bella Bakehouse",
+        "note": "Crisp layered ribbons baked to deep golden caramelization"
+      },
+      {
+        "name": "Rose-Cardamom Pastry Cream",
+        "source": "Pasture Eggs & Whole Milk",
+        "note": "Steeped with crushed green cardamom pods and rosewater"
+      },
+      {
+        "name": "Crushed Pistachios & Rose Petals",
+        "source": "Bronte & Pushkar Botanicals",
+        "note": "Nutty floral finish dusted across the warm glaze"
+      }
+    ],
+    "allergens": [
+      "Wheat",
+      "Dairy",
+      "Eggs",
+      "Tree Nuts (Pistachio)"
+    ],
+    "pairingId": "rose-gulkand-latte",
+    "baristaTip": {
+      "headline": "Ideal Morning Pastry With Black Coffee",
+      "advice": "The airy butter layers and lightly sweet rose-cardamom custard pair wonderfully with an Ethiopian V60 Pour Over.",
+      "ritualNote": "Baked fresh at 7:15 AM daily",
+      "baristaName": "Aarnav Sharma, Head Viennoiserie Baker"
+    },
+    "sizeOptions": [
+      {
+        "id": "standard",
+        "label": "Whole Laminated Pastry",
+        "priceDelta": 0
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "warmed",
+        "label": "Gently Warmed to Order",
+        "priceDelta": 0
+      },
+      {
+        "id": "pistachio-cream",
+        "label": "Side of Pistachio Diplomat Cream",
+        "priceDelta": 30
+      }
+    ]
+  },
+  {
+    "id": "dark-chocolate-pain-au-chocolat",
+    "name": "70% Dark Chocolate Pain au Chocolat",
+    "category": "Artisan Pastries",
+    "price": 160,
+    "tagline": "Classic 27-layer cultured butter pastry baked around twin batons of 70% dark chocolate.",
+    "description": "Shatteringly crisp French-style morning pastry laminated over three days with European cultured butter and folded around two generous batons of 70% dark couverture chocolate.",
+    "imageUrl": "/src/assets/images/pain_au_chocolat_1796392286331.jpg",
+    "illustrationType": "tartlet",
+    "caffeineMg": 15,
+    "calories": 380,
+    "nutrition": {
+      "carbsG": 40,
+      "proteinG": 7.5,
+      "fatG": 21,
+      "fiberG": 3,
+      "sugarG": 16
+    },
+    "sweetnessLevel": 3,
+    "intensityLevel": 3,
+    "prepMinutes": 2,
+    "origin": "In-House Bakery · 70% Couverture Cacao",
+    "tastingNotes": [
+      "Roasted Dark Chocolate",
+      "Cultured Butter",
+      "Toasted Crust"
+    ],
+    "bestMoment": "Morning Ritual",
+    "dietaryTags": [
+      "Vegetarian",
+      "Baked Fresh Daily"
+    ],
+    "ingredients": [
+      {
+        "name": "Heritage T55 Flour & Cultured Butter",
+        "source": "Cafe de Bella Bakehouse",
+        "note": "27 fine pastry layers for feather-light honeycomb interior"
+      },
+      {
+        "name": "Twin 70% Dark Chocolate Batons",
+        "source": "Valrhona Couverture",
+        "note": "Balanced bittersweet cocoa snap that melts cleanly when warmed"
+      }
+    ],
+    "allergens": [
+      "Wheat",
+      "Dairy",
+      "Eggs",
+      "Soy (trace in chocolate)"
+    ],
+    "pairingId": "velvet-cortado",
+    "baristaTip": {
+      "headline": "Ask for a 90-Second Hearth Warm-Up",
+      "advice": "Warming re-melts the twin 70% chocolate batons while keeping every butter flake crisp.",
+      "ritualNote": "Classic companion to espresso or chai",
+      "baristaName": "Aarnav Sharma, Head Viennoiserie Baker"
+    },
+    "sizeOptions": [
+      {
+        "id": "standard",
+        "label": "Whole Bakery Pastry",
+        "priceDelta": 0
+      }
+    ],
+    "addonOptions": [
+      {
+        "id": "warmed",
+        "label": "Hearth-Warmed to Order",
+        "priceDelta": 0
+      },
+      {
+        "id": "espresso-dip",
+        "label": "Side of Warm Dark Chocolate Dip",
+        "priceDelta": 30
+      }
+    ]
+  }
+]
