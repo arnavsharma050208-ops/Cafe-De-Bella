@@ -146,6 +146,7 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
           alt={blog.image.alt}
           width={blog.image.width}
           height={blog.image.height}
+          referrerPolicy="no-referrer"
           className="aspect-[16/9] w-full object-cover"
         />
         <figcaption className="px-4 py-2.5 text-xs text-zinc-600 bg-white border-t border-zinc-900/10">
@@ -177,6 +178,25 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
                   <li key={bIdx}>{b}</li>
                 ))}
               </ul>
+            )}
+
+            {section.image && (
+              <figure className="my-6 overflow-hidden rounded-xl border border-zinc-900/10 bg-[#E8D9C8]">
+                <img
+                  src={section.image.url}
+                  alt={section.image.alt}
+                  width={section.image.width ?? 1200}
+                  height={section.image.height ?? 675}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="aspect-[16/9] w-full object-cover"
+                />
+                {(section.image.caption || section.image.alt) && (
+                  <figcaption className="border-t border-zinc-900/10 bg-white px-4 py-2 text-xs text-zinc-600">
+                    {section.image.caption || section.image.alt}
+                  </figcaption>
+                )}
+              </figure>
             )}
 
             {section.links && section.links.length > 0 && (

@@ -150,6 +150,7 @@ export function BlogListPage({ onNavigate }: BlogListPageProps) {
                   width={post.image.width}
                   height={post.image.height}
                   loading="lazy"
+                  referrerPolicy="no-referrer"
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </a>

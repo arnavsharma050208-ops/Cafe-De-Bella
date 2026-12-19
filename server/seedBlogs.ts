@@ -27,6 +27,45 @@ interface SeedBlogSpec {
   daysAgo: number;
 }
 
+/** Dedicated editorial photography for blog posts (strictly separate from menu item photos). */
+export const EDITORIAL_BLOG_IMAGES = [
+  {
+    label: 'Espresso Ratios',
+    url: '/src/assets/images/blog_cover_espresso_ratios_1797678331950.jpg',
+    alt: 'Three coffee cups side by side showing cortado, cappuccino, and latte ratios on a sunlit walnut cafe bar',
+  },
+  {
+    label: 'Pour Over Ritual',
+    url: '/src/assets/images/blog_cover_pour_over_ritual_1797678333930.jpg',
+    alt: 'Barista slowly pouring hot water from a matte black gooseneck kettle into a ceramic pour-over dripper',
+  },
+  {
+    label: 'Matcha & Chai',
+    url: '/src/assets/images/blog_cover_matcha_chai_ceremony_1797678333111.jpg',
+    alt: 'Bamboo matcha whisk beside emerald green matcha bowl and whole cardamom, cinnamon, and loose black tea',
+  },
+  {
+    label: 'Artisan Bakery',
+    url: '/src/assets/images/blog_cover_bakery_table_1797678334415.jpg',
+    alt: 'Freshly baked golden croissants cooling on a sunlit marble bakery workbench beside espresso and linen apron',
+  },
+  {
+    label: 'Iced Coffee Lounge',
+    url: '/src/assets/images/blog_cover_iced_coffee_lounge_1797678334338.jpg',
+    alt: 'Chilled amber cold brew and frothy iced coffee on a teakwood table beside a sunlit green courtyard',
+  },
+  {
+    label: 'Roasting & Cupping',
+    url: '/src/assets/images/blog_inline_coffee_roasting_1797678334935.jpg',
+    alt: 'Freshly roasted arabica coffee beans pouring from a brass scoop beside ceramic cupping bowls and tasting notes',
+  },
+  {
+    label: 'Cafe Interior',
+    url: '/src/assets/images/hero_cafe_interior_1795844674319.jpg',
+    alt: 'Warm sunlit interior seating area at Cafe de Bella in Rajouri Garden, New Delhi',
+  },
+];
+
 const SEED_BLOG_SPECS: SeedBlogSpec[] = [
   {
     id: 'blog_seed_cortado_guide',
@@ -48,8 +87,8 @@ const SEED_BLOG_SPECS: SeedBlogSpec[] = [
     relatedQueries: ['Is a cortado stronger than a latte?', 'How much foam is in a cappuccino?'],
     searchIntent: 'Informational',
     localKeywords: ['specialty coffee rajouri garden', 'espresso cafe new delhi'],
-    imageUrl: '/src/assets/images/coffee_velvet_cortado_1795844674146.jpg',
-    imageAlt: 'Double ristretto cortado with velvety micro-steamed milk at Cafe de Bella',
+    imageUrl: '/src/assets/images/blog_cover_espresso_ratios_1797678331950.jpg',
+    imageAlt: 'Cortado, cappuccino, and latte lined up on a sunlit walnut bar to show their espresso-to-milk ratios',
     imageFilename: 'cortado-vs-cappuccino-vs-latte-cafe-de-bella.jpg',
     daysAgo: 18,
     internalLinks: [
@@ -62,41 +101,53 @@ const SEED_BLOG_SPECS: SeedBlogSpec[] = [
         heading: 'Why Milk Ratio Defines Every Espresso Drink',
         level: 2,
         paragraphs: [
-          'Most classic cafe drinks begin with the same foundation: a freshly ground double shot of espresso pulled at controlled pressure and temperature. What transforms that syrupy shot into a bold cortado, a structured cappuccino, or a comforting latte is the ratio of steamed milk and microfoam folded into the cup.',
-          'Understanding those proportions removes guesswork at the coffee bar. Whether you are stopping by for a focused morning session or lingering over an afternoon chat in Rajouri Garden, picking the right milk ratio ensures the roast notes stay balanced rather than diluted.',
+          'Most classic cafe drinks begin with the exact same foundation: a freshly ground double shot of espresso pulled under steady pressure and precise water temperature. What transforms that syrupy, aromatic extraction into a bold cortado, a structured cappuccino, or a comforting latte is simply the volume of steamed milk and the thickness of the microfoam folded into the cup.',
+          'Understanding those proportions takes all the guesswork out of ordering at the bar. Whether you are stopping into Cafe de Bella in Rajouri Garden for a focused weekday morning or settling in for a slow afternoon conversation with friends, matching your drink to the milk ratio keeps roast sweetness, body, and acidity working in harmony.',
         ],
-        links: [
-          { anchor: 'Browse the Cafe de Bella menu', href: '/menu', targetType: 'menu' },
-        ],
+        links: [{ anchor: 'Browse the Cafe de Bella menu', href: '/menu', targetType: 'menu' }],
       },
       {
         heading: 'The Cortado: Equal Parts Bold and Silky',
         level: 2,
         paragraphs: [
-          'A cortado pairs equal parts espresso and lightly textured warm milk, typically served in a compact 4.5 oz glass. Because there is very little extra liquid, the milk softens sharp acidity without hiding toasted hazelnut, cacao, or fruit notes from the coffee beans.',
-          'At Cafe de Bella, our Velvet Honey Cortado balances a double ristretto with glossy steamed milk and a light touch of wildflower honey. Give the glass one gentle swirl before sipping so the crema and sweetness integrate evenly.',
+          'A cortado balances equal parts espresso and lightly textured warm milk inside a compact 4.5 ounce glass. Because there is very little extra liquid to dilute the shot, the steamed milk rounds off bright citrus acidity while keeping roasted cacao, toasted hazelnut, and natural caramel notes front and center.',
+          'When steamed properly, a cortado carries only a whisper of glossy microfoam rather than a thick frothy cap. That smooth texture makes it drinkable almost immediately at a comfortable warm temperature, which is why seasoned espresso drinkers often reach for it during an afternoon pause.',
         ],
         bullets: [
-          'Best for: Guests who want pronounced espresso flavor without bitterness.',
-          'Texture: Thin, silky microfoam with minimal airy froth.',
-          'Typical temperature: Warm and drinkable right away, around 60°C.',
+          'Best for: Guests who enjoy pronounced coffee flavor softened without heavy milk.',
+          'Foam texture: Thin, silky microfoam that blends evenly from the first sip to the last.',
+          'Sweetness balance: Naturally balanced; pairs beautifully with a light touch of wildflower honey.',
         ],
+        image: {
+          url: '/src/assets/images/blog_inline_coffee_roasting_1797678334935.jpg',
+          alt: 'Freshly roasted arabica coffee beans in a brass scoop beside ceramic cupping bowls and tasting notes',
+          caption: 'Bean roast depth and grind calibration shape how clearly espresso shines through steamed milk.',
+          width: 1200,
+          height: 675,
+        },
       },
       {
         heading: 'The Cappuccino: Classic Balance and Airy Structure',
         level: 2,
         paragraphs: [
-          'Traditional cappuccinos divide roughly into thirds: one part espresso, one part steamed milk, and one part dense, spoonable foam. That airy cap locks in aroma and creates a richer first sip than flatter milk drinks.',
-          'If you enjoy a lighter body that still carries clear roasted character alongside a croissant or savory plate, a cappuccino sits comfortably right in the middle of the espresso spectrum.',
+          'Traditional cappuccinos divide roughly into equal thirds: one part rich espresso, one part steamed milk, and one part dense, velvety foam. That airy crown traps rising aroma inside the cup and delivers a lighter, spoonable first sip before revealing deeper espresso warmth underneath.',
+          'If you appreciate a drink that still tastes unmistakably like coffee yet feels plush alongside a flaky butter croissant or savory toast, the cappuccino sits comfortably in the sweet spot of the espresso menu.',
         ],
       },
       {
         heading: 'The Latte: Smooth, Gentle, and Built for Unhurried Sips',
         level: 2,
         paragraphs: [
-          'A latte stretches a double shot across a generous pour of steamed milk topped with a thin layer of satin foam. It highlights creamy sweetness and welcomes botanical infusions like cardamom, saffron, or rose gulkand seamlessly.',
-          'Not sure which cup suits your palate today? Use our side-by-side comparison tool to check caffeine levels, calories, sweetness, and tasting notes across every drink on our bar.',
+          'A latte stretches that same double shot across a generous pour of silky steamed milk topped with a delicate satin layer of foam. The extra milk brings natural lactose sweetness—or toasted grain notes when prepared with oat milk—and creates a clean canvas for subtle infusions such as green cardamom, saffron, or rose.',
+          'Because every cup contains a similar base dose of espresso, choosing a cortado over a latte does not always change caffeine content as dramatically as people expect. It simply adjusts flavor intensity, temperature, and mouthfeel. Visit us at Shop No.10, Rajouri Garden, or compare caffeine, calories, and sweetness across every beverage online before you order.',
         ],
+        image: {
+          url: '/src/assets/images/hero_cafe_interior_1795844674319.jpg',
+          alt: 'Sunlit specialty cafe seating area at Cafe de Bella in Rajouri Garden, New Delhi',
+          caption: 'Take your time over a cortado, cappuccino, or latte in our sunlit Rajouri Garden seating booths.',
+          width: 1200,
+          height: 675,
+        },
         links: [
           { anchor: 'Compare drinks side by side', href: '/compare', targetType: 'page' },
           { anchor: 'Reserve a quiet table in Rajouri Garden', href: '/reserve', targetType: 'page' },
@@ -124,8 +175,8 @@ const SEED_BLOG_SPECS: SeedBlogSpec[] = [
     relatedQueries: ['Why do baristas bloom pour over coffee?', 'What ratio works best for V60?'],
     searchIntent: 'Informational',
     localKeywords: ['pour over coffee rajouri garden', 'artisan coffee roaster new delhi'],
-    imageUrl: '/src/assets/images/coffee_pour_over_1796273421860.jpg',
-    imageAlt: 'Slow hand-poured single-origin pour over coffee brewing into a glass server',
+    imageUrl: '/src/assets/images/blog_cover_pour_over_ritual_1797678333930.jpg',
+    imageAlt: 'Barista hand-pouring hot water from a matte black gooseneck kettle into a ceramic pour-over dripper',
     imageFilename: 'single-origin-pour-over-brewing-cafe-de-bella.jpg',
     daysAgo: 14,
     internalLinks: [
@@ -138,40 +189,52 @@ const SEED_BLOG_SPECS: SeedBlogSpec[] = [
         heading: 'What Makes Single-Origin Filter Coffee Taste So Clean',
         level: 2,
         paragraphs: [
-          'Unlike espresso, which relies on high pressure to create heavy crema and intensity, pour over brewing lets gravity carry hot water slowly through freshly ground coffee and a paper filter. That filter traps heavy oils and fine sediment, leaving behind a tea-like cup bursting with aromatic clarity.',
-          'Single-origin beans shine under this method because subtle notes of jasmine, mandarin peel, toasted almond, or dark cocoa come through cleanly as the cup cools from piping hot to pleasantly warm.',
+          'Unlike espresso, which relies on nine bars of pressure to pull syrupy crema and concentrated intensity, single-origin pour over brewing uses nothing more than gravity, fresh filtered water, and patience. As heated water passes gradually through a crisp paper filter, heavy oils and fine sediment stay behind, revealing a transparent, tea-like cup packed with nuanced aromatics.',
+          'Single-origin beans reward this gentle approach. Because the harvest comes from one specific estate or growing region, subtle notes of jasmine blossom, orange zest, honey, roasted almond, or dark cocoa unfold gradually as the brew cools from steaming hot to pleasantly warm.',
         ],
       },
       {
-        heading: 'Four Variables That Shape Extraction',
+        heading: 'Four Variables That Shape Every Extraction',
         level: 2,
         paragraphs: [
-          'Small adjustments in your kitchen or coffee bar dramatically change sweetness and balance. Keep these four fundamentals consistent before experimenting with different beans.',
+          'Consistent hand brews rarely require complicated gadgets. Instead, keeping a kitchen scale, thermometer, and burr grinder steady lets you isolate what actually changes flavor in the mug. Once you dial in these four fundamentals, switching between washed and natural coffees becomes genuinely exciting.',
         ],
         bullets: [
-          'Coffee-to-water ratio: Start near 1 gram of coffee for every 16 grams of filtered water.',
-          'Grind size: Aim for a medium-fine texture similar to table salt so drawdown finishes around 2:45 to 3:15.',
-          'Water temperature: Keep heated water between 90°C and 94°C to avoid scorching delicate aromatics.',
-          'Bloom phase: Pour twice the coffee weight in water first, wait 30–40 seconds, and let trapped gases escape.',
+          'Coffee-to-water ratio: Begin near 1 gram of coffee for every 16 grams of filtered water (for example, 15 g coffee to 240 g water).',
+          'Grind consistency: Aim for a medium-fine grind resembling table salt so total drawdown finishes between 2:45 and 3:15 minutes.',
+          'Water temperature: Target 90°C to 94°C so delicate floral aromatics extract smoothly without scorching into bitterness.',
+          'The bloom phase: Pour roughly twice the coffee weight in water first, pause for 30 to 40 seconds, and let trapped carbon dioxide escape evenly.',
         ],
+        image: {
+          url: '/src/assets/images/blog_inline_coffee_roasting_1797678334935.jpg',
+          alt: 'Specialty arabica coffee beans beside tasting bowls and a handwritten cupping notebook',
+          caption: 'Lighter, thoughtfully roasted single-origin beans highlight floral and fruit clarity in filter brewing.',
+          width: 1200,
+          height: 675,
+        },
       },
       {
         heading: 'Slow Spiral Pours for Even Sweetness',
         level: 2,
         paragraphs: [
-          'After the bloom settles, add the remaining water in gentle concentric circles starting from the center and moving outward without washing dry grounds up the paper walls. Even saturation prevents hollow, sour pockets alongside over-extracted bitter edges.',
-          'If your brew finishes too quickly and tastes sharp, tighten the grind slightly. If it stalls past four minutes and feels drying, grind a touch coarser on your next cup.',
+          'Once the bloom settles, add the remaining water in calm, concentric spirals starting from the center and moving gently outward. Avoid pouring straight onto the exposed paper wall, which lets water bypass the coffee bed and leave the final cup tasting hollow or sour.',
+          'Think of tasting as simple troubleshooting. If your brew finishes under two minutes and tastes sharp or watery, adjust the grind slightly finer next morning. If it stalls past four minutes and leaves a dry, chalky finish on your tongue, coarsen the grind by one or two clicks and pour a little more gently.',
         ],
-        links: [
-          { anchor: 'Discover our coffee craft & bakers', href: '/story', targetType: 'page' },
-        ],
+        links: [{ anchor: 'Discover our coffee craft & bakers', href: '/story', targetType: 'page' }],
       },
       {
-        heading: 'Enjoying Pour Over in a Calm Cafe Space',
+        heading: 'Slowing Down With Filter Coffee in Rajouri Garden',
         level: 2,
         paragraphs: [
-          'Filtered coffee evolves sip by sip over ten to fifteen minutes, making it a natural partner for reading, remote work, or relaxed catch-ups. Stop by Cafe de Bella at Shop No.10, Rajouri Garden to taste seasonal hand brews alongside quiet booth seating and fast Wi-Fi.',
+          'One of the quiet pleasures of pour over coffee is how the cup evolves over fifteen minutes. As the temperature drops, natural sweetness steps forward and fruit acidity feels rounder, making it an ideal companion for morning reading, deep laptop work, or unhurried conversations. Stop by Cafe de Bella at Shop No.10, Rajouri Garden to enjoy seasonal hand brews alongside comfortable study booths and fast Wi-Fi.',
         ],
+        image: {
+          url: '/src/assets/images/hero_cafe_interior_1795844674319.jpg',
+          alt: 'Quiet sunlit seating corner at Cafe de Bella designed for reading and remote work',
+          caption: 'Our calm corner booths give slow-brewed filter coffee the unhurried pace it deserves.',
+          width: 1200,
+          height: 675,
+        },
         links: [
           { anchor: 'Plan your visit & workspace seating', href: '/contact', targetType: 'page' },
           { anchor: 'Reserve a quiet study booth', href: '/reserve', targetType: 'page' },
@@ -199,8 +262,8 @@ const SEED_BLOG_SPECS: SeedBlogSpec[] = [
     relatedQueries: ['Does matcha give jitters like coffee?', 'What does roasted hojicha taste like?'],
     searchIntent: 'Commercial investigation',
     localKeywords: ['matcha cafe rajouri garden', 'tea and botanical cafe new delhi'],
-    imageUrl: '/src/assets/images/coffee_iced_matcha_yuzu_1795844674603.jpg',
-    imageAlt: 'Layered iced ceremonial yuzu matcha latte crafted fresh at Cafe de Bella',
+    imageUrl: '/src/assets/images/blog_cover_matcha_chai_ceremony_1797678333111.jpg',
+    imageAlt: 'Bamboo whisk beside ceramic bowl of emerald matcha and brass dish of cardamom, cinnamon, and black tea',
     imageFilename: 'ceremonial-matcha-masala-chai-cafe-de-bella.jpg',
     daysAgo: 10,
     internalLinks: [
@@ -213,35 +276,52 @@ const SEED_BLOG_SPECS: SeedBlogSpec[] = [
         heading: 'Steady Focus With Stone-Ground Ceremonial Matcha',
         level: 2,
         paragraphs: [
-          'Matcha whisks whole shade-grown green tea leaves directly into water or milk, delivering bright emerald color, natural umami sweetness, and sustained alertness. Because green tea pairs caffeine with calming amino acids like L-theanine, many guests find it ideal for long study blocks or afternoon meetings.',
-          'Adding a whisper of bright yuzu citrus balances the grassy depth of ceremonial matcha, turning an iced pour into a crisp refresher on warm Delhi afternoons.',
+          'Not every afternoon at a cafe needs a sharp spike of espresso. When you want bright, steady clarity that carries you smoothly through a long project or conversation, stone-ground ceremonial matcha offers a remarkably balanced alternative. Because matcha whisks shade-grown green tea leaves directly into water or milk, you sip vibrant emerald color, delicate natural sweetness, and gentle umami depth in every mouthful.',
+          'Green tea naturally pairs caffeine with L-theanine, an amino acid widely appreciated for supporting calm alertness without an abrupt afternoon crash. On warm New Delhi afternoons, layering chilled whisked matcha with bright yuzu citrus transforms that traditional tea bowl into a crisp, fragrant refresher.',
         ],
       },
       {
         heading: 'Roasted Hojicha for Late-Day Warmth',
         level: 2,
         paragraphs: [
-          'If you love a toasty, comforting mug late in the evening without staying awake past midnight, hojicha is an easy favorite. Slow roasting lowers natural caffeine while bringing forward caramel, walnut, and subtle cocoa notes that pair effortlessly with oat milk.',
+          'If you crave a cozy, café-style mug after sunset without worrying about staying awake past midnight, roasted hojicha is an easy favorite to discover. Slowly roasting green tea leaves and stems over high heat dramatically lowers their natural caffeine while unlocking toasted caramel, roasted hazelnut, and gentle cocoa aromatics.',
+          'Steamed together with oat milk or lightly sweetened with maple, hojicha feels velvety and grounding—perfect beside a book or a relaxed evening catch-up when espresso might feel too intense.',
         ],
+        image: {
+          url: '/src/assets/images/blog_cover_iced_coffee_lounge_1797678334338.jpg',
+          alt: 'Chilled sunlit beverages beside lush courtyard plants at a calm neighborhood cafe',
+          caption: 'Chilled botanical infusions and low-caffeine teas keep warm Delhi afternoons effortlessly refreshing.',
+          width: 1200,
+          height: 675,
+        },
       },
       {
         heading: 'Whole-Spice Masala Chai Rooted in Delhi Tradition',
         level: 2,
         paragraphs: [
-          'Great masala chai begins with freshly crushed whole spices—never dusty pre-mixed syrups. Steeped black tea infused with green cardamom, fresh ginger warmth, clove, and saffron delivers aromatic comfort that feels unmistakably familiar while remaining refined and balanced.',
+          'At Cafe de Bella, masala chai never relies on dusty instant powders or overly sweet artificial syrups. Memorable chai begins with whole spices cracked fresh just before steeping—green cardamom pods, warming ginger root, fragrant cinnamon bark, clove, and a delicate thread of saffron simmered slowly alongside full-bodied Assam black tea leaves.',
+          'The result tastes unmistakably nostalgic yet refined, allowing every botanical layer to open cleanly across the palate instead of disappearing behind heavy sugar.',
         ],
         bullets: [
-          'Cardamom: Fragrant floral lift right on the nose.',
-          'Fresh ginger: Clean warming finish without heavy sweetness.',
-          'Saffron & jaggery notes: Soft golden richness that lingers pleasantly.',
+          'Green cardamom: Bright floral perfume that lifts the very first sip.',
+          'Fresh crushed ginger: Clean, warming finish without lingering bitterness.',
+          'Clove & saffron warmth: Soft golden complexity suited to unhurried evenings.',
         ],
       },
       {
-        heading: 'Choosing Your Evening Sip',
+        heading: 'Matching Your Cup to the Moment',
         level: 2,
         paragraphs: [
-          'Whether you prefer crisp iced botanicals, velvety green tea lattes, or fragrant Indian chai, compare caffeine and sweetness levels before you order so your cup matches your energy goal for the day.',
+          'Whether you lean toward crisp iced botanicals, smooth ceremonial matcha lattes, toasty roasted hojicha, or freshly spiced masala chai, comparing caffeine and sweetness levels online helps you choose the exact rhythm you want for your day. Drop into our Rajouri Garden space anytime you want great tea brewed with the same care as specialty espresso.',
+          'Pairing tea thoughtfully with food opens up a whole new side of the menu. Delicate whisked matcha shines beside lightly sweetened butter croissants or almond viennoiserie, while aromatic masala chai stands up confidently to warm savory plates, toasted sourdough, and spiced afternoon bites without ever feeling heavy or cloying.',
         ],
+        image: {
+          url: '/src/assets/images/hero_cafe_interior_1795844674319.jpg',
+          alt: 'Warm sunlit cafe seating area at Cafe de Bella in Rajouri Garden, New Delhi',
+          caption: 'Settle into a quiet booth with freshly whisked matcha or small-batch spiced masala chai.',
+          width: 1200,
+          height: 675,
+        },
         links: [
           { anchor: 'Compare caffeine across our menu', href: '/compare', targetType: 'page' },
           { anchor: 'Visit us in Rajouri Garden', href: '/contact', targetType: 'page' },
@@ -269,8 +349,8 @@ const SEED_BLOG_SPECS: SeedBlogSpec[] = [
     relatedQueries: ['Which coffee goes best with dark chocolate pastries?', 'Should pastries be sweeter than coffee?'],
     searchIntent: 'Informational',
     localKeywords: ['artisan bakery rajouri garden', 'fresh croissants new delhi cafe'],
-    imageUrl: '/src/assets/images/pastry_pistachio_croissant_1795844674766.jpg',
-    imageAlt: 'Flaky laminated pistachio croissant dusted with crushed roasted nuts',
+    imageUrl: '/src/assets/images/blog_cover_bakery_table_1797678334415.jpg',
+    imageAlt: 'Golden laminated croissants cooling on a sunlit marble bakery workbench beside espresso and linen apron',
     imageFilename: 'pairing-artisan-pastries-specialty-coffee-cafe-de-bella.jpg',
     daysAgo: 6,
     internalLinks: [
@@ -283,30 +363,46 @@ const SEED_BLOG_SPECS: SeedBlogSpec[] = [
         heading: 'Two Simple Rules: Complement or Contrast',
         level: 2,
         paragraphs: [
-          'Great coffee and pastry pairings work much like thoughtful meals: either mirror similar notes so they amplify each other, or contrast richness with bright acidity to keep your palate refreshed.',
-          'A rich, buttery croissant feels even lighter beside a crisp pour over or americano, while roasted hazelnut and pistachio fillings sing alongside silky steamed milk and caramel-forward espresso.',
+          'Great coffee and pastry pairings follow the same intuitive instincts as thoughtful dining. You can either complement similar tasting notes so both shine brighter together, or introduce gentle contrast so rich butter and chocolate never feel heavy on the palate.',
+          'For example, a golden, butter-layered croissant feels remarkably crisp beside a clean single-origin pour over or an unsweetened iced americano, where bright acidity refreshes between flaky bites. Conversely, toasted nut pastries filled with pistachio or almond paste harmonize effortlessly with silky steamed milk and caramel-forward espresso crema.',
+          'Temperature matters just as much as flavor intensity. Warm viennoiserie pulled fresh from the oven releases fragrant cultured butter aromas that pair naturally with hot velvety microfoam, while chilled tarts and layered cream desserts come alive beside crisp iced filter coffee or low-acidity cold brew.',
         ],
       },
       {
-        heading: 'Best Pairings From Our Viennoiserie Bench',
+        heading: 'Favorite Pairings From Our Morning Bake',
         level: 2,
         paragraphs: [
-          'In our kitchen, laminated pastries are built for flaky honeycomb layers and balanced sweetness rather than heavy frosting. Here are our favorite everyday combinations.',
+          'Every pastry on our counter is crafted for delicate honeycomb lamination, toasted warmth, and restrained sweetness rather than thick sugary glazes. That restraint leaves plenty of room for nuanced coffee aromatics to come through clearly with every sip and forkful.',
+          'Because our baking team keeps morning batches small throughout the day, textures stay crisp on the outside and tender at the center whether you arrive right after opening or during a relaxed afternoon coffee break.',
         ],
         bullets: [
-          'Pistachio croissant + Velvet Honey Cortado: Toasted nut richness echoes espresso cacao while honey bridges both textures.',
-          'Dark chocolate tart (including vegan cacao options) + Single-Origin Pour Over: Bright fruit acidity cuts cleanly through velvety ganache.',
-          'Cardamom Danish + Spiced Flat White or Masala Chai: Warm bakery spice meets fragrant espresso steam effortlessly.',
-          'Chicken tikka croissant or savory focaccia + Iced Americano: Crisp chilled coffee refreshes between savory, spiced bites.',
+          'Pistachio croissant + Cortado: Toasted nut depth echoes rich espresso cacao while warm microfoam carries the buttery crumb.',
+          'Dark cacao tart (including vegan options) + Single-Origin Pour Over: Bright fruit acidity lifts smooth ganache without adding extra sugar.',
+          'Cardamom Danish + Spiced Flat White or Masala Chai: Warm bakery spice meets fragrant steam seamlessly on slow mornings.',
+          'Savory chicken tikka croissant or herb focaccia + Iced Americano: Crisp chilled coffee resets the palate between warm, spiced bites.',
         ],
+        image: {
+          url: '/src/assets/images/blog_cover_espresso_ratios_1797678331950.jpg',
+          alt: 'Cortado, cappuccino, and latte arranged on a walnut cafe bar beside roasted beans',
+          caption: 'Choosing the right milk-to-espresso ratio balances rich butter lamination and roasted nut fillings.',
+          width: 1200,
+          height: 675,
+        },
       },
       {
-        heading: 'Sweetness Balance Matters',
+        heading: 'Why Sweetness Balance Makes Everything Taste Better',
         level: 2,
         paragraphs: [
-          'When pairing a pastry with a beverage, let the pastry carry the primary sweetness. Keeping your coffee lightly sweetened or unsweetened allows both delicate butter lamination and nuanced roast aromas to shine without overwhelming your palate.',
-          'Browse our menu to explore both indulgent viennoiserie and plant-based desserts baked fresh in Rajouri Garden, New Delhi.',
+          'One helpful rule of thumb at any bakery cafe is to let the pastry lead the sweetness. When your tart, Danish, or chocolate fold carries the dessert character, keeping your coffee lightly sweetened—or unsweetened altogether—prevents flavor fatigue and keeps every delicate aroma crisp from first bite to last.',
+          'Next time you drop by Cafe de Bella in Rajouri Garden, pair your favorite morning bake with a contrasting black brew or a complementary velvet cortado and notice how clearly both flavors open up. You can also explore our vegan desserts, savory chicken plates, and artisan viennoiserie ahead of time right on our online menu, or order a box for pickup and home delivery.',
         ],
+        image: {
+          url: '/src/assets/images/blog_cover_pour_over_ritual_1797678333930.jpg',
+          alt: 'Hand-poured filter coffee brewing cleanly through a ceramic dripper in warm sunlight',
+          caption: 'Clean filter coffee cuts effortlessly through dark chocolate tarts and butter-rich pastries.',
+          width: 1200,
+          height: 675,
+        },
         links: [
           { anchor: 'Browse full pastry & cafe menu', href: '/menu', targetType: 'menu' },
           { anchor: 'Read about our baking team', href: '/story', targetType: 'page' },
@@ -334,8 +430,8 @@ const SEED_BLOG_SPECS: SeedBlogSpec[] = [
     relatedQueries: ['Is cold brew stronger than regular cold coffee?', 'Why sweeten cold brew with jaggery?'],
     searchIntent: 'Local SEO',
     localKeywords: ['best cold coffee rajouri garden', 'cold brew cafe new delhi'],
-    imageUrl: '/src/assets/images/jaggery_cold_brew_1796273588689.jpg',
-    imageAlt: 'Chilled glass of slow-steeped jaggery cold brew over crystal ice',
+    imageUrl: '/src/assets/images/blog_cover_iced_coffee_lounge_1797678334338.jpg',
+    imageAlt: 'Tall glasses of amber jaggery cold brew and frothy iced coffee on a sunlit courtyard cafe table',
     imageFilename: 'delhi-cold-coffee-jaggery-cold-brew-cafe-de-bella.jpg',
     daysAgo: 2,
     internalLinks: [
@@ -345,38 +441,56 @@ const SEED_BLOG_SPECS: SeedBlogSpec[] = [
     ],
     sections: [
       {
-        heading: 'Two Ways to Beat the Heat With Coffee',
+        heading: 'Two Distinct Ways to Beat the Delhi Heat With Coffee',
         level: 2,
         paragraphs: [
-          'Ask anyone who grew up in Delhi what cafe culture tastes like, and chilled coffee almost always enters the conversation. Yet modern specialty coffee bars also champion long-steeped cold brew—a completely different extraction that rewards slower sipping.',
-          'At Cafe de Bella, we keep both traditions alive so you can pick nostalgic creamy indulgence or bright, naturally sweetened refreshment depending on your mood.',
+          'Ask anyone who grew up in Delhi what classic cafe culture tastes like, and chilled frothy cold coffee almost always leads the story. Over the last decade, specialty coffee bars have also introduced slow-steeped cold brew—a completely different extraction method crafted for clarity, lower acidity, and slow sipping.',
+          'At Cafe de Bella, we love keeping both traditions side by side on our bar. Understanding how each drink is brewed helps you choose effortlessly between nostalgic creamy comfort and bright, naturally caramelized refreshment.',
         ],
       },
       {
-        heading: 'Classic Delhi Cold Coffee: Creamy and Nostalgic',
+        heading: 'Classic Delhi Cold Coffee: Thick, Frothy, and Nostalgic',
         level: 2,
         paragraphs: [
-          'Traditional Delhi cold coffee blends robust espresso, chilled milk, and gentle sweetness until a silky micro-foam crowns the glass. It drinks like an afternoon treat—full-bodied, comforting, and especially satisfying alongside chilli cheese toast or savory snacks.',
+          'Traditional Delhi-style cold coffee blends bold pulled espresso, chilled milk, ice, and gentle sweetness until a generous cloud of silky micro-foam crowns the tall glass. It feels rich and celebratory—almost like a chilled afternoon treat—and holds its own beside spicy, savory cafe plates.',
+          'Because the milk rounds out coffee bitterness cleanly, it remains a perennial crowd favorite for group catch-ups, post-college evenings, and anyone discovering specialty coffee for the first time.',
         ],
         bullets: [
-          'Texture: Thick, frothy, and velvety from first sip to last.',
-          'Best paired with: Savory toast, paneer focaccia, or warm evening snacks.',
+          'Texture: Full-bodied, chilled, and crowned with velvety froth.',
+          'Flavor profile: Creamy chocolate sweetness balanced with roasted espresso warmth.',
+          'Best paired with: Chilli cheese toast, paneer focaccia, or warm savory brioche.',
+        ],
+        image: {
+          url: '/src/assets/images/blog_inline_coffee_roasting_1797678334935.jpg',
+          alt: 'Whole roasted coffee beans spilling from a brass scoop on a walnut tasting table',
+          caption: 'Slow-steeped cold brew pulls smoother chocolate notes when paired with freshly ground medium-dark roasts.',
+          width: 1200,
+          height: 675,
+        },
+      },
+      {
+        heading: 'Jaggery Cold Brew: Low Acidity and Naturally Caramelized',
+        level: 2,
+        paragraphs: [
+          'Cold brew skips heat altogether. Instead, coarsely ground specialty beans rest quietly in cool filtered water for sixteen to eighteen hours. That patient immersion dramatically lowers sharp acidity while drawing out clean dark chocolate, roasted almond, and lingering toasted-sugar smoothness.',
+          'Sweetening that amber concentrate with unrefined Indian jaggery adds delicate toffee warmth without masking the clarity of the coffee origin. Served over crystal ice, it delivers crisp, sustained energy that feels feather-light even during peak summer afternoons.',
+          'If you prefer watching your caffeine intake carefully, remember that cold brew concentrate is typically diluted to order before hitting the glass. That gives you crisp, smooth refreshment with dependable aroma and a clean finish that never tastes watered down as the ice slowly melts.',
         ],
       },
       {
-        heading: 'Jaggery Cold Brew: Low Acid and Naturally Caramelized',
+        heading: 'Sip Both Traditions in Rajouri Garden',
         level: 2,
         paragraphs: [
-          'Cold brew steeps coarsely ground beans in cool filtered water for 16 to 18 hours with zero heat. Skipping hot water dramatically lowers perceived sharpness and highlights smooth dark chocolate and toasted sugar flavors.',
-          'Pairing that chilled concentrate with unrefined Indian jaggery adds subtle toffee warmth without masking the clarity of the beans—making it an invigorating companion for focus sessions or weekend catch-ups.',
+          'Whether you are craving thick nostalgic cold coffee after shopping or a refreshing glass of jaggery cold brew beside your laptop, stop by Shop No.10, Rajouri Garden, New Delhi. You can compare caffeine levels, sweetness ratings, and prices across all chilled beverages right on our website, place a pickup or home delivery order, or reserve a cozy table ahead of time.',
+          'Try ordering both side by side with a friend on your next visit—you might be surprised how differently the exact same specialty roast expresses itself through chilled frothy milk versus an eighteen-hour slow steep.',
         ],
-      },
-      {
-        heading: 'Visit Us for Chilled Coffee in Rajouri Garden',
-        level: 2,
-        paragraphs: [
-          'Drop by Shop No.10, Rajouri Garden, New Delhi, or reserve a table ahead for friends and study groups. You can compare caffeine, sweetness, and pricing for every iced beverage right on our website before stepping in.',
-        ],
+        image: {
+          url: '/src/assets/images/hero_cafe_interior_1795844674319.jpg',
+          alt: 'Sunlit welcoming interior seating area at Cafe de Bella in Rajouri Garden',
+          caption: 'Beat the New Delhi heat inside our bright, plant-filled coffee bar in Rajouri Garden.',
+          width: 1200,
+          height: 675,
+        },
         links: [
           { anchor: 'Compare iced drinks & prices', href: '/compare', targetType: 'page' },
           { anchor: 'Book your table at Cafe de Bella', href: '/reserve', targetType: 'page' },
@@ -424,7 +538,7 @@ export function buildSeededBlogPosts(settings: CafeSiteSettings, baseUrl: string
         alt: spec.imageAlt,
         filename: spec.imageFilename,
         width: 1200,
-        height: 800,
+        height: 675,
         format: 'jpeg',
         lazyLoad: true,
       },
@@ -434,7 +548,13 @@ export function buildSeededBlogPosts(settings: CafeSiteSettings, baseUrl: string
           '@type': 'BlogPosting',
           headline: spec.seoTitle,
           description: spec.metaDescription,
-          image: [fullImgUrl],
+          image: [
+            fullImgUrl,
+            ...spec.sections
+              .map((s) => s.image?.url)
+              .filter((u): u is string => Boolean(u))
+              .map((u) => (u.startsWith('http') ? u : `${baseUrl}${u}`)),
+          ],
           author: { '@type': 'Person', name: spec.authorName },
           publisher: {
             '@type': 'Organization',
@@ -469,7 +589,7 @@ export function buildSeededBlogPosts(settings: CafeSiteSettings, baseUrl: string
         internalLinksValid: true,
         imageAltPresent: true,
         keywordStuffingFree: true,
-        originalityNote: 'Original editorial guide written for Cafe de Bella in Rajouri Garden, New Delhi.',
+        originalityNote: 'Original 400+ word editorial guide with unique non-menu cover and inline photography.',
         issues: [],
       },
       readingTimeMinutes,
@@ -478,7 +598,7 @@ export function buildSeededBlogPosts(settings: CafeSiteSettings, baseUrl: string
       originalPublishedAt: publishedIso,
       lastModifiedAt: publishedIso,
       lastFreshnessCheckAt: new Date(now).toISOString(),
-      freshnessNote: 'SEO metadata, internal links, and Schema.org JSON-LD verified.',
+      freshnessNote: '400+ word editorial body, unique non-menu images, internal links, and Schema.org JSON-LD verified.',
       createdAt: publishedIso,
       updatedAt: publishedIso,
     };

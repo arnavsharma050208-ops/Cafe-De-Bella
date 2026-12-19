@@ -3,6 +3,7 @@ import type { MenuItem } from '../src/data/cafeData.ts';
 import type { CafeSiteSettings } from '../src/types/cafeSettings.ts';
 import type {
   BlogImageMeta,
+  BlogInlineImage,
   BlogPost,
   BlogQualityChecks,
   ExternalProviderStatus,
@@ -32,7 +33,7 @@ import {
   withSeoMutation,
   type SeoStoreData,
 } from './seoStore.ts';
-import { buildSeededBlogPosts } from './seedBlogs.ts';
+import { buildSeededBlogPosts, EDITORIAL_BLOG_IMAGES } from './seedBlogs.ts';
 
 const GEMINI_MODEL = 'gemini-helium';
 
@@ -197,13 +198,17 @@ function buildBreadcrumbJsonLd(baseUrl: string, items: { name: string; path: str
 
 function buildBlogJsonLd(blog: BlogPost, settings: CafeSiteSettings, baseUrl: string): Record<string, unknown>[] {
   const imageUrl = blog.image.url.startsWith('http') ? blog.image.url : `${baseUrl}${blog.image.url}`;
+  const inlineImageUrls = blog.sections
+    .map((s) => s.image?.url)
+    .filter((u): u is string => Boolean(u))
+    .map((u) => (u.startsWith('http') ? u : `${baseUrl}${u}`));
   return [
     {
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
       headline: blog.seoTitle,
       description: blog.metaDescription,
-      image: [imageUrl],
+      image: Array.from(new Set([imageUrl, ...inlineImageUrls])),
       author: {
         '@type': 'Person',
         name: blog.authorName,
@@ -886,9 +891,10 @@ export function syncWebsitePagesIntoStore(
     }
   }
 
-  // Seed 5 published SEO-optimized blog posts if none exist yet (never overwrites existing)
+  // Seed 5 published SEO-optimized blog posts if none exist yet, and refresh any legacy short seeded posts
+  const seeded = buildSeededBlogPosts(settings, baseUrl);
+  const editorialCoverUrls = new Set(EDITORIAL_BLOG_IMAGES.map((i) => i.url));
   if (store.blog_posts.length === 0) {
-    const seeded = buildSeededBlogPosts(settings, baseUrl);
     for (const blog of seeded) {
       store.blog_posts.push(blog);
       const blogPath = `/blog/${blog.slug}`;
@@ -951,6 +957,34 @@ export function syncWebsitePagesIntoStore(
           isValid: true,
           createdAt: now,
         });
+      }
+    }
+  } else {
+    // Idempotently upgrade any seeded blog that still has < 380 words, old menu cover photo, or missing inline images
+    for (const fresh of seeded) {
+      const idx = store.blog_posts.findIndex((b) => b.id === fresh.id);
+      if (idx === -1) continue;
+      const existing = store.blog_posts[idx];
+      const inlineCount = existing.sections.filter((s) => Boolean(s.image?.url)).length;
+      const usesEditorialCover = editorialCoverUrls.has(existing.image?.url ?? '');
+      if (existing.wordCount < 400 || !usesEditorialCover || inlineCount < 2) {
+        store.blog_posts[idx] = {
+          ...fresh,
+          originalPublishedAt: existing.originalPublishedAt ?? fresh.originalPublishedAt,
+          publishedAt: existing.publishedAt ?? fresh.publishedAt,
+          createdAt: existing.createdAt ?? fresh.createdAt,
+          lastModifiedAt: now,
+          updatedAt: now,
+        };
+        const pageId = `page_blog_${fresh.id}`;
+        const meta = store.seo_metadata.find((m) => m.pageId === pageId);
+        if (meta) {
+          meta.imageAlt = fresh.image.alt;
+          meta.schemaJsonLd = fresh.schemaJsonLd;
+          meta.h2Headings = fresh.sections.filter((s) => s.level === 2).map((s) => s.heading);
+          meta.h3Headings = fresh.sections.filter((s) => s.level === 3).map((s) => s.heading);
+          meta.updatedAt = now;
+        }
       }
     }
   }
@@ -1621,29 +1655,94 @@ export async function optimizeSinglePageWithAi(
   });
 }
 
-function pickVerifiedBlogImage(menuItems: MenuItem[], topic: string): BlogImageMeta {
+function pickVerifiedBlogImage(_menuItems: MenuItem[], topic: string): BlogImageMeta {
   const lower = topic.toLowerCase();
-  const matched =
-    menuItems.find((item) => item.imageUrl && lower.includes('matcha') && /matcha|tea/i.test(item.name)) ||
-    menuItems.find((item) => item.imageUrl && lower.includes('cortado') && /cortado/i.test(item.name)) ||
-    menuItems.find((item) => item.imageUrl && lower.includes('pastr') && item.category === 'Artisan Pastries') ||
-    menuItems.find((item) => item.imageUrl && lower.includes('cold') && /cold|iced/i.test(item.name)) ||
-    menuItems.find((item) => item.imageUrl && item.category === 'Signature Coffee');
+  const pick =
+    (/matcha|chai|tea|botanical|hojicha/.test(lower)
+      ? EDITORIAL_BLOG_IMAGES.find((img) => img.label === 'Matcha & Chai')
+      : /pastr|croissant|bake|dessert|cake|tart|danish|bread|snack/.test(lower)
+        ? EDITORIAL_BLOG_IMAGES.find((img) => img.label === 'Artisan Bakery')
+        : /cold|iced|summer|brew|jaggery/.test(lower)
+          ? EDITORIAL_BLOG_IMAGES.find((img) => img.label === 'Iced Coffee Lounge')
+          : /pour|v60|filter|single.?origin|hand.?brew/.test(lower)
+            ? EDITORIAL_BLOG_IMAGES.find((img) => img.label === 'Pour Over Ritual')
+            : /cortado|cappuccino|latte|espresso|milk/.test(lower)
+              ? EDITORIAL_BLOG_IMAGES.find((img) => img.label === 'Espresso Ratios')
+              : /roast|bean|origin|cupping|aroma/.test(lower)
+                ? EDITORIAL_BLOG_IMAGES.find((img) => img.label === 'Roasting & Cupping')
+                : EDITORIAL_BLOG_IMAGES.find((img) => img.label === 'Cafe Interior')) ||
+    EDITORIAL_BLOG_IMAGES[0];
 
-  const url = matched?.imageUrl || '/src/assets/images/hero_cafe_interior_1795844674319.jpg';
-  const ext = url.endsWith('.webp') ? 'webp' : url.endsWith('.png') ? 'png' : 'jpeg';
+  const ext = pick.url.endsWith('.webp') ? 'webp' : pick.url.endsWith('.png') ? 'png' : 'jpeg';
   const filename = `${cleanSlug(topic)}.${ext}`;
   return {
-    url,
-    alt: matched
-      ? `${matched.name} freshly prepared at Cafe de Bella`
-      : 'Sunlit specialty coffee bar interior at Cafe de Bella in Rajouri Garden',
+    url: pick.url,
+    alt: pick.alt,
     filename,
     width: 1200,
-    height: 800,
+    height: 675,
     format: ext,
     lazyLoad: true,
   };
+}
+
+function attachInlineEditorialImages(
+  sections: StructuredBlogSection[],
+  topic: string,
+  coverUrl: string
+): StructuredBlogSection[] {
+  if (sections.length === 0) return sections;
+  const lower = topic.toLowerCase();
+  const candidates = EDITORIAL_BLOG_IMAGES.filter((img) => img.url !== coverUrl);
+  // Prioritize contextual editorial shots first
+  const preferredOrder = [
+    /roast|bean|coffee|espresso|brew|cup/.test(lower) ? 'Roasting & Cupping' : 'Cafe Interior',
+    /pastr|bak|dessert|food/.test(lower) ? 'Artisan Bakery' : 'Pour Over Ritual',
+    /matcha|chai|tea/.test(lower) ? 'Matcha & Chai' : 'Iced Coffee Lounge',
+    'Cafe Interior',
+    'Espresso Ratios',
+  ];
+  const ordered: BlogInlineImage[] = [];
+  for (const label of preferredOrder) {
+    const found = candidates.find((c) => c.label === label);
+    if (found && !ordered.some((o) => o.url === found.url)) {
+      ordered.push({
+        url: found.url,
+        alt: found.alt,
+        caption: found.alt,
+        width: 1200,
+        height: 675,
+      });
+    }
+  }
+  for (const c of candidates) {
+    if (!ordered.some((o) => o.url === c.url)) {
+      ordered.push({
+        url: c.url,
+        alt: c.alt,
+        caption: c.alt,
+        width: 1200,
+        height: 675,
+      });
+    }
+  }
+
+  return sections.map((sec, idx) => {
+    if (sec.image?.url) return sec;
+    if (sections.length === 1) {
+      return { ...sec, image: ordered[0] };
+    }
+    if (sections.length === 2 && idx === 0) {
+      return { ...sec, image: ordered[0] };
+    }
+    if (sections.length >= 3 && idx === 1) {
+      return { ...sec, image: ordered[0] };
+    }
+    if (sections.length >= 4 && idx === sections.length - 1) {
+      return { ...sec, image: ordered[1] };
+    }
+    return sec;
+  });
 }
 
 function buildBlogQualityChecks(
@@ -1673,7 +1772,7 @@ function buildBlogQualityChecks(
   const imageAltPresent = blog.image.alt.trim().length >= 12;
   const keywordStuffingFree = density <= 3.5;
 
-  if (wordCount < 250) issues.push(`Content length is short (${wordCount} words).`);
+  if (wordCount < 400) issues.push(`Content length (${wordCount} words) is below the 400-word SEO target.`);
   if (!singleH1Valid) issues.push('Heading hierarchy must use one H1 followed by H2/H3 sections.');
   if (!titleLengthOk) issues.push(`SEO title length (${blog.seoTitle.length}) is outside 35–68 characters.`);
   if (!metaLengthOk) issues.push(`Meta description length (${blog.metaDescription.length}) is outside 110–165 characters.`);
@@ -1738,7 +1837,7 @@ export async function generateAndOptimizeBlog(
     `Verified Existing Blog Posts: ${existingBlogsContext || 'None yet'}`,
     `Verified Internal Routes allowed: /, /menu, /compare, /reserve, /story, /contact, /contact#workspace, /blog`,
     `Run the complete 10-step SEO optimization pipeline:`,
-    `1. Write a rich article (~500-750 words) with clear practical value and zero fabricated facts, reviews, or rankings.`,
+    `1. Write a rich, informative article of at least 420 to 600 words with clear practical value and zero fabricated facts, reviews, or rankings.`,
     `2. Research primaryKeyword, secondaryKeywords (3-5), longTailKeywords (3-4), semanticKeywords (4-6), relatedQueries (3-4), searchIntent, and localKeywords (only using verified ${city} when genuinely natural).`,
     `3. Create seoTitle (~50-60 chars, primary keyword naturally included, no clickbait).`,
     `4. Create unique metaDescription (~140-160 chars, primary keyword naturally included).`,
@@ -1904,6 +2003,13 @@ export async function generateAndOptimizeBlog(
     if (data.imageAlt && data.imageAlt.trim().length >= 10) {
       imageMeta.alt = truncateClean(data.imageAlt, 160);
     }
+
+    const illustratedSections = attachInlineEditorialImages(
+      safeSections,
+      `${topic} ${data.primaryKeyword}`,
+      imageMeta.url
+    );
+    safeSections.splice(0, safeSections.length, ...illustratedSections);
 
     const existingDescriptions = new Set(
       store.seo_metadata
@@ -2702,9 +2808,11 @@ export async function createManualSeoBlog(
     const excerpt = truncateClean(firstParagraph, 190);
 
     const safeImgRaw = input.imageUrl?.trim() ?? '';
+    const isMenuPhoto = safeImgRaw.length > 0 && menuItems.some((m) => m.imageUrl === safeImgRaw);
     let resolvedImage: BlogImageMeta;
     if (
       safeImgRaw &&
+      !isMenuPhoto &&
       ((safeImgRaw.startsWith('/') && !safeImgRaw.startsWith('//') && !safeImgRaw.includes('..')) ||
         /^https?:\/\//i.test(safeImgRaw))
     ) {
@@ -2721,7 +2829,7 @@ export async function createManualSeoBlog(
         ),
         filename: `${uniqueSlug}.${ext}`,
         width: 1200,
-        height: 800,
+        height: 675,
         format: ext,
         lazyLoad: true,
       };
@@ -2731,6 +2839,13 @@ export async function createManualSeoBlog(
         resolvedImage.alt = truncateClean(input.imageAlt.trim(), 160);
       }
     }
+
+    const illustratedSections = attachInlineEditorialImages(
+      sections,
+      `${cleanTitle} ${primaryKeyword}`,
+      resolvedImage.url
+    );
+    sections.splice(0, sections.length, ...illustratedSections);
 
     const internalLinks: StructuredBlogLink[] = [
       { anchor: 'Explore the Cafe de Bella menu', href: '/menu', targetType: 'menu' },

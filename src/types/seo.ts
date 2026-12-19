@@ -39,12 +39,21 @@ export interface StructuredBlogLink {
   targetType: 'page' | 'menu' | 'product' | 'blog';
 }
 
+export interface BlogInlineImage {
+  url: string;
+  alt: string;
+  caption?: string;
+  width?: number;
+  height?: number;
+}
+
 export interface StructuredBlogSection {
   heading: string;
   level: 2 | 3;
   paragraphs: string[];
   bullets?: string[];
   links?: StructuredBlogLink[];
+  image?: BlogInlineImage;
 }
 
 export interface BlogImageMeta {

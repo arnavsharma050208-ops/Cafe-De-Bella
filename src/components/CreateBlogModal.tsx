@@ -17,34 +17,34 @@ interface CreateBlogModalProps {
 
 const COVER_PRESETS = [
   {
-    label: 'Cafe Interior',
-    url: '/src/assets/images/hero_cafe_interior_1795844674319.jpg',
-    alt: 'Warm sunlit interior at Cafe de Bella in Rajouri Garden',
+    label: 'Espresso Ratios',
+    url: '/src/assets/images/blog_cover_espresso_ratios_1797678331950.jpg',
+    alt: 'Cortado, cappuccino, and latte lined up on a sunlit walnut bar to show their espresso ratios',
   },
   {
-    label: 'Velvet Cortado',
-    url: '/src/assets/images/coffee_velvet_cortado_1795844674146.jpg',
-    alt: 'Double ristretto cortado with silky micro-steamed milk',
+    label: 'Pour Over Ritual',
+    url: '/src/assets/images/blog_cover_pour_over_ritual_1797678333930.jpg',
+    alt: 'Barista hand-pouring hot water from a gooseneck kettle into a ceramic pour-over dripper',
   },
   {
-    label: 'Pour Over',
-    url: '/src/assets/images/coffee_pour_over_1796273421860.jpg',
-    alt: 'Hand-poured single-origin coffee brewing into a glass server',
+    label: 'Matcha & Chai',
+    url: '/src/assets/images/blog_cover_matcha_chai_ceremony_1797678333111.jpg',
+    alt: 'Bamboo whisk beside ceramic bowl of matcha and brass dish of cardamom, cinnamon, and tea',
   },
   {
-    label: 'Matcha Yuzu',
-    url: '/src/assets/images/coffee_iced_matcha_yuzu_1795844674603.jpg',
-    alt: 'Layered iced ceremonial matcha yuzu latte',
+    label: 'Artisan Bakery',
+    url: '/src/assets/images/blog_cover_bakery_table_1797678334415.jpg',
+    alt: 'Freshly baked golden croissants cooling on a sunlit marble bakery workbench beside espresso',
   },
   {
-    label: 'Pistachio Croissant',
-    url: '/src/assets/images/pastry_pistachio_croissant_1795844674766.jpg',
-    alt: 'Fresh laminated pistachio croissant dusted with roasted nuts',
+    label: 'Iced Coffee Lounge',
+    url: '/src/assets/images/blog_cover_iced_coffee_lounge_1797678334338.jpg',
+    alt: 'Tall glasses of amber cold brew and frothy iced coffee on a sunlit courtyard cafe table',
   },
   {
-    label: 'Jaggery Cold Brew',
-    url: '/src/assets/images/jaggery_cold_brew_1796273588689.jpg',
-    alt: 'Chilled glass of slow-steeped jaggery cold brew over ice',
+    label: 'Roasting & Cupping',
+    url: '/src/assets/images/blog_inline_coffee_roasting_1797678334935.jpg',
+    alt: 'Freshly roasted arabica coffee beans pouring from a brass scoop beside cupping bowls and notes',
   },
 ];
 
@@ -111,6 +111,15 @@ export function CreateBlogModal({ onClose, onPublished, initialToken = null }: C
   }, [onClose]);
 
   const slug = useMemo(() => previewSlug(title), [title]);
+  const wordCount = useMemo(
+    () =>
+      [title, content]
+        .join(' ')
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean).length,
+    [title, content]
+  );
   const effectiveMetaLength = useMemo(() => {
     if (metaDescription.trim()) return metaDescription.trim().length;
     const firstLine = content.trim().split('\n')[0] ?? '';
@@ -421,7 +430,7 @@ export function CreateBlogModal({ onClose, onPublished, initialToken = null }: C
                 </div>
 
                 <div>
-                  <p className="text-xs font-semibold">Cover Photo</p>
+                  <p className="text-xs font-semibold">Editorial Cover Photo (non-menu imagery)</p>
                   <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-6">
                     {COVER_PRESETS.map((preset) => (
                       <button
@@ -439,6 +448,7 @@ export function CreateBlogModal({ onClose, onPublished, initialToken = null }: C
                         <img
                           src={preset.url}
                           alt={preset.label}
+                          referrerPolicy="no-referrer"
                           className="aspect-[4/3] w-full object-cover"
                         />
                       </button>
@@ -449,11 +459,12 @@ export function CreateBlogModal({ onClose, onPublished, initialToken = null }: C
                 <div className="rounded-lg bg-white border border-[#4C2F24]/10 p-3.5 text-xs space-y-1">
                   <p className="font-semibold text-[#4C2F24]">Automatic SEO Preview</p>
                   <p className="font-mono-tabular text-[11px] text-[#4C2F24]/65">
-                    URL: /blog/{slug} · Title {title.length} chars · Meta {effectiveMetaLength}/160 chars
+                    URL: /blog/{slug} · Words: {wordCount}/400+ · Title {title.length} chars · Meta {effectiveMetaLength}/160 chars
                   </p>
                   <p className="text-[11px] text-[#4C2F24]/65">
-                    Internal links, Schema.org BlogPosting markup, image ALT text, and sitemap entry
-                    are added automatically on publish.
+                    Related editorial inline photos between paragraphs, internal links, Schema.org
+                    BlogPosting markup, image ALT text, and sitemap entry are added automatically on
+                    publish (no menu photos are reused).
                   </p>
                 </div>
 
