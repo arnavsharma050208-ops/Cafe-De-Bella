@@ -1,4 +1,5 @@
-import { ArrowRight, Check, Coffee, Scale, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowRight, Check, Clock, Coffee, Scale, X } from 'lucide-react';
 import {
   CAFE_MOMENTS,
   HERO_IMAGE_PATH,
@@ -6,13 +7,18 @@ import {
   type CafeMoment,
   type MenuItem,
 } from '../data/cafeData';
+import { DEFAULT_SITE_SETTINGS, type CafeSiteSettings } from '../types/cafeSettings';
 import type { OrderFeedback, OrderReceipt } from '../types/order';
+import type { BlogPost } from '../types/seo';
 import type { AppPage } from '../utils/navigation';
 import { formatCurrency } from '../utils/currency';
+import { fetchPublicBlogs } from '../utils/seoApi';
 import { ItemMedia } from '../components/ItemMedia';
 import { OrderStatusTracker } from '../components/OrderStatusTracker';
 
 interface HomePageProps {
+  menuItems?: MenuItem[];
+  siteSettings?: CafeSiteSettings;
   activeMoment: 'All' | CafeMoment;
   activeOrder: OrderReceipt | null;
   feedbackByOrder: Record<string, OrderFeedback>;
@@ -20,7 +26,7 @@ interface HomePageProps {
   recentlyAddedId: string | null;
   notificationPermission: NotificationPermission | 'unsupported';
   notificationAlertsEnabled: boolean;
-  onNavigate: (page: AppPage) => void;
+  onNavigate: (page: AppPage, blogSlug?: string) => void;
   onMomentClick: (momentId: CafeMoment, recommendedZoneId: string) => void;
   onInspectItem: (item: MenuItem) => void;
   onToggleCompare: (itemId: string) => void;
@@ -39,6 +45,8 @@ const FEATURED_IDS = [
 ];
 
 export function HomePage({
+  menuItems = MENU_ITEMS,
+  siteSettings = DEFAULT_SITE_SETTINGS,
   activeMoment,
   activeOrder,
   feedbackByOrder,
@@ -57,9 +65,28 @@ export function HomePage({
   onOpenTrackBag,
   onDismissActiveOrder,
 }: HomePageProps) {
-  const featuredItems = FEATURED_IDS.map((id) => MENU_ITEMS.find((m) => m.id === id)).filter(
-    (item): item is MenuItem => Boolean(item)
-  );
+  const [featuredBlogs, setFeaturedBlogs] = useState<BlogPost[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    fetchPublicBlogs()
+      .then((posts) => {
+        if (active) setFeaturedBlogs(posts.slice(0, 3));
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const featuredItems = (() => {
+    const matched = FEATURED_IDS.map((id) => menuItems.find((m) => m.id === id)).filter(
+      (item): item is MenuItem => Boolean(item)
+    );
+    if (matched.length >= 3) return matched;
+    const extras = menuItems.filter((m) => !matched.some((f) => f.id === m.id));
+    return [...matched, ...extras].slice(0, 3);
+  })();
 
   return (
     <div>
@@ -69,15 +96,13 @@ export function HomePage({
           <div className="flex flex-col justify-between lg:col-span-6 lg:py-4">
             <div>
               <p className="text-xs font-medium text-zinc-500">
-                Shop No.10, Rajouri Garden, New Delhi, India, 110027 · Open Daily 7:30 AM – 9:30 PM
+                {siteSettings.address} · {siteSettings.weekdayHours}
               </p>
               <h1 className="font-display mt-3 text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08] text-balance">
-                Where Coffee Meets Connection.
+                {siteSettings.heroHeadline}
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-600">
-                A contemporary neighborhood cafe crafted for every kind of moment—solo study
-                mornings, sunlit dates, and unhurried afternoons with friends. Explore single-origin
-                ingredients, compare drinks side by side, order ahead, or reserve your favorite nook.
+                {siteSettings.heroSubheadline}
               </p>
             </div>
 
@@ -206,7 +231,7 @@ export function HomePage({
                 }}
                 className="inline-flex items-center gap-2 rounded-lg bg-[#B80C0C] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#940909] whitespace-nowrap"
               >
-                <span>View Full Menu ({MENU_ITEMS.length})</span>
+                <span>View Full Menu ({menuItems.length})</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
@@ -322,6 +347,94 @@ export function HomePage({
           </div>
         </div>
       </section>
+
+      {/* Featured Coffee Journal Band */}
+      {featuredBlogs.length > 0 && (
+        <section className="border-t border-zinc-900/10 bg-[var(--cafe-canvas)] py-16 lg:py-20 cafe-theme-transition">
+          <div className="mx-auto max-w-6xl px-6">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-xs font-medium text-[#B80C0C]">Coffee Journal</p>
+                <h2 className="font-display mt-1.5 text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl">
+                  Guides &amp; Stories From Our Bar
+                </h2>
+              </div>
+              <a
+                href="/blog"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('blog');
+                }}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#B80C0C] hover:underline underline-offset-4 whitespace-nowrap"
+              >
+                <span>Read all articles</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-3">
+              {featuredBlogs.map((post) => (
+                <article
+                  key={post.id}
+                  className="group flex flex-col overflow-hidden rounded-xl border border-zinc-900/10 bg-white transition-colors hover:border-[#BD8A55]"
+                >
+                  <a
+                    href={`/blog/${post.slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('blog-post', post.slug);
+                    }}
+                    className="aspect-[16/10] w-full overflow-hidden bg-[#E8D9C8]"
+                  >
+                    <img
+                      src={post.image.url}
+                      alt={post.image.alt}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </a>
+                  <div className="flex flex-1 flex-col p-5">
+                    <p className="text-xs font-medium text-[#4C2F24]/75">
+                      {post.category} · {post.authorName}
+                    </p>
+                    <h3 className="font-display mt-1.5 text-lg font-semibold leading-snug text-zinc-900">
+                      <a
+                        href={`/blog/${post.slug}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate('blog-post', post.slug);
+                        }}
+                        className="hover:text-[#B80C0C]"
+                      >
+                        {post.title}
+                      </a>
+                    </h3>
+                    <p className="mt-2 flex-1 text-xs leading-relaxed text-zinc-600 line-clamp-3">
+                      {post.excerpt}
+                    </p>
+                    <div className="mt-4 flex items-center justify-between border-t border-zinc-900/10 pt-3 text-xs text-zinc-500">
+                      <span className="inline-flex items-center gap-1 font-mono-tabular">
+                        <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                        {post.readingTimeMinutes} min read
+                      </span>
+                      <a
+                        href={`/blog/${post.slug}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate('blog-post', post.slug);
+                        }}
+                        className="font-medium text-[#B80C0C] hover:underline"
+                      >
+                        Read guide
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Dedicated Pages Directory Band */}
       <section className="border-t border-zinc-900/10 bg-[var(--cafe-surface-muted)] py-16 lg:py-20 cafe-theme-transition">

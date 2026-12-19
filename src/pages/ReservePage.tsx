@@ -1,8 +1,10 @@
 import { ArrowRight } from 'lucide-react';
 import { ReservationSection } from '../components/ReservationSection';
+import { DEFAULT_SITE_SETTINGS, type CafeSiteSettings } from '../types/cafeSettings';
 import type { AppPage } from '../utils/navigation';
 
 interface ReservePageProps {
+  siteSettings?: CafeSiteSettings;
   selectedZoneId: string;
   onSelectZone: (zoneId: string) => void;
   onReservationConfirmed: (guestName: string, reservationCode: string) => void;
@@ -10,6 +12,7 @@ interface ReservePageProps {
 }
 
 export function ReservePage({
+  siteSettings = DEFAULT_SITE_SETTINGS,
   selectedZoneId,
   onSelectZone,
   onReservationConfirmed,
@@ -23,7 +26,7 @@ export function ReservePage({
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <p className="text-xs font-medium text-zinc-500">
-                Table & Space Reservations · Shop No.10, Rajouri Garden, New Delhi · +25 Rewards Pts per Booking
+                Table & Space Reservations · {siteSettings.address} · +25 Rewards Pts per Booking
               </p>
               <h1 className="font-display mt-2 text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl text-balance">
                 Reserve a table shaped for your moment.

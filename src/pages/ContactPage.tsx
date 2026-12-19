@@ -1,9 +1,11 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowRight, CheckCircle2, Clock, Mail, MapPin, Phone, Wifi } from 'lucide-react';
 import { submitContactMessage } from '../utils/cafeApi';
+import { DEFAULT_SITE_SETTINGS, type CafeSiteSettings } from '../types/cafeSettings';
 import type { AppPage } from '../utils/navigation';
 
 interface ContactPageProps {
+  siteSettings?: CafeSiteSettings;
   onNavigate: (page: AppPage) => void;
 }
 
@@ -34,7 +36,10 @@ const FAQS = [
   },
 ];
 
-export function ContactPage({ onNavigate }: ContactPageProps) {
+export function ContactPage({
+  siteSettings = DEFAULT_SITE_SETTINGS,
+  onNavigate,
+}: ContactPageProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [topic, setTopic] = useState(TOPICS[0]);
@@ -69,10 +74,10 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-2xl">
             <p className="text-xs font-medium text-zinc-500">
-              Visit & Direct Concierge · Shop No.10, Rajouri Garden, New Delhi, India, 110027
+              Visit & Direct Concierge · {siteSettings.address}
             </p>
             <h1 className="font-display mt-2 text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl text-balance">
-              Visit our Rajouri Garden cafe or message our team.
+              Visit our cafe or message our team.
             </h1>
             <p className="mt-3 text-base leading-relaxed text-zinc-600">
               Planning a study group, checking ingredient allergens, or ordering pastry boxes? Reach
@@ -93,11 +98,9 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#B80C0C]" aria-hidden="true" />
                   <div>
                     <h2 className="text-base font-semibold text-zinc-900">Opening Hours</h2>
-                    <p className="mt-1.5 text-sm text-zinc-600">Monday – Friday: 7:30 AM – 9:30 PM</p>
-                    <p className="text-sm text-zinc-600">Saturday – Sunday: 8:00 AM – 10:00 PM</p>
-                    <p className="mt-2 text-xs text-zinc-500">
-                      Kitchen savory plates served until 8:30 PM daily.
-                    </p>
+                    <p className="mt-1.5 text-sm text-zinc-600">{siteSettings.weekdayHours}</p>
+                    <p className="text-sm text-zinc-600">{siteSettings.weekendHours}</p>
+                    <p className="mt-2 text-xs text-zinc-500">{siteSettings.kitchenNote}</p>
                   </div>
                 </div>
               </div>
@@ -108,7 +111,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   <div>
                     <h2 className="text-base font-semibold text-zinc-900">Our Address</h2>
                     <p className="mt-1.5 text-sm font-medium text-zinc-800">
-                      Shop No.10, Rajouri Garden, New Delhi, India, 110027
+                      {siteSettings.address}
                     </p>
                     <p className="mt-1 text-sm text-zinc-600">
                       Step-free street entry · Shaded bike rack · Patio seating
@@ -150,19 +153,19 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       <p className="text-zinc-600">
                         Email:{' '}
                         <a
-                          href="mailto:admin@cafedebella.com"
+                          href={`mailto:${siteSettings.email}`}
                           className="font-medium text-zinc-900 hover:text-[#B80C0C] hover:underline underline-offset-4"
                         >
-                          admin@cafedebella.com
+                          {siteSettings.email}
                         </a>
                       </p>
                       <p className="text-zinc-600">
                         Phone:{' '}
                         <a
-                          href="tel:+919773816054"
+                          href={`tel:${siteSettings.phone.replace(/[^+\d]/g, '')}`}
                           className="font-mono-tabular font-medium text-zinc-900 hover:text-[#B80C0C] hover:underline underline-offset-4"
                         >
-                          +91 9773816054
+                          {siteSettings.phone}
                         </a>
                       </p>
                     </div>

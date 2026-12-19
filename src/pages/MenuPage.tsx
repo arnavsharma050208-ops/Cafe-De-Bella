@@ -13,6 +13,7 @@ import { formatCurrency } from '../utils/currency';
 import { ItemMedia } from '../components/ItemMedia';
 
 interface MenuPageProps {
+  menuItems?: MenuItem[];
   activeCategory: 'All' | MenuCategory;
   activeMoment: 'All' | CafeMoment;
   searchQuery: string;
@@ -32,6 +33,7 @@ const DIETARY_FILTERS = ['All', 'Chicken', 'Vegan', 'Dairy-Free', 'Gluten-Free']
 type DietaryFilter = (typeof DIETARY_FILTERS)[number];
 
 export function MenuPage({
+  menuItems = MENU_ITEMS,
   activeCategory,
   activeMoment,
   searchQuery,
@@ -50,7 +52,7 @@ export function MenuPage({
 
   const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return MENU_ITEMS.filter((item) => {
+    return menuItems.filter((item) => {
       if (activeCategory !== 'All' && item.category !== activeCategory) return false;
       if (activeMoment !== 'All' && item.bestMoment !== activeMoment) return false;
       if (dietaryFilter !== 'All') {
@@ -74,11 +76,14 @@ export function MenuPage({
       }
       return true;
     });
-  }, [activeCategory, activeMoment, dietaryFilter, searchQuery]);
+  }, [menuItems, activeCategory, activeMoment, dietaryFilter, searchQuery]);
 
   const compareItems = compareIds
-    .map((id) => MENU_ITEMS.find((m) => m.id === id))
+    .map((id) => menuItems.find((m) => m.id === id))
     .filter((m): m is MenuItem => Boolean(m));
+
+  const minPrice = menuItems.length > 0 ? Math.min(...menuItems.map((i) => i.price)) : 0;
+  const maxPrice = menuItems.length > 0 ? Math.max(...menuItems.map((i) => i.price)) : 0;
 
   return (
     <div className="min-h-[calc(100vh-140px)]">
@@ -88,7 +93,7 @@ export function MenuPage({
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <p className="text-xs font-medium text-zinc-500">
-                Seasonal Menu · {MENU_ITEMS.length} Handcrafted Offerings · ₹100 – ₹480 Base Pricing
+                Seasonal Menu · {menuItems.length} Handcrafted Offerings · ₹{minPrice} – ₹{maxPrice} Base Pricing
               </p>
               <h1 className="font-display mt-2 text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl text-balance">
                 Explore the menu & discover every ingredient.
@@ -227,7 +232,7 @@ export function MenuPage({
           {/* Count Summary */}
           <div className="mt-6 flex items-center justify-between text-xs text-zinc-500">
             <span className="tabular-nums">
-              Showing {filteredItems.length} of {MENU_ITEMS.length} menu offerings
+              Showing {filteredItems.length} of {menuItems.length} menu offerings
             </span>
             {(activeCategory !== 'All' ||
               activeMoment !== 'All' ||

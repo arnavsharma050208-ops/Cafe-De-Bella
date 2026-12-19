@@ -6,13 +6,14 @@ DirectoryIndex index.html
   RewriteEngine On
   RewriteBase /
 
-  # Do not rewrite existing files, folders, or API endpoints
+  # Do not rewrite existing files, folders, uploads, SEO assets, or API endpoints
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d [OR]
-  RewriteCond %{REQUEST_URI} ^/api(/|$)
+  RewriteCond %{REQUEST_URI} ^/(api|uploads)(/|$) [OR]
+  RewriteCond %{REQUEST_URI} ^/(robots\.txt|sitemap\.xml)$
   RewriteRule ^ - [L]
 
-  # Serve index.html for all client-side SPA routes (/menu, /compare, /reserve, /story, /contact)
+  # Serve index.html for all client-side SPA routes (/menu, /compare, /reserve, /story, /contact, /blog, /privacy, /terms, /admin)
   RewriteRule ^ index.html [L]
 </IfModule>
 

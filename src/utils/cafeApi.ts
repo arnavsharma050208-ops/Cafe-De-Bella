@@ -1,4 +1,5 @@
-import { MENU_ITEMS, SEATING_ZONES } from '../data/cafeData';
+import { MENU_ITEMS, SEATING_ZONES, type MenuItem } from '../data/cafeData';
+import { DEFAULT_SITE_SETTINGS, type CafeSiteSettings } from '../types/cafeSettings';
 import type { OrderFeedback, OrderReceipt, ReservationRecord } from '../types/order';
 
 export interface GuestMoment {
@@ -29,6 +30,20 @@ interface LocalStoredContact extends ContactTicket {
   message: string;
 }
 
+export interface AdminMessageRecord extends ContactTicket {
+  name: string;
+  email: string;
+  message: string;
+}
+
+export interface AdminOrderRecord extends OrderReceipt {
+  customerEmail?: string;
+}
+
+export interface AdminReservationRecord extends ReservationRecord {
+  guestEmail?: string;
+}
+
 interface LocalCafeStore {
   nextOrderSeq: number;
   nextReservationSeq: number;
@@ -40,6 +55,8 @@ interface LocalCafeStore {
   messages: LocalStoredContact[];
   feedbacks: OrderFeedback[];
   guestMoments: GuestMoment[];
+  customMenuItems?: MenuItem[] | null;
+  siteSettings?: CafeSiteSettings | null;
 }
 
 const STORE_KEY = 'cafe_de_bella_static_store_v1';
@@ -55,12 +72,25 @@ const DEFAULT_STORE: LocalCafeStore = {
   messages: [],
   feedbacks: [],
   guestMoments: [],
+  customMenuItems: null,
+  siteSettings: null,
 };
 
 function readLocalStore(): LocalCafeStore {
   try {
     const raw = window.localStorage.getItem(STORE_KEY);
-    if (!raw) return { ...DEFAULT_STORE, orders: [], reservations: [], messages: [], feedbacks: [], guestMoments: [] };
+    if (!raw) {
+      return {
+        ...DEFAULT_STORE,
+        orders: [],
+        reservations: [],
+        messages: [],
+        feedbacks: [],
+        guestMoments: [],
+        customMenuItems: null,
+        siteSettings: null,
+      };
+    }
     const parsed = JSON.parse(raw) as Partial<LocalCafeStore>;
     return {
       nextOrderSeq: typeof parsed.nextOrderSeq === 'number' ? parsed.nextOrderSeq : DEFAULT_STORE.nextOrderSeq,
@@ -75,9 +105,23 @@ function readLocalStore(): LocalCafeStore {
       messages: Array.isArray(parsed.messages) ? parsed.messages : [],
       feedbacks: Array.isArray(parsed.feedbacks) ? parsed.feedbacks : [],
       guestMoments: Array.isArray(parsed.guestMoments) ? parsed.guestMoments : [],
+      customMenuItems: Array.isArray(parsed.customMenuItems) ? parsed.customMenuItems : null,
+      siteSettings:
+        parsed.siteSettings && typeof parsed.siteSettings === 'object'
+          ? { ...DEFAULT_SITE_SETTINGS, ...parsed.siteSettings }
+          : null,
     };
   } catch {
-    return { ...DEFAULT_STORE, orders: [], reservations: [], messages: [], feedbacks: [], guestMoments: [] };
+    return {
+      ...DEFAULT_STORE,
+      orders: [],
+      reservations: [],
+      messages: [],
+      feedbacks: [],
+      guestMoments: [],
+      customMenuItems: null,
+      siteSettings: null,
+    };
   }
 }
 
@@ -87,6 +131,16 @@ function writeLocalStore(store: LocalCafeStore): void {
   } catch {
     // Ignore storage quota errors cleanly
   }
+}
+
+function getLocalMenuItems(store: LocalCafeStore): MenuItem[] {
+  return Array.isArray(store.customMenuItems) ? store.customMenuItems : MENU_ITEMS;
+}
+
+function getLocalSiteSettings(store: LocalCafeStore): CafeSiteSettings {
+  return store.siteSettings
+    ? { ...DEFAULT_SITE_SETTINGS, ...store.siteSettings }
+    : { ...DEFAULT_SITE_SETTINGS };
 }
 
 function isValidEmail(email: string): boolean {
@@ -173,7 +227,8 @@ export async function createOrder(
     return { ok: false, error: 'Your order bag must contain between 1 and 30 line items.' };
   }
 
-  const menuById = new Map(MENU_ITEMS.map((item) => [item.id, item]));
+  const localStore = readLocalStore();
+  const menuById = new Map(getLocalMenuItems(localStore).map((item) => [item.id, item]));
   const resolvedItems: OrderReceipt['items'] = [];
   let subtotal = 0;
 
@@ -590,4 +645,488 @@ export async function createGuestMoment(payload: {
   writeLocalStore(store);
 
   return { ok: true, moment: created };
+}
+
+// --- Live Catalog & Admin Portal API ---
+
+export async function fetchCatalog(): Promise<{
+  items: MenuItem[];
+  settings: CafeSiteSettings;
+}> {
+  const remote = await tryJsonFetch<{ items?: MenuItem[]; settings?: CafeSiteSettings }>(
+    '/api/catalog'
+  );
+  if (remote.available && remote.ok) {
+    return {
+      items: Array.isArray(remote.data.items) ? remote.data.items : MENU_ITEMS,
+      settings: remote.data.settings
+        ? { ...DEFAULT_SITE_SETTINGS, ...remote.data.settings }
+        : DEFAULT_SITE_SETTINGS,
+    };
+  }
+  const store = readLocalStore();
+  return {
+    items: getLocalMenuItems(store),
+    settings: getLocalSiteSettings(store),
+  };
+}
+
+export interface AdminAuthStatus {
+  mode: 'server' | 'static';
+  configured: boolean;
+  source: 'env' | 'claimed' | 'none' | 'static';
+}
+
+export async function fetchAdminStatus(): Promise<AdminAuthStatus> {
+  const remote = await tryJsonFetch<{
+    configured: boolean;
+    source: 'env' | 'claimed' | 'none';
+  }>('/api/admin/status');
+  if (remote.available && remote.ok) {
+    return {
+      mode: 'server',
+      configured: remote.data.configured,
+      source: remote.data.source,
+    };
+  }
+  return { mode: 'static', configured: true, source: 'static' };
+}
+
+export async function setupAdminPassword(
+  password: string
+): Promise<{ ok: true; token: string; source: 'claimed' } | { ok: false; error: string }> {
+  const remote = await tryJsonFetch<{ token?: string; source?: 'claimed'; error?: string }>(
+    '/api/admin/setup',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password }),
+    }
+  );
+  if (!remote.available) {
+    return { ok: false, error: 'Backend server unavailable in static hosting mode.' };
+  }
+  if (remote.ok && remote.data.token) {
+    return { ok: true, token: remote.data.token, source: 'claimed' };
+  }
+  return { ok: false, error: remote.data.error || 'Could not set admin password.' };
+}
+
+export async function loginAdmin(
+  password: string
+): Promise<{ ok: true; token: string; source: 'env' | 'claimed' } | { ok: false; error: string }> {
+  const remote = await tryJsonFetch<{
+    token?: string;
+    source?: 'env' | 'claimed';
+    error?: string;
+  }>('/api/admin/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password }),
+  });
+  if (!remote.available) {
+    return { ok: false, error: 'Backend server unavailable in static hosting mode.' };
+  }
+  if (remote.ok && remote.data.token && remote.data.source) {
+    return { ok: true, token: remote.data.token, source: remote.data.source };
+  }
+  return { ok: false, error: remote.data.error || 'Incorrect password.' };
+}
+
+export async function logoutAdmin(token: string | null): Promise<void> {
+  if (!token) return;
+  try {
+    await fetch('/api/admin/logout', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  } catch {
+    // Ignore logout network drop
+  }
+}
+
+export interface AdminDashboardData {
+  items: MenuItem[];
+  isCustomMenu: boolean;
+  settings: CafeSiteSettings;
+  orders: AdminOrderRecord[];
+  reservations: AdminReservationRecord[];
+  messages: AdminMessageRecord[];
+  feedbacks: OrderFeedback[];
+  guestMoments: GuestMoment[];
+  passwordSource: 'env' | 'claimed' | 'static';
+}
+
+function authHeaders(token: string | null): HeadersInit {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  return headers;
+}
+
+export async function fetchAdminDashboard(
+  token: string | null,
+  mode: 'server' | 'static'
+): Promise<
+  | { ok: true; data: AdminDashboardData }
+  | { ok: false; unauthorized?: boolean; error: string }
+> {
+  if (mode === 'static') {
+    const store = readLocalStore();
+    return {
+      ok: true,
+      data: {
+        items: getLocalMenuItems(store),
+        isCustomMenu: Array.isArray(store.customMenuItems),
+        settings: getLocalSiteSettings(store),
+        orders: store.orders.map((o) => ({
+          ...o,
+          status: computeDynamicOrderStatus(o),
+        })),
+        reservations: store.reservations,
+        messages: store.messages,
+        feedbacks: store.feedbacks,
+        guestMoments: store.guestMoments,
+        passwordSource: 'static',
+      },
+    };
+  }
+
+  const remote = await tryJsonFetch<AdminDashboardData & { error?: string }>(
+    '/api/admin/dashboard',
+    {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    }
+  );
+  if (!remote.available) {
+    return { ok: false, error: 'Unable to reach Cafe de Bella server.' };
+  }
+  if (!remote.ok) {
+    return {
+      ok: false,
+      unauthorized: remote.status === 401,
+      error: remote.data.error || 'Could not load admin dashboard.',
+    };
+  }
+  return { ok: true, data: remote.data };
+}
+
+export async function uploadAdminImage(
+  dataUrl: string,
+  token: string | null,
+  mode: 'server' | 'static'
+): Promise<{ ok: true; url: string } | { ok: false; error: string }> {
+  if (mode === 'static') {
+    return { ok: true, url: dataUrl };
+  }
+  const remote = await tryJsonFetch<{ url?: string; error?: string }>('/api/admin/upload', {
+    method: 'POST',
+    headers: authHeaders(token),
+    body: JSON.stringify({ dataUrl }),
+  });
+  if (!remote.available) {
+    return { ok: false, error: 'Unable to reach image upload endpoint.' };
+  }
+  if (remote.ok && remote.data.url) {
+    return { ok: true, url: remote.data.url };
+  }
+  return { ok: false, error: remote.data.error || 'Could not upload image.' };
+}
+
+function slugifyLocalId(name: string): string {
+  const base = name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 42);
+  return base || `item-${Date.now()}`;
+}
+
+export async function saveAdminMenuItem(
+  item: MenuItem,
+  isNew: boolean,
+  token: string | null,
+  mode: 'server' | 'static'
+): Promise<{ ok: true; item: MenuItem; items: MenuItem[] } | { ok: false; error: string }> {
+  if (mode === 'static') {
+    const store = readLocalStore();
+    const current = Array.isArray(store.customMenuItems)
+      ? [...store.customMenuItems]
+      : [...MENU_ITEMS];
+    if (isNew) {
+      let id = slugifyLocalId(item.name);
+      let suffix = 2;
+      while (current.some((x) => x.id === id)) {
+        id = `${slugifyLocalId(item.name)}-${suffix++}`;
+      }
+      const created = { ...item, id };
+      current.unshift(created);
+      store.customMenuItems = current;
+      writeLocalStore(store);
+      return { ok: true, item: created, items: current };
+    }
+    const idx = current.findIndex((x) => x.id === item.id);
+    if (idx === -1) return { ok: false, error: 'Menu item not found.' };
+    current[idx] = { ...current[idx], ...item, id: current[idx].id };
+    store.customMenuItems = current;
+    writeLocalStore(store);
+    return { ok: true, item: current[idx], items: current };
+  }
+
+  const url = isNew ? '/api/admin/menu' : `/api/admin/menu/${encodeURIComponent(item.id)}`;
+  const remote = await tryJsonFetch<{ item?: MenuItem; items?: MenuItem[]; error?: string }>(url, {
+    method: isNew ? 'POST' : 'PUT',
+    headers: authHeaders(token),
+    body: JSON.stringify(item),
+  });
+  if (!remote.available) {
+    return { ok: false, error: 'Unable to reach server.' };
+  }
+  if (remote.ok && remote.data.item && Array.isArray(remote.data.items)) {
+    return { ok: true, item: remote.data.item, items: remote.data.items };
+  }
+  return { ok: false, error: remote.data.error || 'Could not save menu item.' };
+}
+
+export async function deleteAdminMenuItem(
+  itemId: string,
+  token: string | null,
+  mode: 'server' | 'static'
+): Promise<{ ok: true; items: MenuItem[] } | { ok: false; error: string }> {
+  if (mode === 'static') {
+    const store = readLocalStore();
+    const current = Array.isArray(store.customMenuItems)
+      ? [...store.customMenuItems]
+      : [...MENU_ITEMS];
+    const next = current.filter((x) => x.id !== itemId);
+    store.customMenuItems = next;
+    writeLocalStore(store);
+    return { ok: true, items: next };
+  }
+  const remote = await tryJsonFetch<{ items?: MenuItem[]; error?: string }>(
+    `/api/admin/menu/${encodeURIComponent(itemId)}`,
+    {
+      method: 'DELETE',
+      headers: authHeaders(token),
+    }
+  );
+  if (!remote.available) return { ok: false, error: 'Unable to reach server.' };
+  if (remote.ok && Array.isArray(remote.data.items)) {
+    return { ok: true, items: remote.data.items };
+  }
+  return { ok: false, error: remote.data.error || 'Could not delete menu item.' };
+}
+
+export async function resetAdminMenu(
+  token: string | null,
+  mode: 'server' | 'static'
+): Promise<{ ok: true; items: MenuItem[] } | { ok: false; error: string }> {
+  if (mode === 'static') {
+    const store = readLocalStore();
+    store.customMenuItems = null;
+    writeLocalStore(store);
+    return { ok: true, items: MENU_ITEMS };
+  }
+  const remote = await tryJsonFetch<{ items?: MenuItem[]; error?: string }>(
+    '/api/admin/menu/reset',
+    {
+      method: 'POST',
+      headers: authHeaders(token),
+    }
+  );
+  if (!remote.available) return { ok: false, error: 'Unable to reach server.' };
+  if (remote.ok && Array.isArray(remote.data.items)) {
+    return { ok: true, items: remote.data.items };
+  }
+  return { ok: false, error: remote.data.error || 'Could not reset menu.' };
+}
+
+export async function updateAdminOrderStatus(
+  orderCode: string,
+  status: 'Confirmed' | 'Preparing' | 'Ready',
+  token: string | null,
+  mode: 'server' | 'static'
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  if (mode === 'static') {
+    const store = readLocalStore();
+    const order = store.orders.find((o) => o.orderCode.toUpperCase() === orderCode.toUpperCase());
+    if (!order) return { ok: false, error: 'Order not found.' };
+    order.status = status;
+    writeLocalStore(store);
+    return { ok: true };
+  }
+  const remote = await tryJsonFetch<{ error?: string }>(
+    `/api/admin/orders/${encodeURIComponent(orderCode)}/status`,
+    {
+      method: 'PATCH',
+      headers: authHeaders(token),
+      body: JSON.stringify({ status }),
+    }
+  );
+  if (!remote.available) return { ok: false, error: 'Unable to reach server.' };
+  return remote.ok ? { ok: true } : { ok: false, error: remote.data.error || 'Update failed.' };
+}
+
+export async function deleteAdminOrder(
+  orderCode: string,
+  token: string | null,
+  mode: 'server' | 'static'
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  if (mode === 'static') {
+    const store = readLocalStore();
+    store.orders = store.orders.filter((o) => o.orderCode.toUpperCase() !== orderCode.toUpperCase());
+    store.feedbacks = store.feedbacks.filter(
+      (f) => f.orderCode.toUpperCase() !== orderCode.toUpperCase()
+    );
+    writeLocalStore(store);
+    return { ok: true };
+  }
+  const remote = await tryJsonFetch<{ error?: string }>(
+    `/api/admin/orders/${encodeURIComponent(orderCode)}`,
+    {
+      method: 'DELETE',
+      headers: authHeaders(token),
+    }
+  );
+  if (!remote.available) return { ok: false, error: 'Unable to reach server.' };
+  return remote.ok ? { ok: true } : { ok: false, error: remote.data.error || 'Delete failed.' };
+}
+
+export async function updateAdminReservationStatus(
+  code: string,
+  status: 'Confirmed' | 'Cancelled',
+  token: string | null,
+  mode: 'server' | 'static'
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  if (mode === 'static') {
+    const store = readLocalStore();
+    const resv = store.reservations.find(
+      (r) => r.reservationCode.toUpperCase() === code.toUpperCase()
+    );
+    if (!resv) return { ok: false, error: 'Reservation not found.' };
+    resv.status = status;
+    writeLocalStore(store);
+    return { ok: true };
+  }
+  const remote = await tryJsonFetch<{ error?: string }>(
+    `/api/admin/reservations/${encodeURIComponent(code)}/status`,
+    {
+      method: 'PATCH',
+      headers: authHeaders(token),
+      body: JSON.stringify({ status }),
+    }
+  );
+  if (!remote.available) return { ok: false, error: 'Unable to reach server.' };
+  return remote.ok ? { ok: true } : { ok: false, error: remote.data.error || 'Update failed.' };
+}
+
+export async function deleteAdminReservation(
+  code: string,
+  token: string | null,
+  mode: 'server' | 'static'
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  if (mode === 'static') {
+    const store = readLocalStore();
+    store.reservations = store.reservations.filter(
+      (r) => r.reservationCode.toUpperCase() !== code.toUpperCase()
+    );
+    writeLocalStore(store);
+    return { ok: true };
+  }
+  const remote = await tryJsonFetch<{ error?: string }>(
+    `/api/admin/reservations/${encodeURIComponent(code)}`,
+    {
+      method: 'DELETE',
+      headers: authHeaders(token),
+    }
+  );
+  if (!remote.available) return { ok: false, error: 'Unable to reach server.' };
+  return remote.ok ? { ok: true } : { ok: false, error: remote.data.error || 'Delete failed.' };
+}
+
+export async function deleteAdminMessage(
+  ticketCode: string,
+  token: string | null,
+  mode: 'server' | 'static'
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  if (mode === 'static') {
+    const store = readLocalStore();
+    store.messages = store.messages.filter(
+      (m) => m.ticketCode.toUpperCase() !== ticketCode.toUpperCase()
+    );
+    writeLocalStore(store);
+    return { ok: true };
+  }
+  const remote = await tryJsonFetch<{ error?: string }>(
+    `/api/admin/messages/${encodeURIComponent(ticketCode)}`,
+    {
+      method: 'DELETE',
+      headers: authHeaders(token),
+    }
+  );
+  if (!remote.available) return { ok: false, error: 'Unable to reach server.' };
+  return remote.ok ? { ok: true } : { ok: false, error: remote.data.error || 'Delete failed.' };
+}
+
+export async function deleteAdminMoment(
+  momentCode: string,
+  token: string | null,
+  mode: 'server' | 'static'
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  if (mode === 'static') {
+    const store = readLocalStore();
+    store.guestMoments = store.guestMoments.filter(
+      (m) => m.momentCode.toUpperCase() !== momentCode.toUpperCase()
+    );
+    writeLocalStore(store);
+    return { ok: true };
+  }
+  const remote = await tryJsonFetch<{ error?: string }>(
+    `/api/admin/moments/${encodeURIComponent(momentCode)}`,
+    {
+      method: 'DELETE',
+      headers: authHeaders(token),
+    }
+  );
+  if (!remote.available) return { ok: false, error: 'Unable to reach server.' };
+  return remote.ok ? { ok: true } : { ok: false, error: remote.data.error || 'Delete failed.' };
+}
+
+export async function saveAdminSettings(
+  settings: CafeSiteSettings,
+  token: string | null,
+  mode: 'server' | 'static'
+): Promise<{ ok: true; settings: CafeSiteSettings } | { ok: false; error: string }> {
+  if (mode === 'static') {
+    const store = readLocalStore();
+    store.siteSettings = settings;
+    writeLocalStore(store);
+    return { ok: true, settings };
+  }
+  const remote = await tryJsonFetch<{ settings?: CafeSiteSettings; error?: string }>(
+    '/api/admin/settings',
+    {
+      method: 'PUT',
+      headers: authHeaders(token),
+      body: JSON.stringify(settings),
+    }
+  );
+  if (!remote.available) return { ok: false, error: 'Unable to reach server.' };
+  if (remote.ok && remote.data.settings) {
+    return { ok: true, settings: remote.data.settings };
+  }
+  return { ok: false, error: remote.data.error || 'Could not save cafe settings.' };
+}
+
+export async function changeAdminPassword(
+  currentPassword: string,
+  newPassword: string,
+  token: string | null
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const remote = await tryJsonFetch<{ error?: string }>('/api/admin/password', {
+    method: 'POST',
+    headers: authHeaders(token),
+    body: JSON.stringify({ currentPassword, newPassword }),
+  });
+  if (!remote.available) return { ok: false, error: 'Unable to reach server.' };
+  return remote.ok ? { ok: true } : { ok: false, error: remote.data.error || 'Password change failed.' };
 }

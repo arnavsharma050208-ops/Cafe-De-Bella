@@ -24,12 +24,19 @@ import { ComparePage } from './pages/ComparePage';
 import { ReservePage } from './pages/ReservePage';
 import { StoryPage } from './pages/StoryPage';
 import { ContactPage } from './pages/ContactPage';
+import { AdminPage } from './pages/AdminPage';
+import { BlogListPage } from './pages/BlogListPage';
+import { BlogPostPage } from './pages/BlogPostPage';
+import { LegalPage } from './pages/LegalPage';
+import { DEFAULT_SITE_SETTINGS, type CafeSiteSettings } from './types/cafeSettings';
+import { fetchCatalog } from './utils/cafeApi';
 import { useDaylightTheme, type AmbiencePreference } from './hooks/useDaylightTheme';
 import { useOrderReadyNotifier } from './hooks/useOrderReadyNotifier';
+import { usePageSeo } from './hooks/usePageSeo';
 import {
+  getBlogSlugFromPath,
   getPageFromPath,
   getPathForPage,
-  PAGE_TITLES,
   type AppPage,
 } from './utils/navigation';
 
@@ -89,6 +96,11 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState<AppPage>(() =>
     getPageFromPath(window.location.pathname)
   );
+  const [activeBlogSlug, setActiveBlogSlug] = useState<string | null>(() =>
+    getBlogSlugFromPath(window.location.pathname)
+  );
+  const [menuItems, setMenuItems] = useState<MenuItem[]>(MENU_ITEMS);
+  const [siteSettings, setSiteSettings] = useState<CafeSiteSettings>(DEFAULT_SITE_SETTINGS);
   const [activeCategory, setActiveCategory] = useState<'All' | MenuCategory>('All');
   const [activeMoment, setActiveMoment] = useState<'All' | CafeMoment>('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -115,11 +127,13 @@ export default function App() {
   const { preference: ambiencePreference, setPreference: setAmbiencePreference, activeLabel: ambienceLabel } =
     useDaylightTheme();
 
-  const navigate = useCallback((page: AppPage) => {
-    const targetPath = getPathForPage(page);
+  const navigate = useCallback((page: AppPage, blogSlug?: string) => {
+    const resolvedSlug = page === 'blog-post' ? blogSlug ?? null : null;
+    const targetPath = getPathForPage(page, resolvedSlug ?? undefined);
     if (window.location.pathname !== targetPath) {
-      window.history.pushState({ page }, '', targetPath);
+      window.history.pushState({ page, blogSlug: resolvedSlug }, '', targetPath);
     }
+    setActiveBlogSlug(resolvedSlug);
     setCurrentPage(page);
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
@@ -127,14 +141,34 @@ export default function App() {
   useEffect(() => {
     const handlePopState = () => {
       setCurrentPage(getPageFromPath(window.location.pathname));
+      setActiveBlogSlug(getBlogSlugFromPath(window.location.pathname));
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
+  usePageSeo(currentPage, activeBlogSlug);
+
   useEffect(() => {
-    document.title = PAGE_TITLES[currentPage];
-  }, [currentPage]);
+    let active = true;
+    fetchCatalog()
+      .then((catalog) => {
+        if (!active) return;
+        setMenuItems(catalog.items);
+        setSiteSettings(catalog.settings);
+      })
+      .catch(() => {
+        // Keep bundled defaults if fetch fails
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleCatalogUpdated = useCallback((items: MenuItem[], settings?: CafeSiteSettings) => {
+    setMenuItems(items);
+    if (settings) setSiteSettings(settings);
+  }, []);
 
   const handleActiveOrderReady = useCallback((orderCode: string) => {
     setActiveOrder((prev) =>
@@ -280,7 +314,7 @@ export default function App() {
   };
 
   const pairingItem = inspectedItem
-    ? MENU_ITEMS.find((m) => m.id === inspectedItem.pairingId)
+    ? menuItems.find((m) => m.id === inspectedItem.pairingId)
     : undefined;
 
   const handleOrderPlacedRewards = (order: OrderReceipt) => {
@@ -324,7 +358,7 @@ export default function App() {
 
   const handleReorderFromReceipt = (receipt: SavedOrderReceipt) => {
     for (const line of receipt.items) {
-      const menuItem = MENU_ITEMS.find((m) => m.id === line.itemId);
+      const menuItem = menuItems.find((m) => m.id === line.itemId);
       if (!menuItem) continue;
       const matchedSize =
         menuItem.sizeOptions.find((s) => s.label === line.sizeLabel) ??
@@ -403,6 +437,15 @@ export default function App() {
     });
   };
 
+  if (currentPage === 'admin') {
+    return (
+      <AdminPage
+        onNavigate={navigate}
+        onCatalogUpdated={handleCatalogUpdated}
+      />
+    );
+  }
+
   return (
     <div id="top" className="flex min-h-screen flex-col text-[#18181B]">
       <Header
@@ -426,6 +469,8 @@ export default function App() {
       <main className="flex-1">
         {currentPage === 'home' && (
           <HomePage
+            menuItems={menuItems}
+            siteSettings={siteSettings}
             activeMoment={activeMoment}
             activeOrder={activeOrder}
             feedbackByOrder={feedbackByOrder}
@@ -451,6 +496,7 @@ export default function App() {
 
         {currentPage === 'menu' && (
           <MenuPage
+            menuItems={menuItems}
             activeCategory={activeCategory}
             activeMoment={activeMoment}
             searchQuery={searchQuery}
@@ -469,7 +515,7 @@ export default function App() {
 
         {currentPage === 'compare' && (
           <ComparePage
-            allItems={MENU_ITEMS}
+            allItems={menuItems}
             selectedIds={compareIds}
             recentlyAddedId={recentlyAddedId}
             onSwapSlot={handleSwapCompareSlot}
@@ -488,6 +534,7 @@ export default function App() {
 
         {currentPage === 'reserve' && (
           <ReservePage
+            siteSettings={siteSettings}
             selectedZoneId={selectedZoneId}
             onSelectZone={setSelectedZoneId}
             onReservationConfirmed={handleReservationRewards}
@@ -497,7 +544,23 @@ export default function App() {
 
         {currentPage === 'story' && <StoryPage onNavigate={navigate} />}
 
-        {currentPage === 'contact' && <ContactPage onNavigate={navigate} />}
+        {currentPage === 'contact' && (
+          <ContactPage siteSettings={siteSettings} onNavigate={navigate} />
+        )}
+
+        {currentPage === 'blog' && <BlogListPage onNavigate={navigate} />}
+
+        {currentPage === 'blog-post' && activeBlogSlug && (
+          <BlogPostPage slug={activeBlogSlug} onNavigate={navigate} />
+        )}
+
+        {currentPage === 'privacy' && (
+          <LegalPage kind="privacy" siteSettings={siteSettings} onNavigate={navigate} />
+        )}
+
+        {currentPage === 'terms' && (
+          <LegalPage kind="terms" siteSettings={siteSettings} onNavigate={navigate} />
+        )}
       </main>
 
       <footer className="border-t border-zinc-900/10 bg-[var(--cafe-canvas)] py-10 cafe-theme-transition">
@@ -517,9 +580,11 @@ export default function App() {
               className="h-10 w-10 rounded-lg object-cover shrink-0 shadow-xs"
             />
             <div>
-              <p className="font-display text-lg font-semibold text-zinc-900">Cafe de Bella</p>
+              <p className="font-display text-lg font-semibold text-zinc-900">
+                {siteSettings.cafeName}
+              </p>
               <p className="mt-0.5 text-xs text-zinc-500">
-                Moments Made Over Coffee · Shop No.10, Rajouri Garden, New Delhi, India, 110027
+                {siteSettings.tagline} · {siteSettings.address}
               </p>
             </div>
           </a>
@@ -589,7 +654,47 @@ export default function App() {
             >
               Contact
             </a>
-            <span className="text-zinc-400">© 2026 Cafe de Bella</span>
+            <a
+              href="/blog"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('blog');
+              }}
+              className="hover:text-zinc-900"
+            >
+              Journal
+            </a>
+            <a
+              href="/privacy"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('privacy');
+              }}
+              className="hover:text-zinc-900"
+            >
+              Privacy
+            </a>
+            <a
+              href="/terms"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('terms');
+              }}
+              className="hover:text-zinc-900"
+            >
+              Terms
+            </a>
+            <a
+              href="/admin"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('admin');
+              }}
+              className="text-zinc-500 hover:text-[#B80C0C]"
+            >
+              Admin
+            </a>
+            <span className="text-zinc-400">© 2026 {siteSettings.cafeName}</span>
           </div>
         </div>
       </footer>

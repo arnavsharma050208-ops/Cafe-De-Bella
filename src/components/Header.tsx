@@ -105,6 +105,7 @@ export function Header({
       href: '/compare',
       label: compareCount > 0 ? `Compare (${compareCount})` : 'Compare',
     },
+    { page: 'blog', href: '/blog', label: 'Journal' },
     { page: 'reserve', href: '/reserve', label: 'Reserve' },
     { page: 'story', href: '/story', label: 'Story' },
     { page: 'contact', href: '/contact', label: 'Contact' },
@@ -137,7 +138,8 @@ export function Header({
           className="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600"
         >
           {navItems.map((item) => {
-            const isActive = currentPage === item.page;
+            const isActive =
+              currentPage === item.page || (item.page === 'blog' && currentPage === 'blog-post');
             return (
               <a
                 key={item.page}
