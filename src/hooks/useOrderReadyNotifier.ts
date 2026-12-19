@@ -98,7 +98,11 @@ export function useOrderReadyNotifier(
       onOrderReady?.(orderCode);
 
       const readyLabel =
-        activeOrder.serviceMode === 'pickup' ? 'Ready for Pickup' : 'Ready at Table';
+        activeOrder.serviceMode === 'pickup'
+          ? 'Ready for Pickup'
+          : activeOrder.serviceMode === 'delivery'
+            ? 'Out for Delivery'
+            : 'Ready at Table';
 
       if (document.hidden) {
         document.title = `${readyLabel} (${orderCode}) — Cafe de Bella`;
@@ -113,7 +117,10 @@ export function useOrderReadyNotifier(
       ) {
         try {
           const notification = new window.Notification(`Cafe de Bella · ${readyLabel}`, {
-            body: `Order ${orderCode} for ${activeOrder.customerName} is ready at ${activeOrder.pickupTimeOrTable}.`,
+            body:
+              activeOrder.serviceMode === 'delivery'
+                ? `Order ${orderCode} for ${activeOrder.customerName} is out for delivery (${activeOrder.pickupTimeOrTable}).`
+                : `Order ${orderCode} for ${activeOrder.customerName} is ready at ${activeOrder.pickupTimeOrTable}.`,
             tag: `cafe-de-bella-${orderCode}`,
           });
           notification.onclick = () => {

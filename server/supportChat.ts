@@ -10,7 +10,7 @@ export interface SupportChatMessage {
 export interface OrderStatusSnapshot {
   orderCode: string;
   status: 'Confirmed' | 'Preparing' | 'Ready';
-  serviceMode: 'pickup' | 'dine-in';
+  serviceMode: 'pickup' | 'dine-in' | 'delivery';
   pickupTimeOrTable: string;
   paymentMethod?: 'cash' | 'upi' | 'card' | 'wallet';
   total: number;
@@ -93,7 +93,11 @@ function buildCafeSystemInstruction(args: {
           .map(
             (o) =>
               `- ${o.orderCode}: Status = ${o.status}; Service = ${
-                o.serviceMode === 'pickup' ? 'Counter Pickup' : 'Table Service'
+                o.serviceMode === 'delivery'
+                  ? 'Home Delivery'
+                  : o.serviceMode === 'pickup'
+                    ? 'Counter Pickup'
+                    : 'Table Service'
               } (${o.pickupTimeOrTable}); Payment = ${formatPaymentLabel(
                 o.paymentMethod
               )}; Total = ₹${o.total.toFixed(2)}; Items = ${o.itemSummary}`
@@ -124,8 +128,8 @@ CAFE DETAILS:
 
 ORDERING & PAYMENT:
 - Guests can browse /menu, customize size, milk, and add-ons, and add items to the Order Bag.
-- Service options: Counter Pickup (ASAP 10–12 min or scheduled slots today/tomorrow) or Table Service.
-- Payment options: UPI (GPay, PhonePe, Paytm), Card (Credit/Debit), Cash, or Net Banking / Wallet. Payment is completed in person at the counter on pickup or at the table when served.
+- Service options: Counter Pickup (ASAP 10–12 min or scheduled slots today/tomorrow), Table Service, or Home Delivery (ASAP 30–40 min or scheduled slots; ₹40 delivery fee, free on orders of ₹499 or more).
+- Payment options: UPI (GPay, PhonePe, Paytm), Card (Credit/Debit), Cash, or Net Banking / Wallet. Payment is completed in person at the counter on pickup, at the table when served, or on delivery.
 - Orders can be tracked live in the Order Bag -> Track Order tab using the order code (format: CDB-XXXX).
 - Guests can reserve seating zones on /reserve and read coffee guides on /blog.
 

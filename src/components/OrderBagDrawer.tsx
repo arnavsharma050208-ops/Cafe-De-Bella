@@ -15,11 +15,14 @@ import {
   Wallet,
 } from 'lucide-react';
 import {
+  FREE_DELIVERY_THRESHOLD,
   PAYMENT_METHOD_OPTIONS,
+  calculateDeliveryFee,
   formatPaymentMethod,
   type CartItem,
   type OrderFeedback,
   type OrderReceipt,
+  type OrderServiceMode,
   type PaymentMethod,
 } from '../types/order';
 import type { BrowserNotificationState } from '../hooks/useOrderReadyNotifier';
@@ -29,6 +32,7 @@ import { createOrder, fetchOrderStatus } from '../utils/cafeApi';
 import { formatCurrency } from '../utils/currency';
 
 const ASAP_PICKUP_VALUE = 'ASAP (10–12 min)';
+const ASAP_DELIVERY_VALUE = 'ASAP (30–40 min)';
 
 function formatClockLabel(date: Date): string {
   return date.toLocaleTimeString('en-US', {
@@ -108,8 +112,10 @@ export function OrderBagDrawer({
   onToggleOrderAlerts,
 }: OrderBagDrawerProps) {
   const [activeTab, setActiveTab] = useState<'bag' | 'track'>(initialTab);
-  const [serviceMode, setServiceMode] = useState<'pickup' | 'dine-in'>('pickup');
+  const [serviceMode, setServiceMode] = useState<OrderServiceMode>('pickup');
   const [pickupTimeOrTable, setPickupTimeOrTable] = useState(ASAP_PICKUP_VALUE);
+  const [deliveryAddress, setDeliveryAddress] = useState('');
+  const [deliveryPhone, setDeliveryPhone] = useState('');
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('upi');
   const [customerName, setCustomerName] = useState('');
   const [customerEmail, setCustomerEmail] = useState('');
@@ -169,12 +175,19 @@ export function OrderBagDrawer({
   if (!isOpen) return null;
 
   const subtotal = Number(items.reduce((sum, i) => sum + i.unitPrice * i.quantity, 0).toFixed(2));
+  const deliveryFee = calculateDeliveryFee(serviceMode, subtotal);
   const tax = Number((subtotal * 0.0825).toFixed(2));
-  const total = Number((subtotal + tax).toFixed(2));
+  const total = Number((subtotal + tax + deliveryFee).toFixed(2));
 
-  const handleModeSwitch = (mode: 'pickup' | 'dine-in') => {
+  const handleModeSwitch = (mode: OrderServiceMode) => {
     setServiceMode(mode);
-    setPickupTimeOrTable(mode === 'pickup' ? ASAP_PICKUP_VALUE : SEATING_ZONES[0].name);
+    setPickupTimeOrTable(
+      mode === 'pickup'
+        ? ASAP_PICKUP_VALUE
+        : mode === 'delivery'
+          ? ASAP_DELIVERY_VALUE
+          : SEATING_ZONES[0].name
+    );
   };
 
   const handleCheckout = async (e: FormEvent) => {
@@ -187,6 +200,8 @@ export function OrderBagDrawer({
         customerEmail,
         serviceMode,
         pickupTimeOrTable,
+        deliveryAddress: serviceMode === 'delivery' ? deliveryAddress : undefined,
+        deliveryPhone: serviceMode === 'delivery' ? deliveryPhone : undefined,
         paymentMethod,
         items: items.map((i) => ({
           itemId: i.itemId,
@@ -308,14 +323,25 @@ export function OrderBagDrawer({
                 </p>
                 <p className="mt-1 text-sm text-zinc-600">
                   Prepared for {receipt.customerName} ·{' '}
-                  {receipt.serviceMode === 'pickup' ? `Pickup (${receipt.pickupTimeOrTable})` : `Table (${receipt.pickupTimeOrTable})`}
+                  {receipt.serviceMode === 'pickup'
+                    ? `Pickup (${receipt.pickupTimeOrTable})`
+                    : receipt.serviceMode === 'delivery'
+                      ? `Home Delivery (${receipt.pickupTimeOrTable})`
+                      : `Table (${receipt.pickupTimeOrTable})`}
                 </p>
+                {receipt.serviceMode === 'delivery' && receipt.deliveryAddress && (
+                  <p className="mt-1 text-xs text-zinc-500">
+                    Delivering to: <span className="font-medium text-zinc-800">{receipt.deliveryAddress}</span>
+                  </p>
+                )}
                 <p className="mt-1 text-xs text-zinc-500">
                   Payment: <span className="font-medium text-zinc-800">{formatPaymentMethod(receipt.paymentMethod)}</span>
                   {' '}·{' '}
                   {receipt.serviceMode === 'pickup'
                     ? 'Pay at the counter on pickup'
-                    : 'Pay at your table when served'}
+                    : receipt.serviceMode === 'delivery'
+                      ? 'Pay on delivery'
+                      : 'Pay at your table when served'}
                 </p>
 
                 <div className="mt-4">
@@ -353,6 +379,16 @@ export function OrderBagDrawer({
                     <span>Subtotal</span>
                     <span className="font-mono-tabular">{formatCurrency(receipt.subtotal)}</span>
                   </div>
+                  {receipt.serviceMode === 'delivery' && (
+                    <div className="flex justify-between text-zinc-600">
+                      <span>Delivery Fee</span>
+                      <span className="font-mono-tabular">
+                        {(receipt.deliveryFee ?? 0) === 0
+                          ? 'FREE'
+                          : formatCurrency(receipt.deliveryFee ?? 0)}
+                      </span>
+                    </div>
+                  )}
                   <div className="flex justify-between text-zinc-600">
                     <span>Tax</span>
                     <span className="font-mono-tabular">{formatCurrency(receipt.tax)}</span>
@@ -459,28 +495,39 @@ export function OrderBagDrawer({
                 <form onSubmit={handleCheckout} className="mt-6 space-y-4">
                   <div>
                     <span className="block text-xs font-semibold text-zinc-900">Service Preference</span>
-                    <div className="mt-2 grid grid-cols-2 gap-2">
+                    <div className="mt-2 grid grid-cols-3 gap-2">
                       <button
                         type="button"
                         onClick={() => handleModeSwitch('pickup')}
-                        className={`rounded-lg border py-2.5 text-sm font-medium transition-colors ${
+                        className={`rounded-lg border px-2 py-2.5 text-xs font-medium transition-colors whitespace-nowrap ${
                           serviceMode === 'pickup'
                             ? 'border-[#B80C0C] bg-[#B80C0C]/5 text-zinc-900'
                             : 'border-zinc-900/15 bg-white text-zinc-600'
                         }`}
                       >
-                        Counter Pickup
+                        Pickup
                       </button>
                       <button
                         type="button"
                         onClick={() => handleModeSwitch('dine-in')}
-                        className={`rounded-lg border py-2.5 text-sm font-medium transition-colors ${
+                        className={`rounded-lg border px-2 py-2.5 text-xs font-medium transition-colors whitespace-nowrap ${
                           serviceMode === 'dine-in'
                             ? 'border-[#B80C0C] bg-[#B80C0C]/5 text-zinc-900'
                             : 'border-zinc-900/15 bg-white text-zinc-600'
                         }`}
                       >
                         Table Service
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleModeSwitch('delivery')}
+                        className={`rounded-lg border px-2 py-2.5 text-xs font-medium transition-colors whitespace-nowrap ${
+                          serviceMode === 'delivery'
+                            ? 'border-[#B80C0C] bg-[#B80C0C]/5 text-zinc-900'
+                            : 'border-zinc-900/15 bg-white text-zinc-600'
+                        }`}
+                      >
+                        Home Delivery
                       </button>
                     </div>
                   </div>
@@ -490,12 +537,18 @@ export function OrderBagDrawer({
                       htmlFor="pickup-or-table"
                       className="flex items-center gap-1.5 text-xs font-semibold text-zinc-900"
                     >
-                      {serviceMode === 'pickup' && (
+                      {(serviceMode === 'pickup' || serviceMode === 'delivery') && (
                         <Clock className="h-3.5 w-3.5 text-[#B80C0C]" aria-hidden="true" />
                       )}
-                      <span>{serviceMode === 'pickup' ? 'Pickup Time' : 'Cafe Zone / Table'}</span>
+                      <span>
+                        {serviceMode === 'pickup'
+                          ? 'Pickup Time'
+                          : serviceMode === 'delivery'
+                            ? 'Delivery Time'
+                            : 'Cafe Zone / Table'}
+                      </span>
                     </label>
-                    {serviceMode === 'pickup' ? (
+                    {serviceMode === 'pickup' || serviceMode === 'delivery' ? (
                       <>
                         <select
                           id="pickup-or-table"
@@ -503,7 +556,11 @@ export function OrderBagDrawer({
                           onChange={(e) => setPickupTimeOrTable(e.target.value)}
                           className="mt-1.5 w-full rounded-lg border border-zinc-900/15 bg-white px-3.5 py-2.5 text-sm text-zinc-900 focus:border-[#B80C0C] focus:outline-none"
                         >
-                          <option value={ASAP_PICKUP_VALUE}>{ASAP_PICKUP_VALUE}</option>
+                          <option
+                            value={serviceMode === 'delivery' ? ASAP_DELIVERY_VALUE : ASAP_PICKUP_VALUE}
+                          >
+                            {serviceMode === 'delivery' ? ASAP_DELIVERY_VALUE : ASAP_PICKUP_VALUE}
+                          </option>
                           {pickupSlots.today.length > 0 && (
                             <optgroup label="Schedule Later Today">
                               {pickupSlots.today.map((slot) => (
@@ -521,9 +578,12 @@ export function OrderBagDrawer({
                             ))}
                           </optgroup>
                         </select>
-                        {pickupTimeOrTable !== ASAP_PICKUP_VALUE && (
+                        {pickupTimeOrTable !==
+                          (serviceMode === 'delivery' ? ASAP_DELIVERY_VALUE : ASAP_PICKUP_VALUE) && (
                           <p className="mt-1.5 text-xs text-zinc-600">
-                            Prepared fresh so your order is ready right at {pickupTimeOrTable}.
+                            {serviceMode === 'delivery'
+                              ? `Dispatched fresh to arrive around ${pickupTimeOrTable}.`
+                              : `Prepared fresh so your order is ready right at ${pickupTimeOrTable}.`}
                           </p>
                         )}
                       </>
@@ -542,6 +602,51 @@ export function OrderBagDrawer({
                       </select>
                     )}
                   </div>
+
+                  {serviceMode === 'delivery' && (
+                    <div className="space-y-3 rounded-lg border border-[#4C2F24]/15 bg-white p-3.5">
+                      <div>
+                        <label
+                          htmlFor="delivery-phone"
+                          className="block text-xs font-semibold text-zinc-900"
+                        >
+                          Phone Number for Delivery
+                        </label>
+                        <input
+                          id="delivery-phone"
+                          type="tel"
+                          required
+                          value={deliveryPhone}
+                          onChange={(e) => setDeliveryPhone(e.target.value)}
+                          placeholder="+91 98XXXXXXXX"
+                          className="mt-1 w-full rounded-lg border border-zinc-900/15 bg-[var(--cafe-canvas)] px-3 py-2 text-sm text-zinc-900 focus:border-[#B80C0C] focus:outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          htmlFor="delivery-address"
+                          className="block text-xs font-semibold text-zinc-900"
+                        >
+                          Full Delivery Address
+                        </label>
+                        <textarea
+                          id="delivery-address"
+                          required
+                          rows={2}
+                          minLength={8}
+                          value={deliveryAddress}
+                          onChange={(e) => setDeliveryAddress(e.target.value)}
+                          placeholder="House / Flat no., Street, Landmark, Rajouri Garden"
+                          className="mt-1 w-full rounded-lg border border-zinc-900/15 bg-[var(--cafe-canvas)] px-3 py-2 text-sm text-zinc-900 focus:border-[#B80C0C] focus:outline-none"
+                        />
+                        <p className="mt-1 text-[11px] text-zinc-500">
+                          {subtotal >= FREE_DELIVERY_THRESHOLD
+                            ? 'Free delivery unlocked on this order!'
+                            : `₹40 delivery fee · Free on orders of ₹${FREE_DELIVERY_THRESHOLD}+`}
+                        </p>
+                      </div>
+                    </div>
+                  )}
 
                   <div className="grid grid-cols-1 gap-3">
                     <div>
@@ -623,7 +728,9 @@ export function OrderBagDrawer({
                     <p className="mt-1.5 text-[11px] text-zinc-500">
                       {serviceMode === 'pickup'
                         ? `Pay via ${formatPaymentMethod(paymentMethod)} at the counter when picking up your order.`
-                        : `Pay via ${formatPaymentMethod(paymentMethod)} at your table when your order is served.`}
+                        : serviceMode === 'delivery'
+                          ? `Pay via ${formatPaymentMethod(paymentMethod)} when your order arrives at your doorstep.`
+                          : `Pay via ${formatPaymentMethod(paymentMethod)} at your table when your order is served.`}
                     </p>
                   </div>
 
@@ -632,6 +739,14 @@ export function OrderBagDrawer({
                       <span>Subtotal</span>
                       <span className="font-mono-tabular">{formatCurrency(subtotal)}</span>
                     </div>
+                    {serviceMode === 'delivery' && (
+                      <div className="flex justify-between text-zinc-600">
+                        <span>Delivery Fee</span>
+                        <span className="font-mono-tabular">
+                          {deliveryFee === 0 ? 'FREE' : formatCurrency(deliveryFee)}
+                        </span>
+                      </div>
+                    )}
                     <div className="flex justify-between text-zinc-600">
                       <span>Estimated Tax (8.25%)</span>
                       <span className="font-mono-tabular">{formatCurrency(tax)}</span>

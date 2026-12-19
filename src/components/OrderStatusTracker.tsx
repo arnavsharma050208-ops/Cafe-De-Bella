@@ -60,7 +60,12 @@ export function OrderStatusTracker({
         ? 1
         : 0;
 
-  const readyLabel = order.serviceMode === 'pickup' ? 'Ready for Pickup' : 'Ready at Table';
+  const readyLabel =
+    order.serviceMode === 'pickup'
+      ? 'Ready for Pickup'
+      : order.serviceMode === 'delivery'
+        ? 'Out for Delivery'
+        : 'Ready at Table';
 
   const stages = [
     {
@@ -78,7 +83,9 @@ export function OrderStatusTracker({
       detail:
         order.serviceMode === 'pickup'
           ? `Waiting at counter (${order.pickupTimeOrTable})`
-          : `On its way to ${order.pickupTimeOrTable}`,
+          : order.serviceMode === 'delivery'
+            ? `Heading to ${order.deliveryAddress || 'your address'} (${order.pickupTimeOrTable})`
+            : `On its way to ${order.pickupTimeOrTable}`,
       icon: ShoppingBag,
     },
   ];

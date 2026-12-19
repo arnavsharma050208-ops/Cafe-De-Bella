@@ -62,8 +62,11 @@ interface StoredOrder {
   orderCode: string;
   customerName: string;
   customerEmail: string;
-  serviceMode: 'pickup' | 'dine-in';
+  serviceMode: 'pickup' | 'dine-in' | 'delivery';
   pickupTimeOrTable: string;
+  deliveryAddress?: string;
+  deliveryPhone?: string;
+  deliveryFee?: number;
   paymentMethod?: 'cash' | 'upi' | 'card' | 'wallet';
   items: StoredOrderItem[];
   subtotal: number;
@@ -581,8 +584,17 @@ async function startServer() {
       const body = req.body as Record<string, unknown>;
       const customerName = sanitizeText(body.customerName, 80);
       const customerEmail = sanitizeText(body.customerEmail, 120);
-      const serviceMode = body.serviceMode === 'dine-in' ? 'dine-in' : body.serviceMode === 'pickup' ? 'pickup' : null;
+      const serviceMode =
+        body.serviceMode === 'dine-in'
+          ? 'dine-in'
+          : body.serviceMode === 'pickup'
+            ? 'pickup'
+            : body.serviceMode === 'delivery'
+              ? 'delivery'
+              : null;
       const pickupTimeOrTable = sanitizeText(body.pickupTimeOrTable, 60);
+      const deliveryAddress = sanitizeText(body.deliveryAddress, 220);
+      const deliveryPhone = sanitizeText(body.deliveryPhone, 24);
       const validPaymentMethods = new Set(['cash', 'upi', 'card', 'wallet']);
       const rawPayment = typeof body.paymentMethod === 'string' ? body.paymentMethod.trim().toLowerCase() : '';
       const paymentMethod = validPaymentMethods.has(rawPayment)
@@ -599,14 +611,33 @@ async function startServer() {
         return;
       }
       if (!serviceMode) {
-        res.status(400).json({ error: 'Please select pickup or dine-in service.' });
+        res.status(400).json({ error: 'Please select pickup, dine-in, or home delivery.' });
         return;
       }
       if (pickupTimeOrTable.length < 1) {
         res.status(400).json({
-          error: serviceMode === 'dine-in' ? 'Please enter your table or zone.' : 'Please select a pickup time.',
+          error:
+            serviceMode === 'dine-in'
+              ? 'Please enter your table or zone.'
+              : serviceMode === 'delivery'
+                ? 'Please select a delivery time window.'
+                : 'Please select a pickup time.',
         });
         return;
+      }
+      if (serviceMode === 'delivery') {
+        if (deliveryAddress.length < 8) {
+          res.status(400).json({
+            error: 'Please enter your complete delivery address (at least 8 characters).',
+          });
+          return;
+        }
+        if (deliveryPhone.replace(/\D/g, '').length < 8) {
+          res.status(400).json({
+            error: 'Please enter a valid phone number for delivery updates.',
+          });
+          return;
+        }
       }
       if (!paymentMethod) {
         res.status(400).json({ error: 'Please choose a payment method (Cash, Card, UPI, or Wallet).' });
@@ -687,8 +718,9 @@ async function startServer() {
         });
       }
 
+      const deliveryFee = serviceMode === 'delivery' ? (subtotal >= 499 ? 0 : 40) : 0;
       const tax = Number((subtotal * 0.0825).toFixed(2));
-      const total = Number((subtotal + tax).toFixed(2));
+      const total = Number((subtotal + tax + deliveryFee).toFixed(2));
 
       const createdOrder = await withStoreMutation((store) => {
         const seq = store.nextOrderSeq++;
@@ -698,6 +730,9 @@ async function startServer() {
           customerEmail: customerEmail.toLowerCase(),
           serviceMode,
           pickupTimeOrTable,
+          deliveryAddress: serviceMode === 'delivery' ? deliveryAddress : undefined,
+          deliveryPhone: serviceMode === 'delivery' ? deliveryPhone : undefined,
+          deliveryFee: serviceMode === 'delivery' ? deliveryFee : undefined,
           paymentMethod,
           items: resolvedItems,
           subtotal,
@@ -717,6 +752,8 @@ async function startServer() {
           customerName: createdOrder.customerName,
           serviceMode: createdOrder.serviceMode,
           pickupTimeOrTable: createdOrder.pickupTimeOrTable,
+          deliveryAddress: createdOrder.deliveryAddress,
+          deliveryFee: createdOrder.deliveryFee,
           paymentMethod: createdOrder.paymentMethod,
           items: createdOrder.items,
           subtotal: createdOrder.subtotal,
@@ -750,6 +787,8 @@ async function startServer() {
         customerName: found.customerName,
         serviceMode: found.serviceMode,
         pickupTimeOrTable: found.pickupTimeOrTable,
+        deliveryAddress: found.deliveryAddress,
+        deliveryFee: found.deliveryFee,
         paymentMethod: found.paymentMethod,
         items: found.items,
         subtotal: found.subtotal,

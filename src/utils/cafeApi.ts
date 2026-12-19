@@ -1,6 +1,13 @@
 import { MENU_ITEMS, SEATING_ZONES, type MenuItem } from '../data/cafeData';
 import { DEFAULT_SITE_SETTINGS, type CafeSiteSettings } from '../types/cafeSettings';
-import type { OrderFeedback, OrderReceipt, PaymentMethod, ReservationRecord } from '../types/order';
+import {
+  calculateDeliveryFee,
+  type OrderFeedback,
+  type OrderReceipt,
+  type OrderServiceMode,
+  type PaymentMethod,
+  type ReservationRecord,
+} from '../types/order';
 
 export interface GuestMoment {
   momentCode: string;
@@ -175,8 +182,10 @@ async function tryJsonFetch<T>(
 export interface CreateOrderPayload {
   customerName: string;
   customerEmail: string;
-  serviceMode: 'pickup' | 'dine-in';
+  serviceMode: OrderServiceMode;
   pickupTimeOrTable: string;
+  deliveryAddress?: string;
+  deliveryPhone?: string;
   paymentMethod: PaymentMethod;
   items: {
     itemId: string;
@@ -208,6 +217,8 @@ export async function createOrder(
   const customerName = payload.customerName.trim().slice(0, 80);
   const customerEmail = payload.customerEmail.trim().slice(0, 120);
   const pickupTimeOrTable = payload.pickupTimeOrTable.trim().slice(0, 60);
+  const deliveryAddress = (payload.deliveryAddress ?? '').trim().slice(0, 220);
+  const deliveryPhone = (payload.deliveryPhone ?? '').trim().slice(0, 24);
 
   if (customerName.length < 2) {
     return { ok: false, error: 'Please provide your name (at least 2 characters).' };
@@ -221,8 +232,18 @@ export async function createOrder(
       error:
         payload.serviceMode === 'dine-in'
           ? 'Please enter your table or zone.'
-          : 'Please select a pickup time.',
+          : payload.serviceMode === 'delivery'
+            ? 'Please select a delivery window.'
+            : 'Please select a pickup time.',
     };
+  }
+  if (payload.serviceMode === 'delivery') {
+    if (deliveryAddress.length < 8) {
+      return { ok: false, error: 'Please enter your full delivery address (at least 8 characters).' };
+    }
+    if (deliveryPhone.replace(/\D/g, '').length < 8) {
+      return { ok: false, error: 'Please enter a valid phone number for delivery updates.' };
+    }
   }
   if (!payload.items.length || payload.items.length > 30) {
     return { ok: false, error: 'Your order bag must contain between 1 and 30 line items.' };
@@ -282,8 +303,9 @@ export async function createOrder(
     });
   }
 
+  const deliveryFee = calculateDeliveryFee(payload.serviceMode, subtotal);
   const tax = Number((subtotal * 0.0825).toFixed(2));
-  const total = Number((subtotal + tax).toFixed(2));
+  const total = Number((subtotal + tax + deliveryFee).toFixed(2));
   const store = readLocalStore();
   const seq = store.nextOrderSeq++;
   const created: LocalStoredOrder = {
@@ -292,6 +314,9 @@ export async function createOrder(
     customerEmail: customerEmail.toLowerCase(),
     serviceMode: payload.serviceMode,
     pickupTimeOrTable,
+    deliveryAddress: payload.serviceMode === 'delivery' ? deliveryAddress : undefined,
+    deliveryPhone: payload.serviceMode === 'delivery' ? deliveryPhone : undefined,
+    deliveryFee: payload.serviceMode === 'delivery' ? deliveryFee : undefined,
     paymentMethod: payload.paymentMethod,
     items: resolvedItems,
     subtotal,

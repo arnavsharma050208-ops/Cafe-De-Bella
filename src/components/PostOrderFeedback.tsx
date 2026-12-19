@@ -2,12 +2,12 @@ import { useId, useState, type FormEvent } from 'react';
 import { CheckCircle2, Star, X } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { submitOrderFeedback } from '../utils/cafeApi';
-import type { OrderFeedback } from '../types/order';
+import type { OrderFeedback, OrderServiceMode } from '../types/order';
 
 interface PostOrderFeedbackProps {
   orderCode: string;
   customerName: string;
-  serviceMode: 'pickup' | 'dine-in';
+  serviceMode: OrderServiceMode;
   existingFeedback?: OrderFeedback | null;
   compact?: boolean;
   onSubmitted?: (feedback: OrderFeedback) => void;
@@ -162,8 +162,12 @@ export function PostOrderFeedback({
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="text-xs font-semibold text-[#B80C0C]">
-                {serviceMode === 'pickup' ? 'Ready for Pickup' : 'Ready at Table'} · Share Your
-                Experience
+                {serviceMode === 'pickup'
+                  ? 'Ready for Pickup'
+                  : serviceMode === 'delivery'
+                    ? 'Out for Delivery'
+                    : 'Ready at Table'}{' '}
+                · Share Your Experience
               </p>
               <h4 className="mt-0.5 text-sm font-semibold text-zinc-900">
                 How was your order, {customerName.split(' ')[0]}?

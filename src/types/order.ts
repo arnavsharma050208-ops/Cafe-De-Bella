@@ -43,11 +43,30 @@ export function formatPaymentMethod(method?: PaymentMethod): string {
   }
 }
 
+export type OrderServiceMode = 'pickup' | 'dine-in' | 'delivery';
+
+export const DELIVERY_FEE_AMOUNT = 40;
+export const FREE_DELIVERY_THRESHOLD = 499;
+
+export function calculateDeliveryFee(serviceMode: OrderServiceMode, subtotal: number): number {
+  if (serviceMode !== 'delivery') return 0;
+  return subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE_AMOUNT;
+}
+
+export function formatServiceModeLabel(mode: OrderServiceMode): string {
+  if (mode === 'delivery') return 'Home Delivery';
+  if (mode === 'dine-in') return 'Table Service';
+  return 'Counter Pickup';
+}
+
 export interface OrderReceipt {
   orderCode: string;
   customerName: string;
-  serviceMode: 'pickup' | 'dine-in';
+  serviceMode: OrderServiceMode;
   pickupTimeOrTable: string;
+  deliveryAddress?: string;
+  deliveryPhone?: string;
+  deliveryFee?: number;
   paymentMethod?: PaymentMethod;
   items: {
     itemId: string;

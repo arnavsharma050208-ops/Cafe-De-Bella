@@ -44,7 +44,7 @@ import {
   type AdminDashboardData,
 } from '../utils/cafeApi';
 import { formatCurrency } from '../utils/currency';
-import { formatPaymentMethod } from '../types/order';
+import { formatPaymentMethod, formatServiceModeLabel } from '../types/order';
 import type { AppPage } from '../utils/navigation';
 import { ItemMedia } from '../components/ItemMedia';
 import { AdminMenuEditorModal } from '../components/AdminMenuEditorModal';
@@ -1111,7 +1111,7 @@ export function AdminPage({ onNavigate, onCatalogUpdated }: AdminPageProps) {
                                   )}
                                 </div>
                                 <p className="mt-1 text-xs text-zinc-500">
-                                  {order.serviceMode === 'pickup' ? 'Pickup' : 'Dine-in'} ·{' '}
+                                  {formatServiceModeLabel(order.serviceMode)} ·{' '}
                                   {order.pickupTimeOrTable} ·{' '}
                                   <span className="font-medium text-zinc-800">
                                     {formatPaymentMethod(order.paymentMethod)}
@@ -1121,6 +1121,12 @@ export function AdminPage({ onNavigate, onCatalogUpdated }: AdminPageProps) {
                                     {new Date(order.createdAt).toLocaleString()}
                                   </span>
                                 </p>
+                                {order.serviceMode === 'delivery' && order.deliveryAddress && (
+                                  <p className="mt-1 text-xs text-zinc-600">
+                                    Deliver to: <span className="font-medium text-zinc-800">{order.deliveryAddress}</span>
+                                    {order.deliveryPhone ? ` · ${order.deliveryPhone}` : ''}
+                                  </p>
+                                )}
                               </div>
 
                               <div className="flex flex-wrap items-center gap-2.5">
