@@ -322,6 +322,36 @@ export function AdminPage({ onNavigate, onCatalogUpdated }: AdminPageProps) {
     return dashboard.orders.reduce((sum, o) => sum + o.total, 0);
   }, [dashboard]);
 
+  const paymentBreakdown = useMemo(() => {
+    const stats = {
+      cash: { total: 0, count: 0 },
+      upi: { total: 0, count: 0 },
+      card: { total: 0, count: 0 },
+      wallet: { total: 0, count: 0 },
+      unspecified: { total: 0, count: 0 },
+    };
+    if (!dashboard) return stats;
+    for (const o of dashboard.orders) {
+      if (o.paymentMethod === 'cash') {
+        stats.cash.total += o.total;
+        stats.cash.count += 1;
+      } else if (o.paymentMethod === 'upi') {
+        stats.upi.total += o.total;
+        stats.upi.count += 1;
+      } else if (o.paymentMethod === 'card') {
+        stats.card.total += o.total;
+        stats.card.count += 1;
+      } else if (o.paymentMethod === 'wallet') {
+        stats.wallet.total += o.total;
+        stats.wallet.count += 1;
+      } else {
+        stats.unspecified.total += o.total;
+        stats.unspecified.count += 1;
+      }
+    }
+    return stats;
+  }, [dashboard]);
+
   const feedbackByOrderCode = useMemo(() => {
     const map = new Map<string, { rating: number; highlights: string[]; suggestion: string }>();
     if (!dashboard) return map;
@@ -731,6 +761,55 @@ export function AdminPage({ onNavigate, onCatalogUpdated }: AdminPageProps) {
                     </div>
                   </div>
 
+                  {/* Payment Breakdown Row */}
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <div className="rounded-xl border border-zinc-900/10 bg-white p-5">
+                      <p className="text-xs font-medium text-zinc-500">Cash Payment Received</p>
+                      <p className="font-mono-tabular mt-2 text-2xl font-semibold text-zinc-900">
+                        {formatCurrency(paymentBreakdown.cash.total)}
+                      </p>
+                      <p className="mt-2 font-mono-tabular text-xs text-zinc-500">
+                        {paymentBreakdown.cash.count}{' '}
+                        {paymentBreakdown.cash.count === 1 ? 'cash order' : 'cash orders'}
+                      </p>
+                    </div>
+
+                    <div className="rounded-xl border border-zinc-900/10 bg-white p-5">
+                      <p className="text-xs font-medium text-zinc-500">UPI Payment Received</p>
+                      <p className="font-mono-tabular mt-2 text-2xl font-semibold text-zinc-900">
+                        {formatCurrency(paymentBreakdown.upi.total)}
+                      </p>
+                      <p className="mt-2 font-mono-tabular text-xs text-zinc-500">
+                        {paymentBreakdown.upi.count}{' '}
+                        {paymentBreakdown.upi.count === 1 ? 'UPI order' : 'UPI orders'}
+                      </p>
+                    </div>
+
+                    <div className="rounded-xl border border-zinc-900/10 bg-white p-5">
+                      <p className="text-xs font-medium text-zinc-500">Card Payments</p>
+                      <p className="font-mono-tabular mt-2 text-2xl font-semibold text-zinc-900">
+                        {formatCurrency(paymentBreakdown.card.total)}
+                      </p>
+                      <p className="mt-2 font-mono-tabular text-xs text-zinc-500">
+                        {paymentBreakdown.card.count}{' '}
+                        {paymentBreakdown.card.count === 1 ? 'card order' : 'card orders'}
+                      </p>
+                    </div>
+
+                    <div className="rounded-xl border border-zinc-900/10 bg-white p-5">
+                      <p className="text-xs font-medium text-zinc-500">Net Banking / Wallet</p>
+                      <p className="font-mono-tabular mt-2 text-2xl font-semibold text-zinc-900">
+                        {formatCurrency(paymentBreakdown.wallet.total)}
+                      </p>
+                      <p className="mt-2 font-mono-tabular text-xs text-zinc-500">
+                        {paymentBreakdown.wallet.count}{' '}
+                        {paymentBreakdown.wallet.count === 1 ? 'wallet order' : 'wallet orders'}
+                        {paymentBreakdown.unspecified.count > 0 &&
+                          ` · ${paymentBreakdown.unspecified.count} older`}
+                      </p>
+                    </div>
+                  </div>
+
                   {/* Quick Actions & Recent Orders */}
                   <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
                     <div className="rounded-xl border border-zinc-900/10 bg-white p-6 lg:col-span-8">
@@ -754,13 +833,14 @@ export function AdminPage({ onNavigate, onCatalogUpdated }: AdminPageProps) {
                         </p>
                       ) : (
                         <div className="mt-4 overflow-x-auto">
-                          <table className="w-full min-w-[520px] border-collapse text-left text-xs">
+                          <table className="w-full min-w-[640px] border-collapse text-left text-xs">
                             <thead>
                               <tr className="border-b border-zinc-900/10 text-zinc-500">
                                 <th className="py-2.5 pr-4 font-medium">Order</th>
                                 <th className="py-2.5 pr-4 font-medium">Guest</th>
                                 <th className="py-2.5 pr-4 font-medium">Service</th>
-                                <th className="py-2.5 pr-4 font-medium">Payment</th>
+                                <th className="py-2.5 pr-4 text-right font-medium">Cash Received</th>
+                                <th className="py-2.5 pr-4 text-right font-medium">UPI Payment</th>
                                 <th className="py-2.5 pr-4 font-medium">Status</th>
                                 <th className="py-2.5 text-right font-medium">Total</th>
                               </tr>
@@ -773,14 +853,24 @@ export function AdminPage({ onNavigate, onCatalogUpdated }: AdminPageProps) {
                                   </td>
                                   <td className="py-3 pr-4 text-zinc-700">{order.customerName}</td>
                                   <td className="py-3 pr-4 text-zinc-500">{order.pickupTimeOrTable}</td>
-                                  <td className="py-3 pr-4 text-zinc-600 whitespace-nowrap">
-                                    {formatPaymentMethod(order.paymentMethod)}
+                                  <td className="font-mono-tabular py-3 pr-4 text-right text-zinc-800 whitespace-nowrap">
+                                    {order.paymentMethod === 'cash' ? formatCurrency(order.total) : '—'}
+                                  </td>
+                                  <td className="font-mono-tabular py-3 pr-4 text-right text-zinc-800 whitespace-nowrap">
+                                    {order.paymentMethod === 'upi' ? formatCurrency(order.total) : '—'}
                                   </td>
                                   <td className="py-3 pr-4 font-medium text-[#B80C0C]">
                                     {order.status}
                                   </td>
-                                  <td className="font-mono-tabular py-3 text-right font-medium text-zinc-900">
-                                    {formatCurrency(order.total)}
+                                  <td className="font-mono-tabular py-3 text-right font-medium text-zinc-900 whitespace-nowrap">
+                                    <div>{formatCurrency(order.total)}</div>
+                                    {order.paymentMethod &&
+                                      order.paymentMethod !== 'cash' &&
+                                      order.paymentMethod !== 'upi' && (
+                                        <div className="text-[10px] font-normal text-zinc-500">
+                                          {formatPaymentMethod(order.paymentMethod)}
+                                        </div>
+                                      )}
                                   </td>
                                 </tr>
                               ))}
