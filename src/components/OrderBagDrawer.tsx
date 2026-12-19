@@ -1,6 +1,27 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { X, Plus, Minus, Trash2, CheckCircle2, Search, Clock, Bell, BellRing } from 'lucide-react';
-import type { CartItem, OrderFeedback, OrderReceipt } from '../types/order';
+import {
+  X,
+  Plus,
+  Minus,
+  Trash2,
+  CheckCircle2,
+  Search,
+  Clock,
+  Bell,
+  BellRing,
+  Banknote,
+  CreditCard,
+  Smartphone,
+  Wallet,
+} from 'lucide-react';
+import {
+  PAYMENT_METHOD_OPTIONS,
+  formatPaymentMethod,
+  type CartItem,
+  type OrderFeedback,
+  type OrderReceipt,
+  type PaymentMethod,
+} from '../types/order';
 import type { BrowserNotificationState } from '../hooks/useOrderReadyNotifier';
 import { SEATING_ZONES } from '../data/cafeData';
 import { OrderStatusTracker } from './OrderStatusTracker';
@@ -89,6 +110,7 @@ export function OrderBagDrawer({
   const [activeTab, setActiveTab] = useState<'bag' | 'track'>(initialTab);
   const [serviceMode, setServiceMode] = useState<'pickup' | 'dine-in'>('pickup');
   const [pickupTimeOrTable, setPickupTimeOrTable] = useState(ASAP_PICKUP_VALUE);
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('upi');
   const [customerName, setCustomerName] = useState('');
   const [customerEmail, setCustomerEmail] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -165,6 +187,7 @@ export function OrderBagDrawer({
         customerEmail,
         serviceMode,
         pickupTimeOrTable,
+        paymentMethod,
         items: items.map((i) => ({
           itemId: i.itemId,
           quantity: i.quantity,
@@ -286,6 +309,13 @@ export function OrderBagDrawer({
                 <p className="mt-1 text-sm text-zinc-600">
                   Prepared for {receipt.customerName} ·{' '}
                   {receipt.serviceMode === 'pickup' ? `Pickup (${receipt.pickupTimeOrTable})` : `Table (${receipt.pickupTimeOrTable})`}
+                </p>
+                <p className="mt-1 text-xs text-zinc-500">
+                  Payment: <span className="font-medium text-zinc-800">{formatPaymentMethod(receipt.paymentMethod)}</span>
+                  {' '}·{' '}
+                  {receipt.serviceMode === 'pickup'
+                    ? 'Pay at the counter on pickup'
+                    : 'Pay at your table when served'}
                 </p>
 
                 <div className="mt-4">
@@ -544,6 +574,59 @@ export function OrderBagDrawer({
                     </div>
                   </div>
 
+                  <div>
+                    <span className="block text-xs font-semibold text-zinc-900">
+                      How will you pay?
+                    </span>
+                    <div className="mt-2 grid grid-cols-2 gap-2" role="radiogroup" aria-label="Payment method">
+                      {PAYMENT_METHOD_OPTIONS.map((option) => {
+                        const selected = paymentMethod === option.id;
+                        const Icon =
+                          option.id === 'upi'
+                            ? Smartphone
+                            : option.id === 'card'
+                              ? CreditCard
+                              : option.id === 'cash'
+                                ? Banknote
+                                : Wallet;
+                        return (
+                          <button
+                            key={option.id}
+                            type="button"
+                            role="radio"
+                            aria-checked={selected}
+                            onClick={() => setPaymentMethod(option.id)}
+                            className={`flex items-start gap-2.5 rounded-lg border p-2.5 text-left transition-colors ${
+                              selected
+                                ? 'border-[#B80C0C] bg-[#B80C0C]/5 text-zinc-900'
+                                : 'border-zinc-900/15 bg-white text-zinc-700 hover:border-zinc-900/30'
+                            }`}
+                          >
+                            <Icon
+                              className={`mt-0.5 h-4 w-4 shrink-0 ${
+                                selected ? 'text-[#B80C0C]' : 'text-zinc-500'
+                              }`}
+                              aria-hidden="true"
+                            />
+                            <span className="min-w-0">
+                              <span className="block text-xs font-semibold leading-tight text-zinc-900">
+                                {option.label}
+                              </span>
+                              <span className="mt-0.5 block text-[11px] leading-tight text-zinc-500">
+                                {option.hint}
+                              </span>
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <p className="mt-1.5 text-[11px] text-zinc-500">
+                      {serviceMode === 'pickup'
+                        ? `Pay via ${formatPaymentMethod(paymentMethod)} at the counter when picking up your order.`
+                        : `Pay via ${formatPaymentMethod(paymentMethod)} at your table when your order is served.`}
+                    </p>
+                  </div>
+
                   <div className="space-y-1.5 rounded-lg bg-[#F4F1EF] p-4 text-sm">
                     <div className="flex justify-between text-zinc-600">
                       <span>Subtotal</span>
@@ -676,8 +759,14 @@ export function OrderBagDrawer({
                         </div>
                       ))}
                     </div>
-                    <div className="mt-3 flex justify-between text-sm font-semibold text-zinc-900">
-                      <span>Total Paid</span>
+                    <div className="mt-3 flex items-center justify-between text-xs text-zinc-600">
+                      <span>Payment Method</span>
+                      <span className="font-medium text-zinc-900">
+                        {formatPaymentMethod(trackedOrder.paymentMethod)}
+                      </span>
+                    </div>
+                    <div className="mt-2 flex justify-between text-sm font-semibold text-zinc-900">
+                      <span>Order Total</span>
                       <span className="font-mono-tabular">{formatCurrency(trackedOrder.total)}</span>
                     </div>
                   </div>

@@ -44,6 +44,7 @@ import {
   type AdminDashboardData,
 } from '../utils/cafeApi';
 import { formatCurrency } from '../utils/currency';
+import { formatPaymentMethod } from '../types/order';
 import type { AppPage } from '../utils/navigation';
 import { ItemMedia } from '../components/ItemMedia';
 import { AdminMenuEditorModal } from '../components/AdminMenuEditorModal';
@@ -429,20 +430,6 @@ export function AdminPage({ onNavigate, onCatalogUpdated }: AdminPageProps) {
               </span>
             </button>
           </form>
-
-          <div className="mt-6 border-t border-zinc-900/10 pt-4 text-center">
-            <a
-              href="/"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('home');
-              }}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-600 hover:text-[#B80C0C]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Back to Cafe de Bella</span>
-            </a>
-          </div>
         </div>
       </div>
     );
@@ -773,6 +760,7 @@ export function AdminPage({ onNavigate, onCatalogUpdated }: AdminPageProps) {
                                 <th className="py-2.5 pr-4 font-medium">Order</th>
                                 <th className="py-2.5 pr-4 font-medium">Guest</th>
                                 <th className="py-2.5 pr-4 font-medium">Service</th>
+                                <th className="py-2.5 pr-4 font-medium">Payment</th>
                                 <th className="py-2.5 pr-4 font-medium">Status</th>
                                 <th className="py-2.5 text-right font-medium">Total</th>
                               </tr>
@@ -785,6 +773,9 @@ export function AdminPage({ onNavigate, onCatalogUpdated }: AdminPageProps) {
                                   </td>
                                   <td className="py-3 pr-4 text-zinc-700">{order.customerName}</td>
                                   <td className="py-3 pr-4 text-zinc-500">{order.pickupTimeOrTable}</td>
+                                  <td className="py-3 pr-4 text-zinc-600 whitespace-nowrap">
+                                    {formatPaymentMethod(order.paymentMethod)}
+                                  </td>
                                   <td className="py-3 pr-4 font-medium text-[#B80C0C]">
                                     {order.status}
                                   </td>
@@ -1032,6 +1023,10 @@ export function AdminPage({ onNavigate, onCatalogUpdated }: AdminPageProps) {
                                 <p className="mt-1 text-xs text-zinc-500">
                                   {order.serviceMode === 'pickup' ? 'Pickup' : 'Dine-in'} ·{' '}
                                   {order.pickupTimeOrTable} ·{' '}
+                                  <span className="font-medium text-zinc-800">
+                                    {formatPaymentMethod(order.paymentMethod)}
+                                  </span>{' '}
+                                  ·{' '}
                                   <span className="font-mono-tabular">
                                     {new Date(order.createdAt).toLocaleString()}
                                   </span>

@@ -1,6 +1,6 @@
 import { MENU_ITEMS, SEATING_ZONES, type MenuItem } from '../data/cafeData';
 import { DEFAULT_SITE_SETTINGS, type CafeSiteSettings } from '../types/cafeSettings';
-import type { OrderFeedback, OrderReceipt, ReservationRecord } from '../types/order';
+import type { OrderFeedback, OrderReceipt, PaymentMethod, ReservationRecord } from '../types/order';
 
 export interface GuestMoment {
   momentCode: string;
@@ -177,6 +177,7 @@ export interface CreateOrderPayload {
   customerEmail: string;
   serviceMode: 'pickup' | 'dine-in';
   pickupTimeOrTable: string;
+  paymentMethod: PaymentMethod;
   items: {
     itemId: string;
     quantity: number;
@@ -225,6 +226,10 @@ export async function createOrder(
   }
   if (!payload.items.length || payload.items.length > 30) {
     return { ok: false, error: 'Your order bag must contain between 1 and 30 line items.' };
+  }
+  const validPayments: PaymentMethod[] = ['cash', 'upi', 'card', 'wallet'];
+  if (!validPayments.includes(payload.paymentMethod)) {
+    return { ok: false, error: 'Please choose how you would like to pay.' };
   }
 
   const localStore = readLocalStore();
@@ -287,6 +292,7 @@ export async function createOrder(
     customerEmail: customerEmail.toLowerCase(),
     serviceMode: payload.serviceMode,
     pickupTimeOrTable,
+    paymentMethod: payload.paymentMethod,
     items: resolvedItems,
     subtotal,
     tax,

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { X, Receipt, Search, RotateCcw } from 'lucide-react';
-import type { SavedOrderReceipt } from '../types/order';
+import { formatPaymentMethod, type SavedOrderReceipt } from '../types/order';
 import { formatCurrency } from '../utils/currency';
 
 interface OrderReceiptsModalProps {
@@ -179,7 +179,7 @@ export function OrderReceiptsModal({
                         </div>
                         <p className="mt-0.5 text-xs text-zinc-500">
                           {receipt.serviceMode === 'pickup' ? 'Counter Pickup' : 'Table Service'} ·{' '}
-                          {receipt.pickupTimeOrTable}
+                          {receipt.pickupTimeOrTable} · {formatPaymentMethod(receipt.paymentMethod)}
                         </p>
                       </div>
 

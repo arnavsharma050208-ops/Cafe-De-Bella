@@ -15,11 +15,40 @@ export interface CartItem {
   specialInstructions?: string;
 }
 
+export type PaymentMethod = 'cash' | 'upi' | 'card' | 'wallet';
+
+export const PAYMENT_METHOD_OPTIONS: {
+  id: PaymentMethod;
+  label: string;
+  hint: string;
+}[] = [
+  { id: 'upi', label: 'UPI', hint: 'GPay, PhonePe, Paytm' },
+  { id: 'card', label: 'Card', hint: 'Credit / Debit card' },
+  { id: 'cash', label: 'Cash', hint: 'Pay with cash' },
+  { id: 'wallet', label: 'Net Banking / Wallet', hint: 'Digital wallet or bank' },
+];
+
+export function formatPaymentMethod(method?: PaymentMethod): string {
+  switch (method) {
+    case 'upi':
+      return 'UPI';
+    case 'card':
+      return 'Card';
+    case 'cash':
+      return 'Cash';
+    case 'wallet':
+      return 'Net Banking / Wallet';
+    default:
+      return 'Pay at counter';
+  }
+}
+
 export interface OrderReceipt {
   orderCode: string;
   customerName: string;
   serviceMode: 'pickup' | 'dine-in';
   pickupTimeOrTable: string;
+  paymentMethod?: PaymentMethod;
   items: {
     itemId: string;
     name: string;

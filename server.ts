@@ -39,6 +39,12 @@ import {
   startSeoScheduler,
   syncWebsitePagesIntoStore,
 } from './server/seoEngine.ts';
+import {
+  runSupportChat,
+  SupportChatError,
+  type OrderStatusSnapshot,
+  type SupportChatMessage,
+} from './server/supportChat.ts';
 
 interface StoredOrderItem {
   itemId: string;
@@ -58,6 +64,7 @@ interface StoredOrder {
   customerEmail: string;
   serviceMode: 'pickup' | 'dine-in';
   pickupTimeOrTable: string;
+  paymentMethod?: 'cash' | 'upi' | 'card' | 'wallet';
   items: StoredOrderItem[];
   subtotal: number;
   tax: number;
@@ -576,6 +583,11 @@ async function startServer() {
       const customerEmail = sanitizeText(body.customerEmail, 120);
       const serviceMode = body.serviceMode === 'dine-in' ? 'dine-in' : body.serviceMode === 'pickup' ? 'pickup' : null;
       const pickupTimeOrTable = sanitizeText(body.pickupTimeOrTable, 60);
+      const validPaymentMethods = new Set(['cash', 'upi', 'card', 'wallet']);
+      const rawPayment = typeof body.paymentMethod === 'string' ? body.paymentMethod.trim().toLowerCase() : '';
+      const paymentMethod = validPaymentMethods.has(rawPayment)
+        ? (rawPayment as 'cash' | 'upi' | 'card' | 'wallet')
+        : null;
       const rawItems = Array.isArray(body.items) ? body.items : [];
 
       if (customerName.length < 2) {
@@ -594,6 +606,10 @@ async function startServer() {
         res.status(400).json({
           error: serviceMode === 'dine-in' ? 'Please enter your table or zone.' : 'Please select a pickup time.',
         });
+        return;
+      }
+      if (!paymentMethod) {
+        res.status(400).json({ error: 'Please choose a payment method (Cash, Card, UPI, or Wallet).' });
         return;
       }
       if (rawItems.length === 0 || rawItems.length > 30) {
@@ -682,6 +698,7 @@ async function startServer() {
           customerEmail: customerEmail.toLowerCase(),
           serviceMode,
           pickupTimeOrTable,
+          paymentMethod,
           items: resolvedItems,
           subtotal,
           tax,
@@ -700,6 +717,7 @@ async function startServer() {
           customerName: createdOrder.customerName,
           serviceMode: createdOrder.serviceMode,
           pickupTimeOrTable: createdOrder.pickupTimeOrTable,
+          paymentMethod: createdOrder.paymentMethod,
           items: createdOrder.items,
           subtotal: createdOrder.subtotal,
           tax: createdOrder.tax,
@@ -732,6 +750,7 @@ async function startServer() {
         customerName: found.customerName,
         serviceMode: found.serviceMode,
         pickupTimeOrTable: found.pickupTimeOrTable,
+        paymentMethod: found.paymentMethod,
         items: found.items,
         subtotal: found.subtotal,
         tax: found.tax,
@@ -1055,6 +1074,96 @@ async function startServer() {
       res.status(201).json({ moment: saved });
     } catch {
       res.status(500).json({ error: 'Unable to save your moment right now. Please try again.' });
+    }
+  });
+
+  // --- AI Customer Support Chat (Rate-limited, server-side Gemini) ---
+  const supportChatRateBuckets = new Map<string, { count: number; resetAt: number }>();
+  function checkSupportChatRateLimit(ip: string): boolean {
+    const now = Date.now();
+    const entry = supportChatRateBuckets.get(ip);
+    if (!entry || entry.resetAt <= now) {
+      supportChatRateBuckets.set(ip, { count: 1, resetAt: now + 60_000 });
+      return true;
+    }
+    if (entry.count >= 20) return false;
+    entry.count += 1;
+    return true;
+  }
+
+  app.post('/api/support-chat', async (req, res) => {
+    const ip = req.ip || req.socket.remoteAddress || 'unknown';
+    if (!checkSupportChatRateLimit(ip)) {
+      res.status(429).json({
+        error: 'You have sent several messages quickly. Please wait a minute and try again.',
+      });
+      return;
+    }
+
+    try {
+      const body = req.body as Record<string, unknown>;
+      const rawMessages = Array.isArray(body?.messages) ? body.messages : [];
+      if (rawMessages.length === 0) {
+        res.status(400).json({ error: 'Please type a message to start chatting.' });
+        return;
+      }
+
+      const cleanMessages: SupportChatMessage[] = [];
+      for (const entry of rawMessages.slice(-12)) {
+        if (!entry || typeof entry !== 'object') continue;
+        const rec = entry as Record<string, unknown>;
+        const role = rec.role === 'assistant' ? 'assistant' : rec.role === 'user' ? 'user' : null;
+        const text = sanitizeText(rec.text, 600);
+        if (role && text) {
+          cleanMessages.push({ role, text });
+        }
+      }
+
+      if (cleanMessages.length === 0 || cleanMessages[cleanMessages.length - 1].role !== 'user') {
+        res.status(400).json({ error: 'Please send a valid customer message.' });
+        return;
+      }
+
+      const store = await ensureStore();
+      const latestUserText = cleanMessages[cleanMessages.length - 1].text;
+      const mentionedCodes = Array.from(
+        new Set((latestUserText.toUpperCase().match(/\bCDB-\d{3,8}\b/g) ?? []).slice(0, 3))
+      );
+      const orderSnapshots: OrderStatusSnapshot[] = [];
+      for (const code of mentionedCodes) {
+        const found = store.orders.find((o) => o.orderCode.toUpperCase() === code);
+        if (found) {
+          orderSnapshots.push({
+            orderCode: found.orderCode,
+            status: computeDynamicOrderStatus(found),
+            serviceMode: found.serviceMode,
+            pickupTimeOrTable: found.pickupTimeOrTable,
+            paymentMethod: found.paymentMethod,
+            total: found.total,
+            itemSummary: found.items.map((i) => `${i.quantity}x ${i.name}`).join(', '),
+          });
+        }
+      }
+
+      const reply = await runSupportChat({
+        messages: cleanMessages,
+        settings: store.siteSettings
+          ? { ...DEFAULT_SITE_SETTINGS, ...store.siteSettings }
+          : DEFAULT_SITE_SETTINGS,
+        menuItems: getActiveMenuItems(store),
+        seatingZones: SEATING_ZONES,
+        orderSnapshots,
+      });
+
+      res.json({ reply });
+    } catch (err) {
+      if (err instanceof SupportChatError) {
+        res.status(err.statusCode).json({ error: err.message, code: err.code });
+        return;
+      }
+      res.status(500).json({
+        error: 'Unable to reach the support assistant right now. Please contact admin@cafedebella.com.',
+      });
     }
   });
 

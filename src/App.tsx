@@ -18,6 +18,7 @@ import { ProductDetailModal } from './components/ProductDetailModal';
 import { OrderBagDrawer } from './components/OrderBagDrawer';
 import { OrderReceiptsModal } from './components/OrderReceiptsModal';
 import { BaristaTipCard } from './components/BaristaTipCard';
+import { SupportChatWidget } from './components/SupportChatWidget';
 import { HomePage } from './pages/HomePage';
 import { MenuPage } from './pages/MenuPage';
 import { ComparePage } from './pages/ComparePage';
@@ -742,7 +743,7 @@ export default function App() {
 
       <AnimatePresence>
         {activeTipItem?.baristaTip && !inspectedItem && !isBagOpen && !isReceiptsOpen && (
-          <div className="pointer-events-none fixed bottom-5 right-5 z-40 flex w-[calc(100vw-2.5rem)] max-w-sm justify-end">
+          <div className="pointer-events-none fixed bottom-20 right-5 z-40 flex w-[calc(100vw-2.5rem)] max-w-sm justify-end">
             <div className="pointer-events-auto w-full">
               <BaristaTipCard
                 key={activeTipItem.id}
@@ -755,6 +756,12 @@ export default function App() {
           </div>
         )}
       </AnimatePresence>
+
+      <SupportChatWidget
+        siteSettings={siteSettings}
+        onNavigate={navigate}
+        suppressed={Boolean(inspectedItem || isBagOpen || isReceiptsOpen)}
+      />
     </div>
   );
 }
